@@ -7,7 +7,7 @@ The complete code of PLI Labs' DeepSeek-V4.1-Flash deployment: tensor-parallel s
 drafter moved to two NVLinked RTX 3090s over RDMA, Engram tables served from x86 RAM, packed KV pages, and the fenced
 measurement harness used to qualify every change. Code only — see "What is not here".
 
-**Hugging Face:** [collection](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-2x-dgx-spark-x86-offload-6adab604a517b426ded3916e) · **Weights:** [DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark](https://huggingface.co/ProprietaryLegal/DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark) · **Stack overview:** [DeepSeek-V4.1-Flash-2xDGX-Spark-x86-offload](https://github.com/ProprietaryLegal/DeepSeek-V4.1-Flash-2xDGX-Spark-x86-offload) · **Progress log:** [deepseek-v41-flash-2x-dgx-spark-progress](https://github.com/ProprietaryLegal/deepseek-v41-flash-2x-dgx-spark-progress) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
+**Hugging Face:** [collection](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-2x-dgx-spark-x86-offload-6adab604a517b426ded3916e) · **Weights:** [DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark](https://huggingface.co/ProprietaryLegal/DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark) · **DGX sPLIce:** [DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) · **Progress log:** [deepseek-v41-flash-2x-dgx-spark-progress](https://github.com/ProprietaryLegal/deepseek-v41-flash-2x-dgx-spark-progress) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
 
 <!-- pli:blurb:start -->
 
