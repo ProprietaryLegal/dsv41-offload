@@ -3,6 +3,8 @@
 
 # DSV41 offload — full source: DeepSeek-V4.1-Flash on two DGX Spark (GB10) nodes with an x86 RTX 3090 offload host
 
+> **Retired.** This is a part of a build that is no longer run, kept as a record of the method; for two DGX Sparks use [DGX 2X AmPLIfy](https://github.com/ProprietaryLegal/DGX-2X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
+
 The complete code of PLI Labs' DeepSeek-V4.1-Flash deployment: tensor-parallel serving on two DGX Spark nodes, the DSpark
 drafter moved to two NVLinked RTX 3090s over RDMA, Engram tables served from x86 RAM, packed KV pages, and the fenced
 measurement harness used to qualify every change. Code only — see "What is not here".
