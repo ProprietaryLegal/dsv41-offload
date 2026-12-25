@@ -6,7 +6,7 @@ numbers below are labelled MEASURED or ESTIMATED. Source image root: `/opt/dsv41
 
 Repo convention is `R = (1 + E[A]) / C`: A excludes bonus; C includes complete critical-path cost.
 The policy ratio is an estimated instance of that objective, not a measured engine throughput.
-See [metric definitions and paper comparisons](../../evidence/THROUGHPUT.md).
+See metric definitions and paper comparisons (not published).
 
 ## Three different depths
 

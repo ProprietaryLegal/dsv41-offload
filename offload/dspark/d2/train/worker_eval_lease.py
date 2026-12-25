@@ -14,7 +14,7 @@ def require_evaluation_lease(emulated: bool) -> None:
         return
     if os.environ.get("CUDA_VISIBLE_DEVICES") != GPU+","+SOLO_B or os.environ.get("D2_ADAPTER_EVAL") != "1":
         raise RuntimeError("TP2 adapter evaluation permits only both named solos in order with explicit evaluation flag")
-    for fd, suffix in ((8, "240876ad"), (9, "bc62df2a")):
+    for fd, suffix in ((8, "00000004"), (9, "00000003")):
         path = Path.home()/f"dsv41-offload/locks/gpu-{suffix}.lock"
         held, expected = os.fstat(fd), path.stat()
         if (held.st_dev, held.st_ino) != (expected.st_dev, expected.st_ino):

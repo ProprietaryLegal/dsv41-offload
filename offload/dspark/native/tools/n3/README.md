@@ -1,4 +1,4 @@
-Status 2026-10-23: N3 integration retained; original failed-pilot conclusions are superseded by N4 d1dfe13 and S20 MERGE. Native physical pair and GB10 A/B remain pending; post-TP2 ownership uses prod_window.sh. See [live roadmap](../../../../../documents/plans/roadmap.md) and [measured record](../../../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: N3 integration retained; original failed-pilot conclusions are superseded by N4 d1dfe13 and S20 MERGE. Native physical pair and GB10 A/B remain pending; post-TP2 ownership uses prod_window.sh. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # N3 native TP2 serving and coordinator handoff
 
@@ -20,7 +20,7 @@ From the final merged checkout on Controller, recompute each identity, including
 its runtime source/kernel hashes (the coordinator's R3/S13 merge changes them):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 $HARNESS_PYTHON offload/dspark/spark/tools/identity.py \
   /opt/dsv41/campaigns/DSV41-OFFLOAD/N3-DSPARK_COPY_DONE.json \
   --arm native-hybrid-kx2 --json-out /opt/dsv41/campaigns/DSV41-OFFLOAD/N3-final-kx2.identity.json
@@ -47,13 +47,13 @@ existing §6.7 identity and wire bytes.
 On X86host the lane alias/root is `~/dsv41-offload/n3`. Launch long work detached:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 tmux new-session -d -s n3-solo-example \
-  'source ~/.config/ndm/paths.sh; bash ~/dsv41-offload/n3/repo/offload/dspark/native/tools/n3/run_locked.sh solo-example -m offload.dspark.native.tools.n3.shard native-hybrid-kx2 --rank 0 --out /home/operator/dsv41-offload/n3/results/solo-example.json'
+  'source ~/.config/dsv41/paths.sh; bash ~/dsv41-offload/n3/repo/offload/dspark/native/tools/n3/run_locked.sh solo-example -m offload.dspark.native.tools.n3.shard native-hybrid-kx2 --rank 0 --out /home/operator/dsv41-offload/n3/results/solo-example.json'
 ```
 
 Each wrapper re-reads the coordinator's live LANES log, refuses an existing
-PAIR_OK, takes the shared 7744b44b flock, rechecks PAIR_OK, pins the UUID, refuses
+PAIR_OK, takes the shared 00000001 flock, rechecks PAIR_OK, pins the UUID, refuses
 an occupied card, starts 1s telemetry, and bounds one process to830s+5s cleanup.
 It terminates its own job if PAIR_OK appears. It releases between steps.
 
@@ -109,7 +109,7 @@ independent package is staged separately under `verify-source/verify`; N3 does
 not edit it. Copy private captured dumps to Controller, then run there:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 $HARNESS_PYTHON -m offload.dspark.native.tools.n3.classify \
   --verify-root /opt/dsv41/repos/.worktrees/dsv41-v1-verify/offload/dspark \
   --arm-dir /opt/dsv41/data/n3/capture-native-hybrid-kx2 \
@@ -145,10 +145,10 @@ RX/coordinator operation; do not run it during normal traffic.
 Stage `pair.sh` as `~/dsv41-offload/n3/n3_pair.sh`, then on X86host, detached:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 # Put every selection inside tmux's command; it may not inherit caller exports.
 tmux new-session -d -s n3-pair-window \
-  'source ~/.config/ndm/paths.sh; export N3_PAIR_BY_COORD=1; export N3_PAIR_ARMS="native-packed native-expanded native-hybrid-kx native-hybrid-kx2"; export N3_V1_KEYS="$(paste -sd, "$HOME/dsv41-offload/n3/v1-keys.txt")"; bash ~/dsv41-offload/n3/n3_pair.sh > ~/dsv41-offload/n3/logs/pair-console.log 2>&1'
+  'source ~/.config/dsv41/paths.sh; export N3_PAIR_BY_COORD=1; export N3_PAIR_ARMS="native-packed native-expanded native-hybrid-kx native-hybrid-kx2"; export N3_V1_KEYS="$(paste -sd, "$HOME/dsv41-offload/n3/v1-keys.txt")"; bash ~/dsv41-offload/n3/n3_pair.sh > ~/dsv41-offload/n3/logs/pair-console.log 2>&1'
 # Or omit the override when PAIR_OK begins N3 / N3-NATIVE-SERVE.
 # An existing marker's withdrawal/replacement always stops the owned job.
 ```
@@ -168,13 +168,13 @@ After pair and V1/RX gates pass, start exactly one transient worker for each
 coordinator engine arm (the coordinator owns both locks and production drain):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd ~/dsv41-offload/n3/repo
 export PYTHONPATH=$PWD
 export OFL_PY_DIR=$HOME/dsv41-offload/n3/lib
 export OFL_LIB=$OFL_PY_DIR/libofl.so
 export DSPARK_P2P_PREBUILT=$HOME/dsv41-offload/n3/p2p
-export CUDA_VISIBLE_DEVICES=GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93,GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc
+export CUDA_VISIBLE_DEVICES=GPU-00000002-0000-0000-0000-000000000000,GPU-00000001-0000-0000-0000-000000000000
 export DSPARK_WORKER_ARM=native-hybrid-kx2
 export DSPARK_SOURCE_COMMIT=$(cat SOURCE_COMMIT)
 unset DSPARK_V1_DUMP_DIR DSPARK_WORKER_TP_EMULATE
@@ -275,7 +275,7 @@ V1/RX gates, these are the existing launcher commands **on sparkhead only**,
 inside its already-open production-drained HOLD window (not run by N3):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd ~/dsv41-deploy
 bash offload/launch/start_exp.sh offload/launch/configs/E2-native-packed-async.env
 # Or E2-native-packed-sync.env, E3-native-expanded-{async,sync}.env,

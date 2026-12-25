@@ -30,7 +30,7 @@ import time
 from types import ModuleType
 from typing import Any, Callable, Iterable
 
-LOCK = Path.home() / 'dsv41-offload/locks/gpu-bc62df2a.lock'
+LOCK = Path.home() / 'dsv41-offload/locks/gpu-00000003.lock'
 ROUND_MS = (28.79, 31.86, 34.44, 37.76, 41.56, 43.68)
 DRAFT_MS = 4.4
 CAP = {1: 5, 2: 5, 3: 4, 4: 4}          # production n_out cap by active batch ([0,5,5,4,4])

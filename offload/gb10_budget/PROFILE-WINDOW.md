@@ -1,6 +1,6 @@
 # SP1-WINDOW coordinator sheet: one profiling HOLD, then a decision
 
-**For the coordinator (Deepseek / coordinator) only.** The lane wrote and CPU-tested everything here and ran none of it.
+**For the coordinator only.** The lane wrote and CPU-tested everything here and ran none of it.
 
 ## In plain language
 
@@ -31,7 +31,7 @@ Design and evidence:
 ## 2. Exact commands (Controller, reviewed clean checkout)
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd <reviewed checkout>                  # HEAD = the reviewed commit; no tracked changes
 C=$(git rev-parse HEAD)
 OUT=/opt/dsv41/campaigns/DSV41-OFFLOAD/SP1-W-$(date -u +%Y%m%dT%H%M%SZ)
@@ -43,7 +43,7 @@ bash offload/launch/windows/sp1_precheck.sh "$C" --out "$OUT"
 bash offload/launch/windows/sp1_window.sh --dry-run
 
 # 2c. the window. Add --stage-bundle if 2a said "run with --stage-bundle"
-WINDOW_COORDINATOR=Deepseek/coordinator bash offload/launch/windows/sp1_window.sh --execute \
+WINDOW_COORDINATOR=window/coordinator bash offload/launch/windows/sp1_window.sh --execute \
   --out "$OUT" --expected-experiment-commit "$C"
 
 # 2d. analysis (CPU, Controller; after the window, production already restored)
@@ -158,7 +158,7 @@ Some results are not decided by the trace:
 
 - `clocks-and-cooling` is a telemetry question: compare clock, power and temperature in `$OUT/telemetry-*.jsonl`.
 - `kv-dtype-change` stays excluded.
-- A large `attention` share has no owning hypothesis, and attention changes are out of scope. Report it to NDM; it
+- A large `attention` share has no owning hypothesis, and attention changes are out of scope. Report it to the owner; it
   does not start a lane.
 
 ## 6. Contingencies (each is a new HOLD, a fresh `$OUT` and the same reviewed commit; never pool cells across HOLDs)

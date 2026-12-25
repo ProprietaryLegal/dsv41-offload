@@ -9,8 +9,8 @@ No complete remote round, pair collective, acceptance or engine speedup is claim
 
 ## Conditions and evidence
 
-X86host, RTX3090 GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc only, exclusive
-`gpu-7744b44b.lock`, pinned CUDA visibility, acquisitions bounded to850s. No pair
+X86host, RTX3090 GPU-00000001-0000-0000-0000-000000000000 only, exclusive
+`gpu-00000001.lock`, pinned CUDA visibility, acquisitions bounded to850s. No pair
 access. Owner power cap325 W throughout; no clock/power changes. Driver580.126.20,
 CUDA12.6, Torch2.10.0+cu126, CUTLASS3.9.2
 `ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e`; sm_86-only cubin, FP32 accumulation,
@@ -165,11 +165,11 @@ weights, other GPUs, power/clock settings or external applications changed.
 
 ## Reproduce
 
-On X86host, source `~/.config/ndm/paths.sh`. The lane directory contains the pinned
+On X86host, source `~/.config/dsv41/paths.sh`. The lane directory contains the pinned
 source, build receipt, frozen current-worker reference and N1 formats snapshot.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 grouped_root=$HOME/dsv41-offload/kx-grouped
 grouped_python=$HOME/dsv41-offload/o2/venv/bin/python
 grouped_donor=/opt/dsv41/x86host-data/donors/cutlass-v3.9.2

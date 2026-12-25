@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .strict_summary import ARMS, mapping, number, record
 
-CARDS = ("GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93", "GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc")
+CARDS = ("GPU-00000002-0000-0000-0000-000000000000", "GPU-00000001-0000-0000-0000-000000000000")
 PHASES = ("load-and-prewarm", "serve", "done")
 
 

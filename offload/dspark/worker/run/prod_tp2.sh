@@ -101,7 +101,7 @@ case "$cmd" in
     [ -f ~/.config/systemd/user/$UNIT ] && echo "unit installed (enabled: $(systemctl --user is-enabled $UNIT 2>/dev/null || true))" \
       || { echo "unit not installed (install-unit)"; ok=0; }
     if [ -f ~/.config/systemd/user/$UNIT ]; then
-      grep -q '^ExecStart=.*gpu_locked\.sh .*gpu-c4e7a371\.lock .*gpu-7744b44b\.lock -- ' ~/.config/systemd/user/$UNIT \
+      grep -q '^ExecStart=.*gpu_locked\.sh .*gpu-00000002\.lock .*gpu-00000001\.lock -- ' ~/.config/systemd/user/$UNIT \
         && echo "unit holds both GPU locks (gpu_locked.sh)" \
         || { echo "installed unit has no GPU-lock hold (re-run install-unit)"; ok=0; }
     fi

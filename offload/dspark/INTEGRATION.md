@@ -1,4 +1,4 @@
-Status 2026-10-23: Original integration checklist retained; capacity/async production confirmed W5. Use promotion README and roadmap for current TP2/native gates. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Original integration checklist retained; capacity/async production confirmed W5. Use promotion README and roadmap for current TP2/native gates. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Remote DSpark drafter — Spark-side integration checklist (lane O3 → coordinator)
 

@@ -12,7 +12,7 @@ from collections.abc import Mapping
 from .assembly_paths import AssemblyPaths, parse_mappings
 from .copy_binding import digest, verify_copy
 
-COORDINATOR = 'Deepseek/coordinator'
+COORDINATOR = 'window/coordinator'
 
 
 def run(root: Path, smoke: Path, smoke_sha256: str, prompts: Path, context: Path,

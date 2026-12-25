@@ -23,7 +23,7 @@ from offload.dspark.d2.train.safety import GPU, SOLO_B
 
 REPO = Path(__file__).resolve().parents[4]
 HOME = Path('/home/x86host-user')  # rendered paths only; nothing is created there
-PRODUCTION_PAIR = ('7744b44b', 'c4e7a371')
+PRODUCTION_PAIR = ('00000001', '00000002')
 
 
 def runbook_args(commit: str) -> list[str]:
@@ -162,7 +162,7 @@ def test_full_output_inside_assembly_refused(tmp_path: Path) -> None:
         S.validate(replace(s, settings=replace(s.settings, output=P.ASSEMBLY/'full')))
 
 
-@pytest.mark.parametrize('pair', [('ref_gpu', 'GPU-7744b44b-0000-0000-0000-000000000000'), ('fast_gpu', GPU)])
+@pytest.mark.parametrize('pair', [('ref_gpu', 'GPU-00000001-0000-0000-0000-000000000000'), ('fast_gpu', GPU)])
 def test_settings_refuse_other_cards(tmp_path: Path, pair: tuple[str, str]) -> None:
     s = settings(tmp_path)
     with pytest.raises(ValueError, match='solo UUIDs'):
@@ -172,9 +172,9 @@ def test_settings_refuse_other_cards(tmp_path: Path, pair: tuple[str, str]) -> N
 def test_lock_script_refuses_any_other_uuid(tmp_path: Path) -> None:
     script = REPO/'offload/dspark/d2/train/run_pilot_locked.sh'
     home = tmp_path/'home'
-    (home/'.config/ndm').mkdir(parents=True)
-    (home/'.config/ndm/paths.sh').write_text('')
-    for uuid in ('GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc', ''):
+    (home/'.config/dsv41').mkdir(parents=True)
+    (home/'.config/dsv41/paths.sh').write_text('')
+    for uuid in ('GPU-00000001-0000-0000-0000-000000000000', ''):
         env = {'PATH': os.environ['PATH'], 'HOME': str(home), 'D2_TRAIN_ROOT': str(tmp_path), 'D2_PILOT_GPU': uuid}
         done = subprocess.run(['bash', str(script), 'x', '-c', 'pass'], env=env, capture_output=True, text=True)
         assert done.returncode != 0

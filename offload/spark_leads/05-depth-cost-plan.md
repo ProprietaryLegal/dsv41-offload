@@ -1,4 +1,4 @@
-Status 2026-10-23: X1 design superseded for immediate execution by SP2 policy audit/A-B plan; paired fit/held-out timing data still missing. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: X1 design superseded for immediate execution by SP2 policy audit/A-B plan; paired fit/held-out timing data still missing. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Depth-cost table and legal calibration
 

@@ -25,4 +25,4 @@ def test_execute_refuses_without_coordinator_before_interpreter(tmp_path):
     result = subprocess.run(['bash', str(SCRIPT), '--execute', '--root', str(tmp_path)],
                             env=env, text=True, capture_output=True)
     assert result.returncode == 2
-    assert 'D2_COORDINATOR=Deepseek/coordinator' in result.stderr
+    assert 'D2_COORDINATOR=window/coordinator' in result.stderr

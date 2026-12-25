@@ -24,7 +24,7 @@ SCRIPT = Path('/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/decode_close.sh')
 SCRIPT_SHA = 'a30a7b66b8a5bd4776022aa02327d941fc55a26c2ce8df899ffafb0659e27cfc'
 REPO = Path(__file__).resolve().parents[4]
 GEN_COMMIT = '1b8fc1c944cb2d7e23aeff9042c3a5915203746b'
-GEN_SHA = '56c2fd7152e8dd8a8ccbce2a2bf79ad1382a9f68d03f343fba25116c76ddfd7a'  # W12 w12.log GEN: line
+GEN_SHA = 'e9ab4aa236df0ce475b1c5fd25a8c4710c0ecc77d26b2d98cf78414033e4fd12'  # W12 w12.log GEN: line
 PY = '/home/operator/miniconda3/bin/python3'
 ERR_FILE = '/home/rank0user/dsv41-offload-run/d2-decode-d2pass2-r1/ERROR_COUNT.json'
 
@@ -100,7 +100,7 @@ class Rig:
         self.script = self.c/'W12/decode_close.sh'
         exe(self.script, text.replace(old_c, f'C={self.c}\n').replace(old_s, f'STATE={self.state}\n'))
         self.env = clean_env(PATH=f'{self.bin}:/usr/bin:/bin', TMUX_TMPDIR=str(self.tmux_dir), SHELL='/bin/bash',
-                             D2_COORDINATOR='Deepseek/coordinator', LC_ALL='C')
+                             D2_COORDINATOR='window/coordinator', LC_ALL='C')
         self.server: subprocess.Popen[bytes] | None = None
 
     def tmux(self, *args: str) -> subprocess.CompletedProcess[str]:

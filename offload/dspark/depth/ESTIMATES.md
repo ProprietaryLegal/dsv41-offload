@@ -12,7 +12,7 @@ actually empty context. Input target contexts are nominal; retain actual occupie
 ## Reproduce (CPU only, no server access)
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES='' "$HARNESS_PYTHON" -m offload.dspark.depth.screen \
   --results-root offload/results \
   --coordinator-results-root /opt/dsv41/repos/dsv41-deploy/offload/results \
@@ -27,7 +27,7 @@ Requested MEASURED input families:
 - `offload/results/W5-E1p/W5-E1p-{short,c32,c32x3,c32x4,c150}.jsonl`: TP2 + async, R3 runtime.
 - `offload/results/W5-prod/W5-prod-{short,c32}.jsonl`: ONE-CARD async production, reference only.
 - Coordinator tree `offload/results/K1/R1-{short,c32,c150,cap4}.jsonl`: ONE-CARD async with KV packing, separate
-  reference. MEASURED telemetry in R1-c32 shows c4e7a371 at 8,352 MiB and 7744b44b at one MiB; the W6 runner logs
+  reference. MEASURED telemetry in R1-c32 shows 00000002 at 8,352 MiB and 00000001 at one MiB; the W6 runner logs
   refer to the one-card production worker. It is not a TP2 replication.
 - `offload/results/n2-pair-w5/summary.json`, `k2-tp2.draft_p50_us`: MEASURED graph p50 at B1/B2/B3/B4 is
   2.0275 / 2.5122 / 2.8961 / 3.7219 ms for k5/n_out5. At n_out4 it is
@@ -42,7 +42,7 @@ Mixed prefill/decode runs are deliberately excluded from this steady decode mode
 
 Repo convention: `R = (1 + E[A]) / C`, with accepted drafts A excluding bonus and complete-round C.
 The batch formula below extends the numerator across active requests; its SSE-derived cost remains an ESTIMATED
-proxy. See [metric boundaries and bonus-inclusive paper comparisons](../../evidence/THROUGHPUT.md).
+proxy. See metric boundaries and bonus-inclusive paper comparisons (not published).
 
 For each run, S_i = accepted_position_i / request_rounds is MEASURED, already a prefix survival. Across repetitions
 we pool counts/rounds; we never multiply S_i again. An ESTIMATED steady full-batch numerator at depth d is

@@ -213,7 +213,7 @@ Required scheduler integration (still open; no speedup claim):
 CPU validation commands (no Spark/GPU access):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 TRITON_INTERPRET=1 "$HARNESS_PYTHON" \
   -m pytest -q -p no:cacheprovider offload/upstream_adopt/tests/test_replay.py
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 "$HARNESS_PYTHON" \

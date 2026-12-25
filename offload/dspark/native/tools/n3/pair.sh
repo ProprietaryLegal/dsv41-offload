@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # COORDINATOR ONLY. No service, Spark, power/clock or deployment changes.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 root=${N3_ROOT:-$HOME/dsv41-offload/n3}
 marker=$HOME/dsv41-offload/PAIR_OK
 marker_seen=0; marker_value=
@@ -36,8 +36,8 @@ cd "$root/repo"
 run() (
   name=$1; shift
   exec > "$output/$name.log" 2>&1
-  exec 8> "$HOME/dsv41-offload/locks/gpu-c4e7a371.lock"
-  exec 9> "$HOME/dsv41-offload/locks/gpu-7744b44b.lock"
+  exec 8> "$HOME/dsv41-offload/locks/gpu-00000002.lock"
+  exec 9> "$HOME/dsv41-offload/locks/gpu-00000001.lock"
   acquired=0
   for ((attempt=0; attempt<600; attempt++)); do
     window_valid || { echo 'pair authorization withdrawn' >&2; exit 1; }
@@ -49,7 +49,7 @@ run() (
   done
   [[ $acquired == 1 ]] || { echo 'pair locks unavailable after 600s' >&2; exit 1; }
   window_valid || { echo 'pair authorization withdrawn while waiting' >&2; exit 1; }
-  export CUDA_VISIBLE_DEVICES=GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93,GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc
+  export CUDA_VISIBLE_DEVICES=GPU-00000002-0000-0000-0000-000000000000,GPU-00000001-0000-0000-0000-000000000000
   export TORCH_CUDA_ARCH_LIST=8.6 MAX_JOBS=2 OMP_NUM_THREADS=8 TZ=UTC
   export PYTHONPATH="$root/repo" TORCH_EXTENSIONS_DIR="$root/build" TRITON_CACHE_DIR="$root/triton"
   export N3_PAIR_LOCKED=1 DSPARK_SOURCE_COMMIT=$(cat "$root/repo/SOURCE_COMMIT")

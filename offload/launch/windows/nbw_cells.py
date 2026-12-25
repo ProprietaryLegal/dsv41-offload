@@ -150,7 +150,7 @@ def near_tie(api: wc.Http, prompt: str, reference: str, text: str,
 def greedy(api: wc.Http, deadline: float, prompts: list[str], reference: list[dict[str, Json]],
            output: Path, near_tie_nats: float = NEAR_TIE_NATS) -> dict[str, Json]:
     # near_tie_nats defaults to NBW's registered 0.501; only a caller's own registration may pass another
-    # (TV1 r10: NDM 2026-10-27 "You can loosen the nats to .9").
+    # (TV1 r10: 0.9, by the owner's decision of 2026-10-27).
     rows: list[Json] = []
     for i, prompt in enumerate(prompts):
         ck.require(time.time() + 30 < deadline, 'greedy submission deadline reached')
@@ -191,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.execute:
         print('DRY RUN: NBW four public cells, T=1/top_p=1, 1500 tokens; six W5/K1 greedy checks; no network or file')
         return 0
-    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'coordinator required')
+    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'coordinator required')
     ck.require(not args.output.exists(), 'fresh cell output required')
     ck.require(time.time() < args.deadline_utc, 'submission deadline reached')
     api = Http(wc.URL)

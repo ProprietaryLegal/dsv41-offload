@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Both arithmetic policies on the reassigned solo UUID, separate bounded holds.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 root=${N4_ROOT:-$HOME/dsv41-offload/n4}
 out=${N4_REPEAT_OUTPUT:-$root/results/repeated}
 mkdir -p "$out"

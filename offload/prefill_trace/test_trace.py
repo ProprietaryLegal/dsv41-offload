@@ -200,7 +200,7 @@ def test_config_off_retains_exact_base_and_on_unique_mounts(tmp_path: Path) -> N
     env = {k: v for k, v in os.environ.items() if not k.startswith(('PF1_', 'K1_'))}
     env.update(PF1_TRACE_ROOT=str(output), PF1_TRACE_RUN='cpu-test')
     def source(config: str, enabled: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(['bash', '-euc', 'source ~/.config/ndm/paths.sh\n. ' + config + '\nprintf "%s\\n" "$OVERLAYS" "$EXP_DOCKER_ENV" "$EXTRA_DOCKER_ARGS"'],
+        return subprocess.run(['bash', '-euc', 'source ~/.config/dsv41/paths.sh\n. ' + config + '\nprintf "%s\\n" "$OVERLAYS" "$EXP_DOCKER_ENV" "$EXTRA_DOCKER_ARGS"'],
                               env={**env, 'PF1_TRACE': enabled}, cwd=REPO, text=True, capture_output=True)
     base = source('offload/launch/configs/D-kv6-async-pack.env', '0')
     off = source('offload/launch/configs/PF1-R2-trace.env', '0')

@@ -14,7 +14,7 @@
   "median_latency_cases_passed": 4,
   "median_latency_cases_total": 6,
   "scope": "Per-rank isolated expert kernels; no model/engine integration",
-  "conditions": "X86host dev UUID7744b44b, exclusive flock,325W owner cap,SM1695MHz,mem9501MHz,CUDA graph20replays x3trials",
+  "conditions": "X86host dev UUID00000001, exclusive flock,325W owner cap,SM1695MHz,mem9501MHz,CUDA graph20replays x3trials",
   "cases": [
     {
       "stage": 0,

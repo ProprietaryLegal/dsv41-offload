@@ -7,7 +7,7 @@ and inside a captured CUDA graph replayed with new ids; plus read_rows. Every ro
 EngramDiskTable reading the same shard. Failure injection (--inject): a server that freezes (SIGSTOP) or dies must be
 answered from the exact local rows, and remote reads must resume after it is back.
 
-    CUDA_VISIBLE_DEVICES=GPU-240876ad-... python3 test_remote_ext.py --image-common DIR --root REPO \\
+    CUDA_VISIBLE_DEVICES=GPU-00000004-... python3 test_remote_ext.py --image-common DIR --root REPO \\
         --shard /opt/dsv41/x86host-data/engram/model-00047-of-00048.safetensors --manifest REPO/manifest.json \\
         --endpoint rdma://10.202.28.1:18610@10.202.28.1 --row-start 0 --num-rows 192001740 [--inject PID]
 """

@@ -1,7 +1,7 @@
 """Lane E timing: the TP = 2 draft step against the one-card worker, same card class, same inputs (O2's D5 bench).
 
 Modes
-  solo  (one card, GPU-7744b44b): the one-card model (model.py), the TP code unsplit on the card (tp = 1: separates
+  solo  (one card, GPU-00000001): the one-card model (model.py), the TP code unsplit on the card (tp = 1: separates
         what the second card adds from what the code adds), and each TP rank's shard alone (TPDrafter
         solo_rank 0 / 1: the rank's own kernels with the collectives replaced by local stand-ins of the same shapes).
         A rank's solo time + the measured collectives is the TP = 2 step; the slower rank sets it.

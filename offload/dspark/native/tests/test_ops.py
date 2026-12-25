@@ -1,6 +1,6 @@
 """The native GPU ops against formats.py / reference.py on the real official tensors.
 
-GPU:  CUDA_VISIBLE_DEVICES=GPU-7744b44b-... python -m pytest -q offload/dspark/native/tests/test_ops.py
+GPU:  CUDA_VISIBLE_DEVICES=GPU-00000001-... python -m pytest -q offload/dspark/native/tests/test_ops.py
 CPU:  TRITON_INTERPRET=1 python -m pytest -q offload/dspark/native/tests/test_ops.py   (Triton interpreter; slow)
 """
 from __future__ import annotations

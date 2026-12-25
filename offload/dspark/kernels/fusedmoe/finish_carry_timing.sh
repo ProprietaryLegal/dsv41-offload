@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 kx_root="$HOME/dsv41-offload/kx-fusedmoe"
 kx_runner="$kx_root/src/offload/dspark/kernels/fusedmoe/run_locked.sh"
 "$kx_runner" -m pytest -xq offload/dspark/kernels/fusedmoe/test_fusedmoe.py \

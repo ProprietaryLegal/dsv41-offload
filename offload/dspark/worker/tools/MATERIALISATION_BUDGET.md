@@ -79,8 +79,8 @@ materialisation parity result is **pending** because the GPU window is closed.
 
 ## W1b measured update — second card, <20 GiB ceiling
 
-W1b replaces the original 9-GiB lane ceiling with 20 GiB on GPU-7744b44b.
-The live production worker remains on c4e7a371, so its ~8.1 GiB is not subtracted
+W1b replaces the original 9-GiB lane ceiling with 20 GiB on GPU-00000001.
+The live production worker remains on 00000002, so its ~8.1 GiB is not subtracted
 from this card. W1b uses one model at a time and retains the original packed
 weights. Host RAM was301 GiB available / swap0 immediately before the screens.
 

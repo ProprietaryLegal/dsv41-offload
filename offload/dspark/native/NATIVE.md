@@ -1,4 +1,4 @@
-Status 2026-10-23: Native representation/semantics record; later N4 official arithmetic and S20 assessment govern readiness. Old timing/acceptance tables are historical evidence. See [live roadmap](../../../documents/plans/roadmap.md) and [measured record](../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Native representation/semantics record; later N4 official arithmetic and S20 assessment govern readiness. Old timing/acceptance tables are historical evidence. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Native 1017 DSpark draft on the NVLink pair (N1-NATIVE)
 
@@ -175,7 +175,7 @@ reserved from those temporaries; the host peak is lane E's (identity verificatio
   base logits and Markov bias/sum are fp32. The four K6 serving arms retain the inherited engine policy:
   base logits, Markov bias and final sum round to BF16 (see §9); the K6 label is not an FP32-logit claim.
 
-## 7. Measured (2026-10-23 04:19-04:55Z, GPU-7744b44b, 325 W owner cap, SM 1695-1980 MHz; results in offload/results/n1/)
+## 7. Measured (2026-10-23 04:19-04:55Z, GPU-00000001, 325 W owner cap, SM 1695-1980 MHz; results in offload/results/n1/)
 
 Per card, one TP2 rank alone (solo rank 0: the rank's real shards and kernels, collectives replaced by same-shape
 stand-ins), 8 slots, 327,680 positions, graphs for B 1-4 x n_out 4/5 + inserts 8-128:
@@ -226,7 +226,7 @@ is added; the grouped native head epilogue's FIX1 FP32 default is unchanged.
 
 N2 tools live in `native/tools/n2/`. On X86host, stage the source into
 `~/dsv41-offload/n2/repo`, then run `queue.sh` in detached tmux. Every job
-uses `run_locked.sh`, pins only GPU-7744b44b, retains the inherited exclusive
+uses `run_locked.sh`, pins only GPU-00000001, retains the inherited exclusive
 lock and times out at 830s with at most 5s teardown. Logs include clocks,
 power, temperature and the unchanged owner power limit. `dense_screen`
 compares same-shard FP8/BF16 paths; `inmodel_check` audits actual model-call

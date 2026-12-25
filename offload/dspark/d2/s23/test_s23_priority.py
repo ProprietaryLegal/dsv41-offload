@@ -76,18 +76,18 @@ def test_kv_pressure_preempts_auxiliary_not_legal(asynchronous: bool, aux: int, 
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
-def test_ndm0_is_never_the_victim(asynchronous: bool) -> None:
+def test_owner0_is_never_the_victim(asynchronous: bool) -> None:
     e = engine()
     s = make_scheduler(e, asynchronous)
     s.encoder_cache_manager.free = lambda r: None
     s.requires_kv_delivery, s.processed_step_seq = False, 0     # real __init__ values without a KV connector
     s.kv_cache_manager = TightKV(capacity=300 + 1)
-    s.kv_cache_manager.used = {"ndm": 100, "legal": 100, "d2": 100}
-    decoding(e, s, "ndm", 0, arrival=2)
+    s.kv_cache_manager.used = {"owner": 100, "legal": 100, "d2": 100}
+    decoding(e, s, "owner", 0, arrival=2)
     decoding(e, s, "legal", 10, arrival=1)
     decoding(e, s, "d2", 20, arrival=0)
     s.schedule()
-    assert sorted(r.request_id for r in s.running) == ["legal", "ndm"]
+    assert sorted(r.request_id for r in s.running) == ["legal", "owner"]
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])

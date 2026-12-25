@@ -11,10 +11,10 @@ step time (numbers below).
 
 Raw data: `offload/results/o2/d5_bench.json` (final), `d5_bench_baseline.json` (before the D5 work),
 `d4_server_selftest.json` (end to end through the server and O1's transport).
-Commands (on x86host; GPU `GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93` only):
+Commands (on x86host; GPU `GPU-00000002-0000-0000-0000-000000000000` only):
 ```bash
 cd ~/dsv41-offload/o2/repo/offload/dspark
-export CUDA_VISIBLE_DEVICES=GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93
+export CUDA_VISIBLE_DEVICES=GPU-00000002-0000-0000-0000-000000000000
 ~/dsv41-offload/o2/venv/bin/python -m worker.tools.bench /opt/dsv41/x86host-data/dspark d5_bench.json 300
 OFL_PY_DIR=~/dsv41-offload/o2/lib OFL_LIB=~/dsv41-offload/o2/lib/libofl.so \
   ~/dsv41-offload/o2/venv/bin/python -m worker.tools.server_selftest /opt/dsv41/x86host-data/dspark selftest.json 18625
@@ -143,5 +143,5 @@ add 6 NVLink all-reduces of <= 200 KB per step (~12 us each) plus one argmax exc
 | 4 requests, n_out 4 | 4.51 ms | 3.99 ms | ~2.62 ms (-42 %) | ~3.2 ms |
 
 That would put every live batch size under the ~3.6 ms local drafter. Assumptions to check before building: the
-second card is the NVLink partner (`GPU-7744b44b`, not this lane's), the per-shard EXL3 kernels keep their per-byte
+second card is the NVLink partner (`GPU-00000001`, not this lane's), the per-shard EXL3 kernels keep their per-byte
 efficiency at half the width, and the all-reduce latency holds inside CUDA graphs on two processes or one.

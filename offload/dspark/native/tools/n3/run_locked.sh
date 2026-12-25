@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Detached tmux caller; lock released after each bounded job.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 root=${N3_ROOT:-$HOME/dsv41-offload/n3}
 name=${1:?job name}; shift
 mkdir -p "$root/logs" "$root/results"
@@ -9,15 +9,15 @@ exec >> "$root/logs/$name.log" 2>&1
 cd "$root/repo"
 marker=$HOME/dsv41-offload/PAIR_OK
 if [[ -e $marker ]]; then echo "PAIR_OK present: solo step refused: $(cat "$marker")" >&2; exit 1; fi
-ssh -o BatchMode=yes controller 'source ~/.config/ndm/paths.sh; tail -4 /opt/dsv41/campaigns/DSV41-OFFLOAD/LANES.md' > "$root/logs/$name.lanes.txt"
+ssh -o BatchMode=yes controller 'source ~/.config/dsv41/paths.sh; tail -4 /opt/dsv41/campaigns/DSV41-OFFLOAD/LANES.md' > "$root/logs/$name.lanes.txt"
 cat "$root/logs/$name.lanes.txt"
 nvidia-smi -L
 free -g
-exec 9> "$HOME/dsv41-offload/locks/gpu-7744b44b.lock"
+exec 9> "$HOME/dsv41-offload/locks/gpu-00000001.lock"
 echo "$(date -u +%FT%TZ) waiting $name"
 flock -w 3600 9
 [[ ! -e $marker ]] || { echo 'PAIR_OK appeared while waiting; refusing' >&2; exit 1; }
-export CUDA_VISIBLE_DEVICES=GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc
+export CUDA_VISIBLE_DEVICES=GPU-00000001-0000-0000-0000-000000000000
 export TORCH_CUDA_ARCH_LIST=8.6 MAX_JOBS=2 OMP_NUM_THREADS=8
 export TORCH_EXTENSIONS_DIR="$root/build" TRITON_CACHE_DIR="$root/triton" PYTHONPATH="$root/repo"
 export KX_FP8DENSE_LOCK_FD=9 KX_FP8DENSE_LOCKED=1 KX_FUSEDMOE_LOCKED=1

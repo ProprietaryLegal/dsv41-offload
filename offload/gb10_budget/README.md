@@ -3,7 +3,7 @@
 CPU-only analysis and preparation:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES= "$HARNESS_PYTHON" -m offload.gb10_budget.evidence \
   --results offload/results --extra-results /opt/dsv41/repos/dsv41-deploy/offload/results/K1 \
   --output /opt/dsv41/campaigns/DSV41-OFFLOAD/SP1-evidence.json
@@ -58,11 +58,11 @@ coverage, a CUDA-graph visibility flag, client-side profiler overhead from the c
 Verification (CPU only):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES= "$HARNESS_PYTHON" -m pytest -q offload/gb10_budget
 "$HARNESS_PYTHON" -m mypy --strict --explicit-package-bases offload/gb10_budget
 ```
 
-Rate comparisons follow [the repo convention](../evidence/THROUGHPUT.md): `R = (1 + E[A]) / C`, accepted drafts
+Rate comparisons follow the repo convention (not published): `R = (1 + E[A]) / C`, accepted drafts
 exclude bonus, complete-round C includes dependencies/host gaps. Component timelines and SSE delivery p50 do not
-by themselves measure C. [EV1 sampled timing](../evidence/TIMING.md) adds round correlation and actual row counts.
+by themselves measure C. EV1 sampled timing (not published) adds round correlation and actual row counts.

@@ -2,11 +2,11 @@
 
 These scripts are prepared on Controller, CPU only. The default and `--dry-run` print the full
 command plan without executing commands, reading a Spark, starting processes or creating results.
-Only Deepseek / coordinator runs `--execute`, after independent review and staging the merged
+Only the coordinator runs `--execute`, after independent review and staging the merged
 checkout. No runner opens/closes the Spark window, restores production or promotes a candidate.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 bash offload/launch/windows/native_pair.sh --dry-run r000008_b0,r000009_b0
 bash offload/launch/windows/native.sh --dry-run offload/launch/configs/D-kv6-async-process-nap-lazy.env 1604926 1604926 /private/measured-native-timing.json
 ```
@@ -16,7 +16,7 @@ not measurements by WR1. Use the production-equivalent K2 configuration and exac
 that window (packing must match between arms). Native uses the calibrated staged config
 `offload/launch/configs/WR1-E4-native-kx2-async-calibrated.env`. The runner never edits tracked configs.
 
-For execution set `WINDOW_COORDINATOR=Deepseek/coordinator`, `WINDOW_HOOK=/absolute/executable`,
+For execution set `WINDOW_COORDINATOR=window/coordinator`, `WINDOW_HOOK=/absolute/executable`,
 and optionally `WINDOW_OUT` to a **new** directory inside the campaign. Optional `WINDOW_HEAD`,
 `WINDOW_PEER`, `WINDOW_X86HOST`, `WINDOW_REMOTE_REPO` (relative to remote home) and `WINDOW_URL`
 select reviewed deployments. The experiment launcher currently owns port 8001 and container
@@ -91,7 +91,7 @@ lock acquisition; do not wrap N4 in the pre-promotion `pair_window.sh run` hold.
 ## CPU verification
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 "$HARNESS_PYTHON" -m unittest discover -s offload/launch/windows/tests -v
 "$HARNESS_PYTHON" -m mypy --strict offload/launch/windows/checks.py
 shellcheck -x offload/launch/windows/*.sh

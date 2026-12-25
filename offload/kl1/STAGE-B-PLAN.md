@@ -57,7 +57,7 @@ variants under the scoped bitwise oracles below. Nothing is built for serving un
 
 `offload/launch/windows/kl1_window.py` (`KL1Live(pf.Live)`) and `kl1_window.sh` implement the window. Do not run bare
 Docker commands by hand. Default/dry mode performs no command, network request or file write. `--execute` and the
-read-only `--precheck` require `WINDOW_COORDINATOR=Deepseek/coordinator`, a fresh local campaign output directory, a
+read-only `--precheck` require `WINDOW_COORDINATOR=window/coordinator`, a fresh local campaign output directory, a
 full reviewed local commit and a clean separate remote experiment checkout. `--precheck` cannot stage a bundle.
 `--execute --stage-bundle` may use PF1's reviewed bundle staging if the separate experiment checkout already exists
 but differs. No production checkout or W8 script is edited.
@@ -99,7 +99,7 @@ Only the coordinator runs the following from the **reviewed merge checkout on Co
 not authorization for this headless lane to contact any host. Supply the full reviewed SHA in `REVIEWED` first.
 
 ```bash
-source "$HOME/.config/ndm/paths.sh"
+source "$HOME/.config/dsv41/paths.sh"
 : "${REVIEWED:?set REVIEWED to the full 40-hex reviewed merge commit}"
 CAMPAIGN=/opt/dsv41/campaigns/DSV41-OFFLOAD
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
@@ -111,12 +111,12 @@ export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
 /home/operator/miniconda3/bin/python3 -m offload.launch.windows.kl1_window --dry-run
 
 # Coordinator only: read-only remote precheck; no HOLD, no stop and no bench.
-WINDOW_COORDINATOR=Deepseek/coordinator /home/operator/miniconda3/bin/python3 \
+WINDOW_COORDINATOR=window/coordinator /home/operator/miniconda3/bin/python3 \
   -m offload.launch.windows.kl1_window --precheck --out "$PRE" \
   --expected-experiment-commit "$REVIEWED"
 
 # Coordinator only: supervised HOLD/window/restore; fresh OUT. Optional --stage-bundle as described above.
-WINDOW_COORDINATOR=Deepseek/coordinator /home/operator/miniconda3/bin/python3 \
+WINDOW_COORDINATOR=window/coordinator /home/operator/miniconda3/bin/python3 \
   -m offload.launch.windows.kl1_window --execute --out "$OUT" \
   --expected-experiment-commit "$REVIEWED"
 
@@ -188,7 +188,7 @@ at HOLD+40 and complete restore by HOLD+55 even if a build, benchmark or copy ta
    `deepseek_v41` would need to call `fused_moe_forward` (today only `deepseek_v4/model.py:1034/1111` does).
    Hash-routed layers are excluded. The kernel author's 2026-10-11 log (`moe_method.py:53`) recorded only 1.02–1.03×
    at 4–6 rows (0.98× at one row), already near this threshold; these are prior results, not measurements of this window.
-5. **16-row runs (B4 shared-expert re-read).** Only if NDM wants B4. First a B4 control, then a build.
+5. **16-row runs (B4 shared-expert re-read).** Only if the owner wants B4. First a B4 control, then a build.
 
 ## CPU tests for the harness
 

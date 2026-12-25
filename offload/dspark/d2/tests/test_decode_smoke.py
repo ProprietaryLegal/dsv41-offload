@@ -154,7 +154,7 @@ def test_top20_ok_ranks_by_value_and_accepts_the_sampled_entry(case, ok):
 
 
 def test_window_gate_requires_continuous_real_drain_evidence():
-    good = {'source':'a'*40, 'coordinator':'Deepseek/coordinator', 'created_unix':1000,
+    good = {'source':'a'*40, 'coordinator':'window/coordinator', 'created_unix':1000,
         'drain_samples':[{'t':t,'metrics':'vllm:num_requests_running{} 0\nvllm:num_requests_waiting{} 0\n'}
                          for t in range(0,301,10)]}
     M.window_gate(good, 'a'*40, 1001)
@@ -181,7 +181,7 @@ def base_fixture(tmp_path):
     review = tmp_path/'review.json'
     after = A.render(data, 'a'*40, 'run1')
     review.write_text(json.dumps({'schema':'d2.decode-apply-review.v1','approved':True,
-        'coordinator':'Deepseek/coordinator','source':'a'*40,'base_commit':A.BASE_COMMIT,
+        'coordinator':'window/coordinator','source':'a'*40,'base_commit':A.BASE_COMMIT,
         'base_env_sha256':A.BASE_ENV,'capture_env_sha256':hashlib.sha256(after).hexdigest()}))
     return data, start, (log/'files.json').read_bytes(), review
 

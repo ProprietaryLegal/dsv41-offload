@@ -59,10 +59,10 @@ Use the frozen real candidate checkpoint only after G1 and the approved pilot;
 a synthetic checkpoint can only provide a labelled rehearsal.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export D2_TRAIN_ROOT=$HOME/dsv41-offload/d2/pilot/amend6-20261023
 export D2_GIT_SHA=$(cat "$D2_TRAIN_ROOT/SOURCE_COMMIT")
-export D2_PILOT_GPU=GPU-240876ad-ea42-47de-1b8d-f6153810b7e1
+export D2_PILOT_GPU=GPU-00000004-0000-0000-0000-000000000000
 export TMPDIR=/opt/dsv41/x86host-data/d2/pilot/worker-eval-scratch
 mkdir -p "$TMPDIR"
 free -g
@@ -91,9 +91,9 @@ evaluation record, not a deployment receipt.
 After the emulated memory/correctness screen, the same command with `--two-solos`
 can exercise physical TP2 over PCIe. It must run under a detached supervisor with
 BOTH inherited nonblocking individual locks: fd 8 on
-`~/dsv41-offload/locks/gpu-240876ad.lock`, fd 9 on
-`~/dsv41-offload/locks/gpu-bc62df2a.lock`, and
-`CUDA_VISIBLE_DEVICES=GPU-240876ad-ea42-47de-1b8d-f6153810b7e1,GPU-bc62df2a-59cf-9828-7d43-558d1355bab7`,
+`~/dsv41-offload/locks/gpu-00000004.lock`, fd 9 on
+`~/dsv41-offload/locks/gpu-00000003.lock`, and
+`CUDA_VISIBLE_DEVICES=GPU-00000004-0000-0000-0000-000000000000,GPU-00000003-0000-0000-0000-000000000000`,
 `D2_ADAPTER_EVAL=1`. `require_evaluation_lease(False)` proves BOTH inherited
 flocks are already held and owned, and rejects every other UUID pair before
 CUDA. The one-solo `lease.py` intentionally refuses a two-card environment; do
@@ -101,7 +101,7 @@ not reuse it as if it supervised both cards. The coordinator must supply the
 matching two-card supervision/telemetry window before that run. Check both caps
 remain 225 W, no swap, available memory and peer support. No claim is made that
 these solos have NVLink or reproduce production-pair timing. The production
-c4e7a371/7744b44b pair and its units are never part of this command.
+00000002/00000001 pair and its units are never part of this command.
 
 Budget ESTIMATED 1 GPU-hour for worker qualification (e.g. 30 minutes on two
 solos) plus reference/model load, process startup, graph capture and I/O. Record

@@ -1,6 +1,6 @@
 # PF1-WINDOW coordinator sheet: attributing the 524,288 cold-prefill cost
 
-For the coordinator (Claude session Deepseek / coordinator) only. The PF1-WINDOW lane wrote and CPU-rehearsed everything
+For the coordinator only. The PF1-WINDOW lane wrote and CPU-rehearsed everything
 here. It never ran the precheck, the runner or any command below against sparkhead, sparkworker-wired or x86host. Every duration is
 **ESTIMATED** (from the MEASURED inputs in `PF1-WINDOW-DESIGN.md`); every threshold is a window-reading rule, not a K1
 promotion gate (those are unchanged).
@@ -38,7 +38,7 @@ promotion gate (those are unchanged).
    no tracked changes.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
 export PF1_REVIEWED_COMMIT=$(git rev-parse HEAD)          # in the clean reviewed checkout
 export PF1_OUT=/opt/dsv41/campaigns/DSV41-OFFLOAD/PF1-W1-$(date -u +%Y%m%dT%H%M%SZ)
@@ -98,7 +98,7 @@ before the HOLD so that a failure costs no production time (code `offload/launch
 ```bash
 bash offload/launch/windows/pf1_window.sh --dry-run        # the full plan; no command, network or file
 
-export WINDOW_COORDINATOR=Deepseek/coordinator
+export WINDOW_COORDINATOR=window/coordinator
 bash offload/launch/windows/pf1_window.sh --execute \
   --expected-experiment-commit "$PF1_REVIEWED_COMMIT" \
   --out "$PF1_OUT"                                          # add --stage-bundle if the precheck said so
@@ -207,7 +207,7 @@ Expected size of the effect (ESTIMATED from MEASURED S18):
 ## 5. Which result justifies which next step
 
 The design numbers (≥ 10 % gap, < 5 %, 3 % spread, coverage and share cut-offs) are reading rules for this window. K1's
-promotion gates and NDM's 5 % speed-loss rule are unchanged.
+promotion gates and the owner's 5 % speed-loss rule are unchanged.
 
 | Result | Reading | Next step |
 |---|---|---|
@@ -220,8 +220,8 @@ promotion gates and NDM's 5 % speed-loss rule are unchanged.
 | … `collective.*` | transfer **and wait**: usually a symptom | compare both ranks. A candidate only if an upstream span on the other rank grew; otherwise treat it as "no single span" (next row) |
 | **REPRODUCED**, coverage ≥ 0.8, no family with share ≥ 0.5 | the cost is spread out or in uninstrumented native/fused code | No fix candidate from this trace. Decide between a profiler-timeline design (a new lane; not this recipe) and the promote/abandon rows below |
 | **REPRODUCED**, coverage < 0.5 | the cost is outside `chunk.total`: input-batch preparation, scheduling, sampling, proxy or drafter (the trace excludes these) | No fix candidate yet; next: a host-side timing design (a new lane) |
-| **REPRODUCED**, and no fix is within reach, or a fix fails its own window | the cost is real and stays | **Promote 524,288 with the cost accepted**: NDM's decision on the window's MEASURED medians (150K and 300K TTFT at each cap). It needs an explicit NDM waiver of the 5 % speed-loss rule. K1's other gates are unchanged |
-| as above, and NDM declines the cost | — | **Abandon 524,288 for now**: production stays at 327,680; the PF1 line closes, with the window's evidence recorded |
+| **REPRODUCED**, and no fix is within reach, or a fix fails its own window | the cost is real and stays | **Promote 524,288 with the cost accepted**: the owner's decision on the window's MEASURED medians (150K and 300K TTFT at each cap). It needs an explicit waiver by the owner of the 5 % speed-loss rule. K1's other gates are unchanged |
+| as above, and the owner declines the cost | — | **Abandon 524,288 for now**: production stays at 327,680; the PF1 line closes, with the window's evidence recorded |
 | the same safety STOP twice (memory, swap, identity, foreign demand) | the apparatus is not safe as built | **Stop**: no rerun until the cause is understood and the runner is re-reviewed |
 
 ## 6. ESTIMATED minutes per HOLD
@@ -274,10 +274,10 @@ gates are unchanged. Reserve **ESTIMATED 27 minutes HOLD** for the two cause arm
 From a clean reviewed checkout, the coordinator alone runs:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export PF1_REVIEWED_COMMIT=$(git rev-parse HEAD)
 export PF1_CAUSE_OUT=/opt/dsv41/campaigns/DSV41-OFFLOAD/PF1-CW-$(date -u +%Y%m%dT%H%M%SZ)
-export WINDOW_COORDINATOR=Deepseek/coordinator
+export WINDOW_COORDINATOR=window/coordinator
 bash offload/launch/windows/pf1_window.sh --execute --phase cause --cause-t0 \
   --gate-from /opt/dsv41/campaigns/DSV41-OFFLOAD/PF1-W1-20261025T234254Z \
   --expected-experiment-commit "$PF1_REVIEWED_COMMIT" \

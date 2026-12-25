@@ -4,7 +4,7 @@ Measured on x86host with the worker as the systemd unit builds it (`server.build
 CUDA graphs for 1-4 requests x n_out 1-5 at k = 5, each with a WANT_MARGIN twin, insert graphs for 8/16/32/64/128
 rows). Table: commit bccdbf2 (25 graphs); the margin twins (4e3e9bd, 45 graphs) add 68 MiB: 8,152 MiB in total. Source: `DSparkDrafter.memory_table()`, torch's allocator, `nvidia-smi`, `/proc/<pid>/status`.
 
-## GPU (RTX 3090 `GPU-c4e7a371`, 24 GiB)
+## GPU (RTX 3090 `GPU-00000002`, 24 GiB)
 
 | item | representation | MiB |
 |---|---|---|

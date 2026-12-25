@@ -1,6 +1,6 @@
 # PF1-CAUSE2 item 3: the matched window (`pf1_window.py --phase match`)
 
-Status: CPU-rehearsed on Controller with fakes; **not run**. Coordinator (Deepseek / coordinator) execution only.
+Status: CPU-rehearsed on Controller with fakes; **not run**. Coordinator execution only.
 This reading is pre-registered: written 2026-10-26 before any match window. MEASURED / ESTIMATED as in DIFF.md.
 
 ## Plain language
@@ -18,7 +18,7 @@ This reading is pre-registered: written 2026-10-26 before any match window. MEAS
 ## Coordinator command (after review and integration; never run by a lane)
 
 ```bash
-WINDOW_COORDINATOR=Deepseek/coordinator python3 -m offload.launch.windows.pf1_window --execute --phase match \
+WINDOW_COORDINATOR=window/coordinator python3 -m offload.launch.windows.pf1_window --execute --phase match \
   --cause-from /opt/dsv41/campaigns/DSV41-OFFLOAD/PF1-CW-20261026T024340Z \
   --out /opt/dsv41/campaigns/DSV41-OFFLOAD/PF1-MATCH-<UTC> \
   --expected-experiment-commit <reviewed full sha> [--stage-bundle]

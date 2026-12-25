@@ -75,7 +75,7 @@ and the reviewed `offload/kvpack` helper/overlay; do not merge the entire
 experiment branch into main. Recheck current production files and async package:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 git log -4 --oneline main
 git apply --check offload/promote/k1/dsv41.env.327680.patch offload/promote/k1/start.sh.patch
 CUDA_VISIBLE_DEVICES='' python3 -m pytest -q -p no:cacheprovider offload/promote/k1/test_promotion.py
@@ -102,7 +102,7 @@ checks. A different manifest, image base or staged copy is a hard refusal.
 ### Production window at 327,680
 
 Only the coordinator runs these steps. Pause D2 generation and all producers,
-coordinate with local-law, and confirm running/waiting request gauges are both
+coordinate with the drafting client, and confirm running/waiting request gauges are both
 zero. Keep HOLD and node placeholders through the post-start probes; opening a
 window alone does not pause API clients.
 
@@ -172,7 +172,7 @@ window alone does not pause API clients.
    is permitted or required.
 
 6. After all probes pass, record aggregates and elapsed start time, close with
-   `offload/launch/window.sh close`, and resume producers. local-law's advertised
+   `offload/launch/window.sh close`, and resume producers. The drafting client's advertised
    context remains 327680. Any later context change requires its own measured
    server change and coordinated metadata update.
 
@@ -180,7 +180,7 @@ window alone does not pause API clients.
 
 S18 did **not** approve R5. Cold prefill rose **35.45% at 150K** (93.36 versus
 68.92 seconds) and **35.79% at 32K** (19.76 versus 14.55 seconds); corruption
-waves slowed 22–32%. This breaks NDM's approximately 5% speed-loss rule even
+waves slowed 22–32%. This breaks the owner's approximately 5% speed-loss rule even
 though decode and long-context correctness passed. The cause is unproven. Keep
 this form for later investigation and a new explicit final R5 PROMOTE receipt.
 
@@ -198,7 +198,7 @@ TP2 long-position evidence was missing. With the production TP2 worker live,
 require fresh stats showing drafts accepted beyond 327680. Repeat the 500K
 prefix-identity pair against its cold/cold floor, and watch memory during long
 concurrent prompts (S18 observed sparkhead at 3.09 GiB during 2 × 500K). Update
-local-law's advertised cap only after every production check passes.
+the drafting client's advertised cap only after every production check passes.
 
 ## Rollback
 

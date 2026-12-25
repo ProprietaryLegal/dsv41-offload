@@ -76,7 +76,7 @@ The excess is reported alongside S18's 0.163.
 Why these thresholds:
 
 - **10 %** is more than 6 × W13's largest measured start-to-start spread, and far below S18's 35 %.
-- **5 %** is NDM's speed-loss rule (S18 verdict).
+- **5 %** is the owner's speed-loss rule (S18 verdict).
 - **3 %** is about 2 × W13's largest paired spread.
 
 These are window-design thresholds, not promotion gates. K1's promotion gates are unchanged.

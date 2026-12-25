@@ -1,8 +1,8 @@
 # DeepSeek-V4.1-Flash-1017 — production operations on the Sparks and x86host
 
-Status 2026-10-23: last recorded production is **main 3c1dc6b / prod-async-20261023**: legal-v2a target on both Sparks, remote Engram, one-card x86host capacity drafter and the supervised **async process proxy with nap**. Source: [Window 5 production switch](offload/results/COMPARISON.md#production-switch-async-on-the-one-card-worker-13491358z). DOC1 did not contact the hosts; verify the saved production receipt before acting. This worktree carries experiment/development configuration and is not the production checkout.
+Status 2026-10-23: last recorded production is **main 3c1dc6b / prod-async-20261023**: legal-v2a target on both Sparks, remote Engram, one-card x86host capacity drafter and the supervised **async process proxy with nap**. Source: Window 5 production switch (not published). DOC1 did not contact the hosts; verify the saved production receipt before acting. This worktree carries experiment/development configuration and is not the production checkout.
 
-**Tonight:** TP2 K2 x86host worker promotion retains async; K1 packing at 524,288 is a separate restart after final S18 and S22 checks. Until those receipts exist, use the recorded one-card/327,680 state. The [documentation index](documents/README.md) maps components and decisions; the [one live roadmap](documents/plans/roadmap.md) orders the gates. Preserve legal-v2a throughout routine runtime rollback; changing back to stock model weights is a separate choice.
+**Tonight:** TP2 K2 x86host worker promotion retains async; K1 packing at 524,288 is a separate restart after final S18 and S22 checks. Until those receipts exist, use the recorded one-card/327,680 state. The documentation index (not published) maps components and decisions; the one live roadmap (not published) orders the gates. Preserve legal-v2a throughout routine runtime rollback; changing back to stock model weights is a separate choice.
 
 OpenAI-compatible API: **http://HEAD_IP:8000/v1** (LAN). Also reachable at http://localhost:8000/v1 on sparkhead
 and through Tailscale at TAILNET_IP:8000. Model name: `DeepSeek-V4.1-Flash-1017-EXL3-Spark-TP2`. No API key is configured: keep port 8000 on a private network.
@@ -50,7 +50,7 @@ The selected async settings are process mode, spin 50 µs / nap 20 µs, lazy CUD
 
 ## Maintenance windows and GPU ownership
 
-Only coordinator Deepseek / coordinator integrates, restarts or benchmarks the Sparks. [window.sh](offload/launch/window.sh) owns the Spark maintenance window: on sparkhead's reviewed experiment checkout, `offload/launch/window.sh open "<purpose>"`, perform the reviewed experiment, restore the recorded production checkout on :8000, then `offload/launch/window.sh close`. Open drains running/waiting requests, writes `~/dsv41-deploy/HOLD` and holds both nodes against the narration waiter; close refuses unless :8000 serves legal-v2a. Pause D2 generation before a later window. Preserve the coordinator's BENCH_ACTIVE/telemetry protocol. Never update the checkout while a runner uses it.
+Only the coordinator integrates, restarts or benchmarks the Sparks. [window.sh](offload/launch/window.sh) owns the Spark maintenance window: on sparkhead's reviewed experiment checkout, `offload/launch/window.sh open "<purpose>"`, perform the reviewed experiment, restore the recorded production checkout on :8000, then `offload/launch/window.sh close`. Open drains running/waiting requests, writes `~/dsv41-deploy/HOLD` and holds both nodes against the narration waiter; close refuses unless :8000 serves legal-v2a. Pause D2 generation before a later window. Preserve the coordinator's BENCH_ACTIVE/telemetry protocol. Never update the checkout while a runner uses it.
 
 Before TP2 promotion, pair windows use [pair_window.sh](offload/launch/pair_window.sh) and its retained coordinator hold. After promotion, the production worker itself holds both GPU locks through `gpu_locked.sh`; use [prod_window.sh](offload/launch/prod_window.sh) on x86host:
 
@@ -58,10 +58,10 @@ Before TP2 promotion, pair windows use [pair_window.sh](offload/launch/pair_wind
 |---|---|
 | `bash ~/dsv41-offload/prod_window.sh status` | Units, markers, lock holders and queued waiters |
 | `bash ~/dsv41-offload/prod_window.sh pair COORD` | Both production draft cards assigned to the named pair window; Spark target stays up and runs target-only |
-| `bash ~/dsv41-offload/prod_window.sh train <LANE>` | Optional fallback to one-card production so the named owner can use 7744b44b; normal D2 work now uses the solo cards |
+| `bash ~/dsv41-offload/prod_window.sh train <LANE>` | Optional fallback to one-card production so the named owner can use 00000001; normal D2 work now uses the solo cards |
 | `bash ~/dsv41-offload/prod_window.sh close` | Removes markers, waits for lane locks, restores TP2 and ends with `PRODUCTION HOLD OK` |
 
-After promotion `pair_window.sh` refuses. Lanes use nonblocking locks only, stop/checkpoint when their marker is withdrawn, and never replace a lock file. If TP2 fails for a p2p/venv/model cause, restore the one-card unit as the promotion runbook directs; do not keep production target-only while debugging. Detailed ownership and checks: [dual-3090 plan](documents/plans/2026-10-23-dual3090-plan.md), [promotion rollback](offload/promote/async-tp2/README.md#rollback-under-10-min-x86host-and-the-sparks-in-parallel).
+After promotion `pair_window.sh` refuses. Lanes use nonblocking locks only, stop/checkpoint when their marker is withdrawn, and never replace a lock file. If TP2 fails for a p2p/venv/model cause, restore the one-card unit as the promotion runbook directs; do not keep production target-only while debugging. Detailed ownership and checks: dual-3090 plan (not published), [promotion rollback](offload/promote/async-tp2/README.md#rollback-under-10-min-x86host-and-the-sparks-in-parallel).
 
 ## Logs and evidence
 
@@ -71,7 +71,7 @@ After promotion `pair_window.sh` refuses. Lanes use nonblocking locks only, stop
 | Spark rank 0 `/tmp/dsv41-remote-dspark.json` inside `dsv41-serve` | Aggregate current-pid remote/proxy state after a fresh stats mark |
 | x86host `~/dsv41-offload/prod/logs/dspark-worker.log` and `~/dsv41-offload/prod/run/dspark-worker.status.json` | Production worker readiness, HELLO session, arm/identity, `tp: 2` after TP2 promotion, errors |
 | x86host `journalctl --user -u dsv41-engram.service` and selected drafter unit | Service lifecycle; see component guides for configured file logs |
-| `offload/results/<run>/` | Benchmark JSONL, startup/stats/telemetry aggregates; [COMPARISON](offload/results/COMPARISON.md) owns measured conclusions |
+| `offload/results/<run>/` | Benchmark JSONL, startup/stats/telemetry aggregates; COMPARISON (not published) owns measured conclusions |
 | Controller `/opt/dsv41/campaigns/DSV41-OFFLOAD/` | `LANES.md`, lane progress/reports, W5/W6/W6b runner logs and promotion/review receipts; keep outside git |
 
 ## Runtime rollback
@@ -118,7 +118,7 @@ curl http://HEAD_IP:8000/v1/chat/completions -H 'Content-Type: application/json'
 | what differs | 1,414 routed experts in 16 layers (2-10, 12, 14-18, 25) moved bits toward legal-leaning experts and were re-encoded on the baseline's own calibration (sudoingX cal_v3). Same total bytes; everything else byte-identical | — |
 | KLD vs native 1017 | legal 0.0249 (−9.0%), general 0.0204 (+1.5%; math +7.6%, extraction/preservation +3-4%) | legal 0.0274, general 0.0201 |
 | plan sha256 | `ebf315ef…` (`exl3_moe_plan.json`, identical on both nodes) | |
-| publishing | **public** on Hugging Face since 2026-10-21 as `ProprietaryLegal/DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark` (NDM 2026-10-27: "leave current legal weights public"); the old "local only" note (plan derived from local grpo-builder opinions; `CANDIDATE_MANIFEST.json`) is superseded for these weights | public HF weights |
+| publishing | **public** on Hugging Face since 2026-10-21 as `ProprietaryLegal/DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark` (confirmed by the owner on 2026-10-27); the old "local only" note in `CANDIDATE_MANIFEST.json` is superseded for these weights | public HF weights |
 
 Served under the same model name, so clients need no change; `/v1/models` → `root` shows which directory is loaded.
 Details: `~/dsv41-legal/reports/` and `~/dsv41-legal/STATUS.md`.

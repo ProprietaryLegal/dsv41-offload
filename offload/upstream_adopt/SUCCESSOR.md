@@ -46,7 +46,7 @@ statements and state boundaries, not native kernel parity or hardware liveness.
 Reproduce on Controller, with no network or GPU:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 TRITON_INTERPRET=1 \
   "$HARNESS_PYTHON" -m pytest -q -p no:cacheprovider \
   --basetemp=/opt/dsv41/campaigns/DSV41-OFFLOAD/scratch/UP2-R2/pytest \

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run ON x86host after building ofl_loopback here. Own listener and synthetic CPU data only.
 set -euo pipefail
-source "$HOME/.config/ndm/paths.sh"
+source "$HOME/.config/dsv41/paths.sh"
 cd "$HOME/dsv41-offload/r1"
 ip -o -4 addr show | awk '$4 == "10.202.28.1/30" {found=1} END {exit !found}'
 ./ofl_loopback 18671 300 0 2000000 -1 -1 > loopback-burst-unpinned.jsonl 2> loopback-burst-unpinned.stderr

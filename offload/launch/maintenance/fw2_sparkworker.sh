@@ -106,7 +106,7 @@ case "${1:-}" in
     q "REBOOT issued; waiting up to 45 min for a new boot (firmware capsules may reboot more than once; never power it off)"
     sleep 60; deadline=$((SECONDS + 2640))
     until b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ -n "$b" ] && [ "$b" != "$old" ] || [ $SECONDS -ge $deadline ]; do sleep 30; done
-    b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ "$b" != "$old" ] || die "sparkworker not back on a NEW boot after 45 min (same boot = the reboot never happened): ask NDM to look at it (power LED, display); do NOT power-cycle during a firmware flash"
+    b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ "$b" != "$old" ] || die "sparkworker not back on a NEW boot after 45 min (same boot = the reboot never happened): ask the owner to look at it (power LED, display); do NOT power-cycle during a firmware flash"
     r 'tmux has-session -t dsv41-hold 2>/dev/null || tmux new-session -d -s dsv41-hold "exec -a \"vllm serve [DSV41-OFFLOAD hold]\" sleep 86400"'
     h 'test -f ~/dsv41-deploy/HOLD' || die "HOLD file missing on sparkhead after the sparkworker reboot"
     q "REBOOT DONE: sparkworker back on a new boot; hold placeholder re-created on sparkworker" ; touch "$D/reboot.done" ;;

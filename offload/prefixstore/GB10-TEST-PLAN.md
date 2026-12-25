@@ -1,8 +1,8 @@
-Status 2026-10-23: Stage A P0–P2 awaiting coordinator window; 5 GiB per-Spark floor mandatory. P3 conditional; P4 1M dropped by later NDM decision. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Stage A P0–P2 awaiting coordinator window; 5 GiB per-Spark floor mandatory. P3 conditional; P4 1M dropped by a later decision of the owner. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # RP1 Stage A GB10 acceptance plan (coordinator only)
 
-This lane did not contact a Spark or allocate a GPU. Only coordinator Deepseek / coordinator may run the commands
+This lane did not contact a Spark or allocate a GPU. Only the coordinator may run the commands
 below, inside its normal exclusive drained window. Stage A passes before any Stage B engine integration. No model,
 weights, public upload, service replacement, network reconfiguration or permanent GPU allocation is needed.
 
@@ -21,7 +21,7 @@ state and current async worker. Leave production ownership and its rollback proc
 On Controller, before a window:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 python3 offload/prefixstore/build_overlay.py
 python3 offload/prefixstore/verify_overlay.py tree /opt/dsv41/data/src-image --base
 python3 offload/prefixstore/make_configs.py --check
@@ -83,7 +83,7 @@ All prompt/output evidence stays in the campaign directory, never git. These are
 with thinking off, distinct from production timing. Keep the production timing suite's reasoning settings unchanged.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 RP1_RESULTS=/opt/dsv41/campaigns/DSV41-OFFLOAD/RP1-GB10
 mkdir -p "$RP1_RESULTS"
 python3 offload/prefixstore/restart_probe.py prepare --url http://HEAD_IP:8001 --model DeepSeek-V4.1-Flash-1017-EXL3-Spark-TP2 --ctx 24000 75000 150000 --out "$RP1_RESULTS/packet.json"

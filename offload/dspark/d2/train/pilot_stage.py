@@ -19,7 +19,7 @@ from .data import D2Blocks, sha256
 from .pilot import RECIPES, Recipe, manifest_is_synthetic, validate_live_g1
 from .safety import GPU, SOLO_B
 
-COORDINATOR = 'Deepseek/coordinator'
+COORDINATOR = 'window/coordinator'
 # The verified copy retry (COPY VERIFIED 2026-10-25T06:41:07Z, receipt 7c7f4944...08b7). The first copy attempt's
 # decode-d2pass2-r1 tree stopped at the Spark memory guard, has no receipt and is never used.
 ASSEMBLY = Path('/opt/dsv41/x86host-data/d2/decode-d2pass2-r1-c2')
@@ -204,7 +204,7 @@ def commands(s: PilotSettings) -> dict[str, list[tuple[str, str]]]:
         '--manifest', str(s.manifest), '--ckpt', str(s.ckpt), '--k2-dev', str(s.k2_dev),
         '--k2-legal', str(s.k2_legal)])
     cpu = shlex.join([str(s.python), '-m'])
-    setup = '\n'.join(['set -euo pipefail', 'source ~/.config/ndm/paths.sh', 'umask 077',
+    setup = '\n'.join(['set -euo pipefail', 'source ~/.config/dsv41/paths.sh', 'umask 077',
         'export D2_TRAIN_ROOT='+q(str(s.snapshot)), 'export D2_GIT_SHA='+q(s.commit),
         'export D2_PYTHON='+q(str(s.python)), 'export PYTHONPATH='+q(str(repo)+':'+str(repo/'offload/dspark')),
         'export OMP_NUM_THREADS=8 PYTHONDONTWRITEBYTECODE=1',

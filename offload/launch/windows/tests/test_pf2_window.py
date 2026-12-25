@@ -145,14 +145,14 @@ def test_dry_run_and_refusals(monkeypatch: pytest.MonkeyPatch, capsys: pytest.Ca
     assert out.startswith('DRY RUN') and 'PF2_KV_BYTES=3221225472' in out and 'needle-480k' in out and 'restore.sh start' in out
     with pytest.raises(SystemExit):
         p.main(['--low-kv-bytes', str(2 * arith.GIB)])
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     assert p.main(['--execute', '--out', str(pf.CAMPAIGN / 'PF2-W-new'), '--expected-experiment-commit', 'a' * 40]) == 1
     assert 'STOP before any remote action' in capsys.readouterr().err       # no platform parameters
     flags = ['--sparkhead-kernel', '7.0.0-1004-nvidia', '--sparkhead-driver', '580.178.02',
              '--sparkworker-kernel', '6.17.0-1026-nvidia', '--sparkworker-driver', '580.159.03']
     monkeypatch.delenv('WINDOW_COORDINATOR')
     assert p.main(['--execute', *flags]) == 1
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     assert p.main(['--execute', *flags, '--out', '/mnt/data/elsewhere/x', '--expected-experiment-commit', 'a' * 40]) == 1
     assert not (pf.CAMPAIGN / 'PF2-W-new').exists()
 

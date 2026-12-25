@@ -30,7 +30,7 @@ if cfg['x86host']:
         out['errors'].append('GPU inventory: '+inv.stderr)
         uuids=[]
     else:
-        uuids=[u.strip() for u in inv.stdout.splitlines() if u.startswith(('GPU-c4e7a371','GPU-7744b44b'))]
+        uuids=[u.strip() for u in inv.stdout.splitlines() if u.startswith(('GPU-00000002','GPU-00000001'))]
         if len(uuids)!=2: out['errors'].append('expected assigned GPU UUIDs, got '+str(uuids))
     cmd+=['--id='+','.join(uuids)] if uuids else ['--id=missing-assigned-GPU']
 r=subprocess.run(cmd,capture_output=True,text=True,timeout=3)

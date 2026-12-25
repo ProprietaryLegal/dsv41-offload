@@ -186,7 +186,7 @@ def test_capacity_and_local_hooked_once_untagged_never_touched(tmp_path: Path) -
         assert Loc().propose(ib, None, None, None, Poison(), None, Poison(), None, None, None, None) == 'drafts'
         assert capture.round == 0
         # Tagged rows through each production entry point: exactly one ledger row per round.
-        ib, aux = batch([('cmpl-d2c.pC.0.0-0-1a2b3c4d', 0, 4), ('ndm-legal', 0, 3)])
+        ib, aux = batch([('cmpl-d2c.pC.0.0-0-1a2b3c4d', 0, 4), ('owner-legal', 0, 3)])
         assert call(Cap(), ib, aux, torch.tensor([1, 0])) == 'remote'
         ib, aux = batch([('chatcmpl-d2c.pL.0.0-1a2b3c4d', 0, 4)])
         assert call(Loc(), ib, aux, torch.tensor([0])) == 'drafts'
@@ -198,7 +198,7 @@ def test_capacity_and_local_hooked_once_untagged_never_touched(tmp_path: Path) -
     for sid, rows in (('pC', 3), ('pL', 4)):
         ledger = (cap_dir / sid / 'ledger.jsonl').read_text().splitlines()
         assert len(ledger) == 1 and json.loads(ledger[0])['rows'] == rows
-    assert not (cap_dir / 'ndm-legal').exists() and not (cap_dir / 'ERRORS.jsonl').exists()
+    assert not (cap_dir / 'owner-legal').exists() and not (cap_dir / 'ERRORS.jsonl').exists()
 
 
 def test_untagged_hot_path_cost(tmp_path: Path) -> None:

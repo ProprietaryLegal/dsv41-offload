@@ -1,4 +1,4 @@
-Status 2026-10-23: Native SM86 component integrated into opt-in native arms; reconstruction tests do not substitute for N4 pair/GB10 qualification. See [live roadmap](../../../../documents/plans/roadmap.md) and [measured record](../../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Native SM86 component integrated into opt-in native arms; reconstruction tests do not substitute for N4 pair/GB10 qualification. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Native MXFP4, standalone SM86 candidate
 

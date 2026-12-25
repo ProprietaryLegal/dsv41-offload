@@ -1,4 +1,4 @@
-Status 2026-10-23: X86host CPU prototype tested over TCP/RDMA with fake clients (RP1-B); no vLLM adapter or Spark/production qualification. See [live roadmap](../../../documents/plans/roadmap.md) and [measured record](../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: X86host CPU prototype tested over TCP/RDMA with fake clients (RP1-B); no vLLM adapter or Spark/production qualification. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Stage B: x86host RAM prefix tier — CPU prototype
 
@@ -112,15 +112,15 @@ no Spark. Run from this worktree on Controller after copying these three Python 
 `ofl.cpp`, `ofl.h`, `Makefile` to matching paths under that x86host directory:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" offload/prefixstore/remote/test_remote.py
 "$HARNESS_PYTHON" -m mypy --strict offload/prefixstore/remote/{store,ofl_backend,test_remote}.py
-ssh x86host 'source ~/.config/ndm/paths.sh
+ssh x86host 'source ~/.config/dsv41/paths.sh
 free -g
 mkdir -p ~/dsv41-offload/rp1/bin
 cd ~/dsv41-offload/rp1/src/offload/transport
 make VERBS_INC=$HOME/dsv41-offload/o1/sysroot/usr/include OUT=$HOME/dsv41-offload/rp1/bin $HOME/dsv41-offload/rp1/bin/libofl.so'
-ssh x86host 'source ~/.config/ndm/paths.sh
+ssh x86host 'source ~/.config/dsv41/paths.sh
 cd ~/dsv41-offload/rp1/src
 OFL_LIB=$HOME/dsv41-offload/rp1/bin/libofl.so CUDA_VISIBLE_DEVICES="" timeout 60s python3 offload/prefixstore/remote/test_remote.py --network --backend tcp --ip 10.202.28.1 --port 18640'
 ```

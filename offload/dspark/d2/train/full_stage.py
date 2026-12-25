@@ -66,7 +66,7 @@ def commands(s: Full, resume: bool = False) -> dict[str, list[tuple[str, str]]]:
     b = s.settings
     repo = b.snapshot/'repo'
     q = shlex.quote
-    setup = '\n'.join(['set -euo pipefail', 'source ~/.config/ndm/paths.sh', 'umask 077',
+    setup = '\n'.join(['set -euo pipefail', 'source ~/.config/dsv41/paths.sh', 'umask 077',
         'export D2_TRAIN_ROOT='+q(str(b.snapshot)), 'export D2_GIT_SHA='+q(b.commit),
         'export D2_PYTHON='+q(str(b.python)),
         'export PYTHONPATH='+q(str(repo)+':'+str(repo/'offload/dspark')),

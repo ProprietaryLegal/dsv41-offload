@@ -1,4 +1,4 @@
-Status 2026-10-23: Detailed K1 gates retained; evening amendment drops R3/R4 1M tests, adds W6b R5 500K. S18 final verdict required before K1 promotion. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Detailed K1 gates retained; evening amendment drops R3/R4 1M tests, adds W6b R5 500K. S18 final verdict required before K1 promotion. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # K1 GB10 test plan: KV page packing (0060) and the 0076 memory switches on D-kv6
 

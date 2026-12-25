@@ -277,7 +277,7 @@ logits as the audit teacher. Existing draft-reference parity receipts do not val
 Reproduce CPU verification from the worktree:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 "$HARNESS_PYTHON" -m pytest -q offload/dspark/d2/train/tests
 CUDA_VISIBLE_DEVICES='' "$HARNESS_PYTHON" -m mypy --strict --explicit-package-bases --follow-imports=silent \
   offload/dspark/d2/train/loss.py offload/dspark/d2/train/fast_loss.py \

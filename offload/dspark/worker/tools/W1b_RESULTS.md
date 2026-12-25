@@ -1,7 +1,7 @@
 # W1b measured results and reproduction
 
 The current worker has now been profiled and both donors executed on x86host's
-GPU-7744b44b at the unchanged325-W cap. Neither donor nor decoded-weight
+GPU-00000001 at the unchanged325-W cap. Neither donor nor decoded-weight
 materialisation qualifies an exact replacement. The only retained implementation
 is optional captured reply packing, with about0.006–0.012ms saved per backend
 call. That is well below the campaign's~5% promotion threshold; no service change
@@ -119,8 +119,8 @@ worker restart. These instructions do not authorize this lane to restart a unit.
 
 ## Reproduce on the assigned test card
 
-Source ~/.config/ndm/paths.sh; set CUDA_VISIBLE_DEVICES to
-GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc; require~/dsv41-offload/W1_GPU_OK.
+Source ~/.config/dsv41/paths.sh; set CUDA_VISIBLE_DEVICES to
+GPU-00000001-0000-0000-0000-000000000000; require~/dsv41-offload/W1_GPU_OK.
 Use the existing~/dsv41-offload/o2/venv/bin/python, cwd
 ~/dsv41-offload/w1/repo/offload/dspark. The guarded profiler commands are in
 W1.md. For subsequent phases use:

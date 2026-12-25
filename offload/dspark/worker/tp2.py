@@ -51,19 +51,19 @@ from .model import dequant_wo_a, facc_ext
 from .ops import MarkovBias, markov_bias_rows, rope_cos_sin
 
 TP = 2
-GPU_UUIDS = ("GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93", "GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc")
+GPU_UUIDS = ("GPU-00000002-0000-0000-0000-000000000000", "GPU-00000001-0000-0000-0000-000000000000")
 HEAD_TILE = 256                      # the head's kernel shape 3 tile width; vocabulary shards are whole tiles
 KERNEL_PLAN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tp2_kernels.json")
 SOLO_UUID = GPU_UUIDS[1]             # lane E's own card until the coordinator frees the pair
 
 
 def check_visible(pair: bool | None = None) -> str:
-    """COMMON rule 3: lane E runs on GPU-7744b44b alone, or on the NVLink pair (c4e7a371 first) once freed. Anything
+    """COMMON rule 3: lane E runs on GPU-00000001 alone, or on the NVLink pair (00000002 first) once freed. Anything
     else (including an unset CUDA_VISIBLE_DEVICES, which a detached tmux job silently gets) refuses to start.
     pair: True = require the pair, False = require the single card, None = either. Returns the value."""
     vis = os.environ.get("CUDA_VISIBLE_DEVICES", "")
-    if vis == "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7" and pair is not True:
-        # NDM 2026-10-23 solo reassignment. This qualification card is never
+    if vis == "GPU-00000003-0000-0000-0000-000000000000" and pair is not True:
+        # The owner, 2026-10-23 solo reassignment. This qualification card is never
         # admitted as part of the production pair; require its actual flock.
         from offload.dspark.kernels.fp8dense.api import require_lock
         require_lock()

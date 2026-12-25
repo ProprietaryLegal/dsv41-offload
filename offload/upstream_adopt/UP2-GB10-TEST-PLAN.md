@@ -1,6 +1,6 @@
 # UP2: 0075 isolated GB10 qualification recipe — NOT EXECUTED
 
-Only coordinator Deepseek / coordinator executes remote/API/start commands, in
+Only the coordinator executes remote/API/start commands, in
 an exclusive reserved window after independent review. This lane used Controller
 CPU only. Production continues unchanged; all delivered code defaults OFF.
 The 524,288 profile remains HOLD. Never restart or modify x86host's production
@@ -30,7 +30,7 @@ dual-ring, SO1, RP1, time-budget chunking or workspace experiment in this matrix
 On Controller CPU, from that reviewed checkout:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 UP2_RUN_DIR=$(mktemp -d /opt/dsv41/campaigns/DSV41-OFFLOAD/UP2-window.XXXXXX)
 printf '%s\n' "$UP2_RUN_DIR" > /opt/dsv41/campaigns/DSV41-OFFLOAD/UP2-window-current.txt
@@ -90,7 +90,7 @@ After opening, on sparkhead in its reviewed experiment checkout, one start at a
 time (these are instructions, not commands executed by UP2):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 cd "$HOME/dsv41-deploy"
 bash offload/launch/window.sh open 'UP2 isolated 0075; restore current K1 production'
@@ -167,7 +167,7 @@ Coordinator on Controller after it owns the reserved experiment tunnel
 127.0.0.1:18001→experiment:8001. For EACH already-started arm:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 UP2_RUN_DIR=$(cat /opt/dsv41/campaigns/DSV41-OFFLOAD/UP2-window-current.txt)
 UP2_ARM=off-a
@@ -215,7 +215,7 @@ Coordinator examples for numerical floor and needles at the low cap (separate
 from headline timing, each followed by metrics/health checks):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" offload/kvpack/prefix_identity.py --url http://127.0.0.1:18001 \
   --n 32000 150000 300000 --block 384 --out "$UP2_RUN_DIR/$UP2_ARM-prefix-local.json"
 "$HARNESS_PYTHON" offload/kvpack/needle.py --url http://127.0.0.1:18001 \
@@ -295,7 +295,7 @@ production checkout/config, with replay/audit OFF; do not start from UP2 configs
 or restore the historical pre-K1 deployment. Coordinator only:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 : "${UP2_PROD_CHECKOUT:?set to the verified current production rollback checkout}"
 cd "$UP2_PROD_CHECKOUT"

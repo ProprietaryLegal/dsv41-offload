@@ -92,7 +92,7 @@ are not a new target acceptance measurement or a calibrated production fit.
 Reproduce on Controller:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd /opt/dsv41/repos/.worktrees/dsv41-n6
 CUDA_VISIBLE_DEVICES='' "$HARNESS_PYTHON" -m offload.dspark.native.tools.n6.window8 \
   --root /opt/dsv41/repos/dsv41-deploy/offload/results/W8-native \

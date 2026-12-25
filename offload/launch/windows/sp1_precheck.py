@@ -1,4 +1,4 @@
-"""SP1-WINDOW read-only precheck (coordinator Deepseek / coordinator only; the SP1-WINDOW lane never runs it).
+"""SP1-WINDOW read-only precheck (the coordinator only; the SP1-WINDOW lane never runs it).
 
 Run on Controller from the reviewed checkout, with production serving, before `sp1_window.sh --execute`:
 

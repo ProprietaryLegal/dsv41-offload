@@ -27,7 +27,7 @@ pause/capture/rollback operations and transfers are outside this procedure.
 reads no data. From the reviewed checkout on x86host:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export PYTHONPATH="$PWD/offload/dspark:$PWD"
 export CUDA_VISIBLE_DEVICES=''
 D2_G1_PYTHON=$HOME/dsv41-offload/o2/venv/bin/python
@@ -72,7 +72,7 @@ Inspect `status`, `foreign_share`, `position0_acceptance`,
 `per_position_acceptance`, `accepted_per_round`, `mean_depth` and the counters.
 Foreign share is `(engine generation_tokens_total - generator gen_tokens) /
 engine generation_tokens_total`. Above 2% produces INCONCLUSIVE; report it to
-NDM. Per-position acceptance is accepted at each position divided by all draft
+the owner. Per-position acceptance is accepted at each position divided by all draft
 rounds; positions >0 are censored by adaptive depth and are information only.
 The API process start may predate the engine restart; engine counter creation
 series identify the engine instance. Never substitute process start for that.
@@ -85,10 +85,10 @@ Render the exact holds/scores (still dry):
   --live-reference "$D2_G1_WORK/live-reference.json"
 ```
 
-Default card is `GPU-bc62df2a-59cf-9828-7d43-558d1355bab7`, lock
-`$HOME/dsv41-offload/locks/gpu-bc62df2a.lock`. The only alternate in g1.py's
-GPU_ALLOWED is `GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc`, with
-`gpu-7744b44b.lock`. The coordinator must confirm current allocation before
+Default card is `GPU-00000003-0000-0000-0000-000000000000`, lock
+`$HOME/dsv41-offload/locks/gpu-00000003.lock`. The only alternate in g1.py's
+GPU_ALLOWED is `GPU-00000001-0000-0000-0000-000000000000`, with
+`gpu-00000001.lock`. The coordinator must confirm current allocation before
 using that alternate; its presence in the allowlist is not a new allocation.
 Never use a production card. No power, service or allocation changes are made.
 

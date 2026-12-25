@@ -79,7 +79,7 @@ add work. Merely reaching 1M total generated tokens instead needs approximately
 Spark-hours here use exactly the brief's 974,303/3.0 accounting unit; do not
 silently confuse deployment wall-hours with two-rank GPU-card-hours.
 No extra generation is launched or newly authorized by this sheet. Phase 2b's
-3–5M tokens/full-dense or expert-LoRA training still needs a costed NDM decision.
+3–5M tokens/full-dense or expert-LoRA training still needs a costed decision of the owner.
 
 ## Coordinator procedure (local x86host only)
 
@@ -94,7 +94,7 @@ In the reviewed full checkout on x86host, render first:
 
 ```bash
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export PYTHONPATH="$PWD:$PWD/offload/dspark"
 export CUDA_VISIBLE_DEVICES=''
 D2_FULL_PYTHON=$HOME/dsv41-offload/e/venv/bin/python
@@ -128,7 +128,7 @@ Check free RAM and the existing exact `dsv41-powerlog` session before launch.
 Only the coordinator, on local x86host with the exact assembly path, can execute:
 
 ```bash
-export D2_COORDINATOR=Deepseek/coordinator
+export D2_COORDINATOR=window/coordinator
 "$D2_FULL_PYTHON" -m offload.dspark.d2.train.full_stage "${full_args[@]}" --execute --phase stage
 "$D2_FULL_PYTHON" -m offload.dspark.d2.train.full_stage "${full_args[@]}" --execute --phase full-train --job full-fast
 # Wait for full-fast's detached process to exit successfully and inspect the final checkpoint/log.
@@ -154,7 +154,7 @@ No session is killed. Snapshot scripts and logs are `NAME.sh` and
 `logs/NAME.coordinator.log`; leased child logs append in `logs/full-fast.log`
 and `logs/full-g2-SPLIT.log`.
 
-Full FAST runs on 240876ad; G2 dev uses 240876ad, legal then general use bc62df2a.
+Full FAST runs on 00000004; G2 dev uses 00000004, legal then general use 00000003.
 All GPU commands go through unchanged run_pilot_locked.sh: UUID-only pinning,
 nonblocking per-solo flock, unchanged 225 W, power logger, child RSS <=128 GiB,
 no swap, supervised cancellation. Full initialization uses seed23 before model
@@ -210,7 +210,7 @@ base must already exist and be short enough for a Unix socket; the lane scratch
 path below plus `/t/s33tXXXXXXXX/tmux-1000/default` is 96 bytes.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 D2_FULL_SCRATCH=/opt/dsv41/campaigns/DSV41-OFFLOAD/scratch/D2-FULL2-ADMIT
 mkdir -p "$D2_FULL_SCRATCH/t" "$D2_FULL_SCRATCH/tmux"
 env -u TMUX OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES='' \

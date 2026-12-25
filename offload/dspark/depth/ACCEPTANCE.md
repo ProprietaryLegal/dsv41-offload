@@ -7,7 +7,7 @@ method, not a performance observation. Engine-change sizes are ESTIMATED enginee
 
 Repo throughput convention: `R = (1 + E[A]) / C`, A = accepted drafts (bonus excluded), C = complete round time.
 DSpark paper v1's accepted length/rate includes the bonus (§4.1 footnote 4); its tau cannot be compared directly
-with our A. See [the full unit audit](../../evidence/THROUGHPUT.md).
+with our A. See the full unit audit (not published).
 
 ## What “exact” permits
 
@@ -137,8 +137,8 @@ fine-tune; adaptation mainly targets workload/quantization mismatch, not a wholl
 
 No supported training-payoff forecast follows from these four requests. D1's former low/central/high
 projection is withdrawn as an expectation for this deployment. The oracle gap motivates a bounded experiment;
-no benefit remains possible. Use [EV1's population reconciliation](../../evidence/ACCEPTANCE-RECONCILIATION.md)
-and [family-clustered diagnostic design](../../evidence/DIAGNOSTIC-DESIGN.md) before generalizing. Accepted-depth
+no benefit remains possible. Use EV1's population reconciliation (not published)
+and family-clustered diagnostic design (not published) before generalizing. Accepted-depth
 changes can also increase complete round cost, so their hypothetical rate effects cannot be added to depth-policy
 estimates.
 

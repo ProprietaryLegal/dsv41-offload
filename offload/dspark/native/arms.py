@@ -84,7 +84,7 @@ ARMS = {
     "native-hybrid": ArmConfig("native-hybrid", experts="packed", dense="bf16", **OFFICIAL),
     "native-hybrid-s0x": ArmConfig("native-hybrid-s0x", experts="packed", dense="bf16", expanded_stages=(0,),
                                    **OFFICIAL),
-    # NDM §6 second step: the draft-only official BF16 head (fp32 logits) with the exact fp32 Markov bias
+    # Second step of §6 of the brief: the draft-only official BF16 head (fp32 logits) with the exact fp32 Markov bias
     "native-hybrid-head": ArmConfig("native-hybrid-head", experts="packed", dense="bf16", head="bf16", **OFFICIAL),
     "native-expanded-head": ArmConfig("native-expanded-head", experts="expanded", dense="bf16", head="bf16",
                                       **OFFICIAL),

@@ -27,7 +27,7 @@ of this procedure. [PILOT.md](PILOT.md) and plan amendments 3–6 remain binding
 `pilot_stage` is dry by default, including on Controller. It renders all commands
 without reading the default x86host data paths, invoking git, tmux or CUDA, or
 creating files. `--check-inputs` explicitly enables CPU validation of a LOCAL
-receipt tree. `--execute` requires `D2_COORDINATOR=Deepseek/coordinator`, a local
+receipt tree. `--execute` requires `D2_COORDINATOR=window/coordinator`, a local
 hostname of x86host/x86host, and the exact reviewed second-pass data path.
 Do not use `--execute` in a lane rehearsal.
 
@@ -69,7 +69,7 @@ paths. Do not reuse the earlier replay pilot's source/output namespace.
 
 ```bash
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export PYTHONPATH="$PWD:$PWD/offload/dspark"
 export CUDA_VISIBLE_DEVICES=''
 D2_STAGE_PYTHON=$HOME/dsv41-offload/e/venv/bin/python
@@ -96,7 +96,7 @@ No install, GPU power change or model download is needed.
 Execute one phase at a time, only after checking the preceding phase's artifacts:
 
 ```bash
-export D2_COORDINATOR=Deepseek/coordinator
+export D2_COORDINATOR=window/coordinator
 "$D2_STAGE_PYTHON" -m offload.dspark.d2.train.pilot_stage "${pilot_stage_args[@]}" --execute --phase stage
 "$D2_STAGE_PYTHON" -m offload.dspark.d2.train.pilot_stage "${pilot_stage_args[@]}" --execute --phase prepare
 # Wait for prepare coordinator log to finish successfully and plan.json.sample to exist.
@@ -116,10 +116,10 @@ bytes. Keep the reviewed checkout available and clean until completion.
 Prepare uses the REF lease, then freezes the sample on CPU (seed **20261024**,
 up to 1,000 complete fixed-K2 rounds per split) BEFORE launching any arm. It is
 once-only. Training launches REF on
-`GPU-240876ad-ea42-47de-1b8d-f6153810b7e1` concurrently with FAST then FAST-B on
-`GPU-bc62df2a-59cf-9828-7d43-558d1355bab7`. The other UUIDs refuse even in dry mode.
+`GPU-00000004-0000-0000-0000-000000000000` concurrently with FAST then FAST-B on
+`GPU-00000003-0000-0000-0000-000000000000`. The other UUIDs refuse even in dry mode.
 FAST-B starts only after FAST exits successfully. Evaluation launches dev on
-240876ad and legal on bc62df2a, after all three arms finish. Finish merges the
+00000004 and legal on 00000003, after all three arms finish. Finish merges the
 two reference split evaluations and runs the unchanged Amendment-6 verdict.
 
 Session names are `d2pilot-d2pass2-r1-{prepare,ref,fast,eval-dev,eval-legal,finish}`.

@@ -337,7 +337,7 @@ def test_wrong_hold_marker_with_incidental_tag_never_adopts_or_starts_experiment
 def test_main_runs_watchdog_only_after_verified_restore(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, restored: str, watch_status: str, expected: int,
 ) -> None:
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     monkeypatch.setattr(pf, 'CAMPAIGN', tmp_path)
     expected_commit = 'a' * 40
     calls: list[str] = []

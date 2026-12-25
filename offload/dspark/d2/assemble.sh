@@ -8,11 +8,11 @@ if [[ ${1:-} == --execute ]]; then
 fi
 if [[ ${1:-} == --help || $# == 0 ]]; then
   printf '%s\n' 'Usage: assemble.sh [--execute] --root COPIED_TREE --image-smoke COPIED_R6_JSON --smoke-sha256 SHA256 --prompt-manifest JSON --sequence-context JSON [--path-map OLD_ABSOLUTE=ROOT_RELATIVE]...'
-  printf '%s\n' 'Dry by default. Execute requires D2_COORDINATOR=Deepseek/coordinator. Run locally on x86host only; see ASSEMBLE.md.'
+  printf '%s\n' 'Dry by default. Execute requires D2_COORDINATOR=window/coordinator. Run locally on x86host only; see ASSEMBLE.md.'
   exit 0
 fi
-if (( execute )) && [[ ${D2_COORDINATOR:-} != Deepseek/coordinator ]]; then
-  printf '%s\n' 'REFUSED: --execute requires D2_COORDINATOR=Deepseek/coordinator' >&2
+if (( execute )) && [[ ${D2_COORDINATOR:-} != window/coordinator ]]; then
+  printf '%s\n' 'REFUSED: --execute requires D2_COORDINATOR=window/coordinator' >&2
   exit 2
 fi
 # Exact existing x86host interpreter, per stage_replay_inputs.sh and g1.py.

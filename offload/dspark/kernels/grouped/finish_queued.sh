@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Detached, resumable task sequence. Only lock contention retries; any real failure stops.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 lane_root=$HOME/dsv41-offload/kx-grouped
 lane_python=$HOME/dsv41-offload/o2/venv/bin/python
 lane_donor=/opt/dsv41/x86host-data/donors/cutlass-v3.9.2

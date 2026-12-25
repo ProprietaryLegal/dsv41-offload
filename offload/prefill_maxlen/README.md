@@ -8,7 +8,7 @@ Read [DIAGNOSIS.md](DIAGNOSIS.md) before evaluating it.
 Build, verify and CPU-test locally:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 "$HARNESS_PYTHON" -m pytest \
   -q -p no:cacheprovider offload/prefill_maxlen
 "$HARNESS_PYTHON" -m mypy --strict --explicit-package-bases \

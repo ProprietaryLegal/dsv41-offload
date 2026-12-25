@@ -15,7 +15,7 @@ import subprocess
 
 from .replay_window import CAMPAIGN, ROOT, PYTHON, DryIO, IO, LiveIO, equivalence, require, source_pin_command
 
-SOLO = 'GPU-bc62df2a-59cf-9828-7d43-558d1355bab7'
+SOLO = 'GPU-00000003-0000-0000-0000-000000000000'
 
 
 class X86hostIO(LiveIO):
@@ -70,7 +70,7 @@ def run(io: IO, source: str, context: str, phase: str) -> None:
                    f'EXLLAMAV3_TUNE_CACHE={ROOT}/g1-tune.bin; '
                    'tmux has-session -t =dsv41-powerlog; '
                    f'test "$(nvidia-smi --id={SOLO} --query-gpu=power.limit --format=csv,noheader,nounits)" = 225.00; '
-                   f'exec 9> "$HOME/dsv41-offload/locks/gpu-bc62df2a.lock"; flock -n 9; '
+                   f'exec 9> "$HOME/dsv41-offload/locks/gpu-00000003.lock"; flock -n 9; '
                    f'timeout 840 {PYTHON} -u -m offload.dspark.d2.g1 k2 --shards {shards} --split {split} '
                    f'--work {work} --deadline-s 780')
             step('g1-k2-'+split, gpu, timeout=850)
@@ -127,7 +127,7 @@ def main() -> None:
     a = ap.parse_args()
     io: IO
     if a.execute:
-        require(os.environ.get('D2_COORDINATOR') == 'Deepseek/coordinator', 'coordinator execution only')
+        require(os.environ.get('D2_COORDINATOR') == 'window/coordinator', 'coordinator execution only')
         require(re.fullmatch('[0-9a-f]{40}', a.source) is not None, 'full source SHA required')
         repo = Path(__file__).resolve().parents[3]
         require(subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'], text=True).strip() == a.source,

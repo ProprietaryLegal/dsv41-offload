@@ -257,7 +257,7 @@ def test_real_smoke_gate_not_bypassed_by_assembly(tmp_path, monkeypatch):
 def test_execute_identity_rechecked_inside_python(tmp_path, monkeypatch):
     root, prompts = copied(tmp_path, monkeypatch)
     pm, ctx, maps = served_inputs(tmp_path, root, prompts)
-    monkeypatch.setenv('D2_COORDINATOR', 'Deepseek/someone-else')
+    monkeypatch.setenv('D2_COORDINATOR', 'window/someone-else')
     with pytest.raises(ValueError, match='coordinator execution only'):
         run_served(root, pm, ctx, maps)
     monkeypatch.setenv('D2_COORDINATOR', A.COORDINATOR)
@@ -422,7 +422,7 @@ def fake_python(tmp_path: Path) -> tuple[Path, Path]:
     return fake, record
 
 
-@pytest.mark.parametrize('identity', [None, '', 'Deepseek/coordinato', 'deepseek/coordinator', 'Deepseek/coordinator '])
+@pytest.mark.parametrize('identity', [None, '', 'window/coordinato', 'Window/coordinator', 'window/coordinator '])
 def test_wrapper_execute_refuses_other_identities(tmp_path, identity):
     fake, record = fake_python(tmp_path)
     env = {k: v for k, v in os.environ.items() if k != 'D2_COORDINATOR'}

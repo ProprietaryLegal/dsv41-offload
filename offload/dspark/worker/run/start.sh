@@ -1,8 +1,8 @@
 #!/bin/bash
 # Start the DSpark worker on x86host (run ON x86host). Installs the unit if needed; never enables it.
-# Refuses if another process holds the 3090 GPU-c4e7a371 (e.g. x86host-3090-vision-8114.service, pinned to the same card).
+# Refuses if another process holds the 3090 GPU-00000002 (e.g. x86host-3090-vision-8114.service, pinned to the same card).
 set -euo pipefail
-UUID=GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93
+UUID=GPU-00000002-0000-0000-0000-000000000000
 UNIT=dsv41-dspark-worker.service
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p ~/.config/systemd/user ~/dsv41-offload/o2/logs ~/dsv41-offload/o2/run

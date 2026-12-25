@@ -102,7 +102,7 @@ def measured(fn: Callable[[], None]) -> dict[str, object]:
 
 
 def bench(experts: int, regfed: bool = False) -> dict[str, object]:
-    if (os.environ.get('CUDA_VISIBLE_DEVICES') != 'GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc'
+    if (os.environ.get('CUDA_VISIBLE_DEVICES') != 'GPU-00000001-0000-0000-0000-000000000000'
             or os.environ.get('KX_MXFP4_LOCKED') != '1'):
         raise RuntimeError('GPU qualification requires run_locked.sh')
     if not 3 <= experts <= 128:

@@ -206,10 +206,10 @@ def test_cancellation_and_resume_keep_native_lifecycle(asynchronous: bool) -> No
 
 @pytest.mark.parametrize('asynchronous', [False, True])
 @pytest.mark.parametrize('due', [False, True])
-def test_kv_pressure_preempts_background_never_ndm_or_legal(asynchronous: bool, due: bool) -> None:
+def test_kv_pressure_preempts_background_never_owner_or_legal(asynchronous: bool, due: bool) -> None:
     e, s = engine(asynchronous=asynchronous)
     s.so2_step = 23 if due else 0
-    used: dict[str, int] = {'bg': 100, 'legal': 100, 'ndm': 100}
+    used: dict[str, int] = {'bg': 100, 'legal': 100, 'owner': 100}
 
     def allocate(r: SimpleNamespace, tokens: int, *args: object, **kw: object) -> Blocks | None:
         needed = r.num_computed_tokens + tokens
@@ -223,9 +223,9 @@ def test_kv_pressure_preempts_background_never_ndm_or_legal(asynchronous: bool, 
     s.kv_cache_manager.free = lambda r: used.pop(r.request_id, None)
     s.encoder_cache_manager.free = lambda r: None
     s.requires_kv_delivery, s.processed_step_seq = False, 0
-    for rid, priority in [('bg', 20), ('legal', 10), ('ndm', 0)]:
+    for rid, priority in [('bg', 20), ('legal', 10), ('owner', 0)]:
         add(e, s, rid, priority, tokens=100, decode=True)
     # Force one additional allocation row beyond available capacity.
-    s.requests['ndm'].append_output_token_ids(7)
+    s.requests['owner'].append_output_token_ids(7)
     s.schedule()
-    assert {r.request_id for r in s.running} == {'ndm', 'legal'}
+    assert {r.request_id for r in s.running} == {'owner', 'legal'}

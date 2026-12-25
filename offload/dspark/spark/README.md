@@ -1,4 +1,4 @@
-Status 2026-10-23: Capacity + async process proxy in production since W5 (main 3c1dc6b / prod-async-20261023); earlier sync/thread controls below are historical. See [live roadmap](../../../documents/plans/roadmap.md) and [measured record](../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Capacity + async process proxy in production since W5 (main 3c1dc6b / prod-async-20261023); earlier sync/thread controls below are historical. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Remote DSpark — Spark side (lane O3)
 

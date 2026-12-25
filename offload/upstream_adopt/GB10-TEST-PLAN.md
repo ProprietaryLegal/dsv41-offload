@@ -1,4 +1,4 @@
-Status 2026-10-23: S17 round 2 ADOPT FOR GB10 TEST; ordered isolated gates remain mandatory. 0078 absent, SO1 shelved; no production adoption asserted. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: S17 round 2 ADOPT FOR GB10 TEST; ordered isolated gates remain mandatory. 0078 absent, SO1 shelved; no production adoption asserted. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # UP1 coordinator GB10 qualification plan
 
@@ -40,7 +40,7 @@ No runtime change is promoted solely because startup fits or max context is conf
 Run on Controller, CPU only, before the window:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES= "$HARNESS_PYTHON" -m offload.upstream_adopt.catalogue --check --audit-image
 CUDA_VISIBLE_DEVICES= "$HARNESS_PYTHON" -m offload.upstream_adopt.build_overlay
 "$HARNESS_PYTHON" -m offload.upstream_adopt.make_configs --check
@@ -60,7 +60,7 @@ confirm eligible fusion and absence of request-time compilation before timing it
 Coordinator-only START, from the reviewed repo checkout on sparkhead in an ALREADY OPEN reserved window:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 bash offload/launch/start_exp.sh offload/launch/configs/D-kv6-async-up1-control.env
 # Select a tested suffix below for the next arm, e.g. split, replay, vor.
 # UP1_VOR=copy bash offload/launch/start_exp.sh offload/launch/configs/D-kv6-async-up1-vor.env
@@ -101,7 +101,7 @@ claim; retain OFF if the saving cannot be resolved. All percentage signs above a
 Example measured screen from Controller AFTER the coordinator has started the chosen arm (never run by this lane):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" offload/bench/bench2.py --url http://HEAD_IP:8001 --label UP1-split --ctx 32000 150000 --workload legal --filler real --data-dir /opt/dsv41/data/bench-data --concurrency 1 4 --mixed --mixed-short-ctx 8000 --max-tokens 1500 --reps 3 --thinking --reasoning-effort high --priority 10 --temperature 1 --top-p 1 --seed 42 --cache-mode cold --out /opt/dsv41/campaigns/DSV41-OFFLOAD/UP1-split-cold.jsonl
 ```
 
@@ -148,7 +148,7 @@ request completion or plausible text cannot hide that failure; preserve the coun
 Use fixed salts, partial prefix hits, A-B-A cache pressure and1/4 requests with K1's384-token cache granularity:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" offload/kvpack/prefix_identity.py --url http://HEAD_IP:8001 --n 32000 150000 --block 384 --out /opt/dsv41/campaigns/DSV41-OFFLOAD/UP1-prefix.json
 "$HARNESS_PYTHON" offload/kvpack/needle.py --url http://HEAD_IP:8001 --ctx 32000 150000 300000 --needles 6 --concurrent 4 --reps 1 --out /opt/dsv41/campaigns/DSV41-OFFLOAD/UP1-needles.json
 ```
@@ -175,7 +175,7 @@ To disable one feature at next start, override its UP1_* variable with0 on that 
 
 ```bash
 # Coordinator, inside the reserved window, on sparkhead reviewed checkout:
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 bash offload/launch/start_exp.sh offload/launch/configs/D-kv6-async-pack.env
 # Whole experiment: use the separate recorded PRODUCTION checkout/config (prod-async, main 3c1dc6b).
 # Verify its saved pre-window revision/env first; do NOT run start.sh from the UP1 checkout.
@@ -189,7 +189,7 @@ After the UP1-only rollback, verify BOTH nodes serve the K1 manifest bytes. Afte
 verify BOTH nodes serve the recorded prod-async production bytes/config on :8000 (main 3c1dc6b). In either case,
 verify original O1 root/JIT identity, process proxy and required remote Engram; complete a short reasoning/tool/structured-output smoke, health/queue drain and previous-workload check.
 Close the reserved window through its existing procedure only when production is healthy and no request is lost.
-No service unit, public port, model alias, local-law behavior or model file is changed by adopting this package.
+No service unit, public port, model alias, drafting-client behavior or model file is changed by adopting this package.
 
 Staging note (S17 round 2 note 3): the remote_dspark package in this overlay is a full pinned copy. Rebuild the
 overlay from the merged offload-x86host tip before every window (`build_overlay` + `make_configs --check`); a later

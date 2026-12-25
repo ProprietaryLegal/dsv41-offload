@@ -1,9 +1,9 @@
-# DSpark worker environment (x86host, RTX 3090 `GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93`)
+# DSpark worker environment (x86host, RTX 3090 `GPU-00000002-0000-0000-0000-000000000000`)
 
 | item | value |
 |---|---|
 | host | x86host (`x86host`), x86_64, EPYC 7302P, driver 580.126.20 (CUDA 13.0 capable) |
-| GPU | RTX 3090, SM 8.6, 24 GiB, selected **only** by UUID: `CUDA_VISIBLE_DEVICES=GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93` |
+| GPU | RTX 3090, SM 8.6, 24 GiB, selected **only** by UUID: `CUDA_VISIBLE_DEVICES=GPU-00000002-0000-0000-0000-000000000000` |
 | venv | `~/dsv41-offload/o2/venv` (uv, CPython 3.12.3) |
 | torch | `2.10.0+cu126` from `https://download.pytorch.org/whl/cu126`, triton 3.6.0 (bundled) |
 | CUDA toolkit for extensions | `/usr/local/cuda-12.6` (nvcc 12.6.85) |

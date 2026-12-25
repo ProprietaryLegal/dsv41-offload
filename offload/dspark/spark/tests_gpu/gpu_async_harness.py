@@ -31,7 +31,7 @@ selftest: the hand-off's own startup self-test only.
          (S11 P-4: event-drained word reset, new session). Requests in flight across a respawn are then checked
          against the window gathered since (their first live round under the new proxy), new ones against their whole
          window; every usable draft must still be bit-exact.
-GPU protocol (2026-10-23): run under `flock ~/dsv41-offload/locks/gpu-7744b44b.lock` with CUDA_VISIBLE_DEVICES set to
+GPU protocol (2026-10-23): run under `flock ~/dsv41-offload/locks/gpu-00000001.lock` with CUDA_VISIBLE_DEVICES set to
          the development card; --allow-device names the accepted UUID prefix.
 """
 
@@ -470,7 +470,7 @@ def main():
                     help="soak without worker faults (steady-state round overhead; module loads still run)")
     ap.add_argument("--respawn-delay-s", type=float, default=0.05, help="with --kill-proxy-every: RESPAWN_DELAY_S")
     ap.add_argument("--nap-us", type=int, default=None)
-    ap.add_argument("--allow-device", default="GPU-7744b44b",
+    ap.add_argument("--allow-device", default="GPU-00000001",
                     help="accepted CUDA_VISIBLE_DEVICES UUID prefix (one device)")
     ap.add_argument("--gate-file", default="",
                     help="optional: GPU work only while this file exists; checked every 0.5 s")

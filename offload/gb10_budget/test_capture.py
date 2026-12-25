@@ -21,7 +21,7 @@ def test_config_preserves_base_and_json_without_shell_execution(tmp_path: Path) 
     base.write_text("EXP_EXTRA_ARGS='--original yes'\nEXTRA_DOCKER_ARGS='-v original:/original:ro'\n")
     target = tmp_path / "profile.env"
     target.write_text(render(str(base), 16))
-    result = subprocess.run(["bash", "-c", 'source ~/.config/ndm/paths.sh\nset -eu\n. "$1"\nprintf "%s\\n%s\\n" "$EXP_EXTRA_ARGS" "$EXTRA_DOCKER_ARGS"',
+    result = subprocess.run(["bash", "-c", 'source ~/.config/dsv41/paths.sh\nset -eu\n. "$1"\nprintf "%s\\n%s\\n" "$EXP_EXTRA_ARGS" "$EXTRA_DOCKER_ARGS"',
                              "bash", str(target)], cwd=tmp_path, capture_output=True, text=True, check=True)
     extra, mounts = result.stdout.splitlines()
     tokens = shlex.split(extra)

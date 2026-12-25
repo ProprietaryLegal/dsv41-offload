@@ -63,7 +63,7 @@ def review(root: Path, tmp: Path) -> Path:
     rendered = A.render((root / 'dsv41.env').read_bytes(), SOURCE, RUN)
     p = tmp / 'review.json'
     p.write_text(json.dumps({'schema': 'd2.decode-apply-review.v1', 'approved': True,
-                             'coordinator': 'Deepseek/coordinator', 'source': SOURCE, 'base_commit': A.BASE_COMMIT,
+                             'coordinator': 'window/coordinator', 'source': SOURCE, 'base_commit': A.BASE_COMMIT,
                              'base_env_sha256': A.BASE_ENV,
                              'capture_env_sha256': hashlib.sha256(rendered).hexdigest()}))
     return p

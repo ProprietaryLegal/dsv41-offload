@@ -24,7 +24,7 @@ REPO = Path(__file__).resolve().parents[4]
 DECODE_APPLY = REPO/'offload/dspark/d2/decode_apply.py'
 REAL_GREEDY = Path('/opt/dsv41/campaigns/DSV41-OFFLOAD/W5/greedy_check.py')
 SCRIPT_SHA = 'a30a7b66b8a5bd4776022aa02327d941fc55a26c2ce8df899ffafb0659e27cfc'
-APPLY_SHA = '6cf189790fc09f41fe7869df921ee7ed66eef302907b0e0613abdf5848e8e66e'
+APPLY_SHA = 'fcf3f7dc2b0eec72e1197824dbb38ab6e7a539597fc391220d88be7ccf1bb9fd'
 RUN = 'd2pass2-r1'
 SRC = '07fc7d6abc369640e1d0129ced197d4c21e892df'
 SYSPY = '/usr/bin/python3'
@@ -309,7 +309,7 @@ class Fake:
         capture_sha = render.strip().splitlines()[-1].split('=')[1]
         review = self.t/'review.json'
         review.write_text(json.dumps({'schema': 'd2.decode-apply-review.v1', 'approved': True,
-            'coordinator': 'Deepseek/coordinator', 'source': SRC, 'base_commit': '21bed313ac803d38327c4de1ff2e5235f329c716',
+            'coordinator': 'window/coordinator', 'source': SRC, 'base_commit': '21bed313ac803d38327c4de1ff2e5235f329c716',
             'base_env_sha256': 'faa9d3e0019a8665f0b61dbf46a79134680731d43b9a9cb99ca2fa5af85373a8',
             'capture_env_sha256': capture_sha}))
         subprocess.run([SYSPY, '-m', 'offload.dspark.d2.decode_apply', '--root', str(root), '--source', SRC, '--run', RUN,
@@ -325,7 +325,7 @@ class Fake:
 
     def phase(self, phase: str, nonce: str = 'n1') -> subprocess.CompletedProcess[str]:
         env = {'PATH': f'{self.t/"bin"}:/usr/bin:/bin', 'HOME': str(self.t), 'S31_T': str(self.t),
-               'S31_REAL_GREEDY': str(REAL_GREEDY), 'D2_COORDINATOR': 'Deepseek/coordinator', 'LC_ALL': 'C'}
+               'S31_REAL_GREEDY': str(REAL_GREEDY), 'D2_COORDINATOR': 'window/coordinator', 'LC_ALL': 'C'}
         result = subprocess.run(['/bin/bash', str(self.script), '--nonce', nonce, phase], env=env, text=True,
                                 capture_output=True, timeout=120)
         self.load()

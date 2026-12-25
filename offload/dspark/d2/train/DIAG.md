@@ -254,7 +254,7 @@ Let D as in H3.
 Hypotheses are not exclusive (e.g. H1 + H5: a mass-covering shift that happens within the first updates). Each is
 reported CONFIRMED, RULED OUT or UNRESOLVED per split with the numbers that decided it; FAST F20 is reported next to
 R20 only to confirm FAST ≈ REF (no verdict depends on it). A second pilot is justified only by a CONFIRMED cause with
-a matching recipe in §Second-pilot options, and only on NDM's word.
+a matching recipe in §Second-pilot options, and only on the owner's word.
 
 ## Tool (`pilot_diag.py`)
 
@@ -308,7 +308,7 @@ model load; every reading branch; merge H2/H7 and part identity).
 ## Run (coordinator only, locally on x86host; NOT run by D2-DIAG)
 
 Preconditions: both solo cards idle (no `d2pilot-*` session, no flock holder on
-`~/dsv41-offload/locks/gpu-{240876ad,bc62df2a}.lock`); `tmux has-session -t =dsv41-powerlog` (the lease refuses without
+`~/dsv41-offload/locks/gpu-{00000004,00000003}.lock`); `tmux has-session -t =dsv41-powerlog` (the lease refuses without
 it); `free -g` has room for the same two jobs the pilot's evaluation ran in parallel (same model load, plus three
 checkpoint tensor sets of the trainable parameters), no swap (the lease stops a child above 128 GiB RSS); production pair
 untouched. The commit to run is the reviewed one containing `pilot_diag.py`, transferred by the coordinator's existing
@@ -316,7 +316,7 @@ review/transfer process into a clean clone (this lane does not touch x86host).
 
 ```bash
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 umask 077
 DIAG_COMMIT=REVIEWED_FULL_40_HEX_COMMIT                      # contains offload/dspark/d2/train/pilot_diag.py
 SRC=$HOME/dsv41-offload/d2-diag-src-${DIAG_COMMIT:0:7}       # clean clone at DIAG_COMMIT (existing transfer)
@@ -353,11 +353,11 @@ git -C "$SRC" show "$DIAG_COMMIT:offload/dspark/d2/train/pilot_diag.py" > "$SNAP
 printf 'pilot %s\ndiag %s (offload/dspark/d2/train/pilot_diag.py only)\n' "$PILOT_COMMIT" "$DIAG_COMMIT" > "$SNAP/SOURCE_COMMIT"
 ARGS="--plan $PILOT/plan.json --receipt $PILOT/receipt.json --evaluation $PILOT/evaluation.json --root $PILOT/arms"
 ARGS="$ARGS --manifest $MANIFEST --ckpt $CKPT --k2-dev $G1/dev.k2_drafts.jsonl --k2-legal $G1/heldout_legal.k2_drafts.jsonl"
-for job in "dev GPU-240876ad-ea42-47de-1b8d-f6153810b7e1 dev" "legal GPU-bc62df2a-59cf-9828-7d43-558d1355bab7 heldout_legal"; do
+for job in "dev GPU-00000004-0000-0000-0000-000000000000 dev" "legal GPU-00000003-0000-0000-0000-000000000000 heldout_legal"; do
   set -- $job
   cat > "$SNAP/diag-$1.sh" <<SCRIPT
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 umask 077
 export D2_TRAIN_ROOT=$SNAP D2_GIT_SHA=$PILOT_COMMIT+pilot_diag@$DIAG_COMMIT D2_PYTHON=$PY
 export PYTHONPATH=$SNAP/repo:$SNAP/repo/offload/dspark OMP_NUM_THREADS=8 PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=''
@@ -394,7 +394,7 @@ GPU vocabulary-head GEMMs), at the unchanged 225 W solo caps.
 
 ## Second-pilot options (written only; not run, none chosen)
 
-The coordinator chooses after reading the diagnostic; NDM approves any second pilot (amendment 3). Common to every
+The coordinator chooses after reading the diagnostic; the owner approves any second pilot (amendment 3). Common to every
 option below:
 - **Pass rule unchanged** (amendments 6/6a/6b): at 10,000 and 20,000 blocks on dev and dev_legal, REF and FAST each
   gain ≥ 0.05 E[A] over the zero-adapter baseline with the 90 % family-clustered lower bound > 0 (else INCONCLUSIVE if
@@ -410,14 +410,14 @@ option below:
 
 | hypothesis (if CONFIRMED) | recipe change it implies | code | how amendment 6 would judge it |
 |---|---|---|---|
-| H0 noise only | none: the KL recipe gives no measurable gain; a second pilot of the same recipe would re-measure ≈ 0 | 0 | Expect INCONCLUSIVE (REF useful gain < 0.05). Only a scale change (more data/updates: Phase 2b, needs NDM's word and its Spark cost) is a different experiment. |
+| H0 noise only | none: the KL recipe gives no measurable gain; a second pilot of the same recipe would re-measure ≈ 0 | 0 | Expect INCONCLUSIVE (REF useful gain < 0.05). Only a scale change (more data/updates: Phase 2b, needs the owner's word and its Spark cost) is a different experiment. |
 | H1 mass covering | (a) existing bucket TV (`Run(divergence="tvd")`, already in loss.py and fast_loss.py; OBJ1 §2's single bounded arm); (b) hard CE on the teacher argmax (the acceptance-optimal pick, = the committed token's mode) or on the committed token, alone or as a small mixture; (c) reverse bucket KL | (a) ≈ 5 (pilot_run setting + plan identity); (b) ≈ 40–60 (REF term + FAST explicit backward); (c) ≈ 60–80 (both paths) | Same rule. KL is no longer the objective, so mean KL may rise vs baseline; the rule's KL clause compares FAST with REF only, so it stays judgeable. |
 | H2 teacher temperature (ruled out by the audit unless the sample disagrees) | rescale the teacher (log p / τ, renormalised with the tail bucket) or recollect processed logprobs | ≈ 15 (data.py target transform) | Same rule; needs the τ source stated before data. |
 | H3 one component | freeze the harmful component: e.g. trunk-only (Markov head frozen) or head-only (LoRA/norms frozen) via a component filter on `requires_grad` | ≈ 15–25 (loop.py gate + plan field + FAST parity) | Same rule; the frozen component's tensors must be bit-identical to the initial ones in every checkpoint (one extra check). |
 | H4 scored-population mismatch | weight position i by the drafter's own prefix-survival under the teacher, w_i ∝ Π_{j<i} p_j(d_j) (detached), or position-0-only (1, 0, 0, 0, 0) as a bounded probe | ≈ 20–40 (both loss paths) | Same rule; E[A] already scores exactly that population. |
 | H5 early-update shock | lower LR (e.g. 5e-5) with linear warm-up over ~10 % of updates; optionally no weight decay on norms/Markov head | ≈ 5–10 (Run field + scheduler lambda in loop.py) | Same rule; risk: 159 updates at a lower LR may not move E[A] by the required 0.05 (→ INCONCLUSIVE). |
 | H6 calibration-only KL gain | as H1 (an objective whose optimum is the argmax, not the shape), and select checkpoints on dev E[A]/EA_RB instead of KL | as H1 | Same rule. |
-| H7 held-out family shift | not fixable inside the pilot: training on chronology/motion_outline would consume the dev_legal split; options are broader train families (new prompts + generation, Spark time) or a smaller/regularised update | data: new generation pass (NDM approval); code ≈ 0 | dev_legal stays a judged split, so a recipe that only helps train-like families still FAILS on legal regression. |
+| H7 held-out family shift | not fixable inside the pilot: training on chronology/motion_outline would consume the dev_legal split; options are broader train families (new prompts + generation, Spark time) or a smaller/regularised update | data: new generation pass (approval by the owner); code ≈ 0 | dev_legal stays a judged split, so a recipe that only helps train-like families still FAILS on legal regression. |
 
 Combinations (e.g. H1 + H5) map to one arm combining the two changes only if the diagnostic confirms both; OBJ1's rule
 of changing one thing per arm otherwise stands.

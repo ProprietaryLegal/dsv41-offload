@@ -37,7 +37,7 @@ def test_admission() -> None:
 
 @pytest.fixture
 def gpu() -> torch.device:
-    if (os.environ.get('CUDA_VISIBLE_DEVICES') != 'GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc'
+    if (os.environ.get('CUDA_VISIBLE_DEVICES') != 'GPU-00000001-0000-0000-0000-000000000000'
             or os.environ.get('KX_MXFP4_LOCKED') != '1'):
         pytest.fail('GPU tests require run_locked.sh on the allocated development UUID')
     assert torch.cuda.device_count() == 1

@@ -45,7 +45,7 @@ def stage(root: Path, attestation: Path, expected_sha: str, manifest: Path) -> d
     a = json.loads(pinned(attestation, expected_sha).read_text())
     if a.get('schema') != 'd2.pass2-attestation.v1' or a.get('run') != 'd2pass2-r1':
         raise ValueError('coordinator input required: d2.pass2-attestation.v1 for d2pass2-r1')
-    if a.get('coordinator') != 'Deepseek/coordinator':
+    if a.get('coordinator') != 'window/coordinator':
         raise ValueError('coordinator attestation identity differs')
     required = ('evidence', 'generator', 'target', 'decode_capture_target', 'sampling', 'formatting', 'identity')
     missing = [k for k in required if k not in a]

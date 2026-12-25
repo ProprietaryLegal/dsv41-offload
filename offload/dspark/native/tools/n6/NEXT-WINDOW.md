@@ -64,7 +64,7 @@ does making native's packed drafts equal its B1 drafts recover W8's B2/B3 loss? 
 N6 window (then `I` joins N6's fixed-depth controls as a third drafter). Evidence: NB1 `INVARIANT.md`,
 `MICROBATCH.md` and `evidence/item2/` in `offload/dspark/native/tools/nb1/`.
 
-What NB1 established offline (MEASURED, solo-card TP2 emulation on bc62df2a, 12 captured N4/V1 + 12 synthetic
+What NB1 established offline (MEASURED, solo-card TP2 emulation on 00000003, 12 captured N4/V1 + 12 synthetic
 states):
 - Packed native drafts differ from B1 first at stage-0 `wo_a`: the FP8 split-K changes 8→4 from M10, and M20
   falls back to cuBLAS BF16. Act-QDQ and top-3 routing flips amplify the gap. On captured states the inherited depth policy then
@@ -122,7 +122,7 @@ block means (each block mean of its 2 reps). Noise δ(cell) = the largest |diffe
 means at that cell, as a fraction of the `K` mean, floored at 1.0 %. Primary metric: per-request decode tok/s.
 - **CANDIDATE** — `I ≥ K − δ` at B2 and at B3, `I ≥ K − δ` at B1 (the control: W8 native was +5.63 % there),
   zero failed rounds in `I`, exposed draft wait in `I` not above `K`'s by more than δ of `K`'s step time, and every
-  greedy divergence within one target grid step (W8's near-tie criterion). Then report to NDM as a candidate for
+  greedy divergence within one target grid step (W8's near-tie criterion). Then report to the owner as a candidate for
   a separate promotion decision; it does not lift N4/N5's fidelity qualifications or rule 27.
 - **PARTIAL** — `I > N + δ` at B2 or B3 but `I < K − δ` there: batch-dependent arithmetic explains part of the
   loss; the N6 calibration fit proceeds on `I`, not `N`.
@@ -145,6 +145,6 @@ rep 3.7 min; greedy capture 0.3 min):
 |**reduced order `K I K I K I K`**||||||**~122 (≈ 2 h)**|
 
 Prerequisites (no production change): the `offload/nb1` source tree on x86host with N4's prebuilt binaries, a solo
-start of the native worker with `DSPARK_NATIVE_BATCH_INVARIANT=2` on bc62df2a (identity printed, no requests)
+start of the native worker with `DSPARK_NATIVE_BATCH_INVARIANT=2` on 00000003 (identity printed, no requests)
 before the window, and the coordinator's reversible experiment mechanism for the cap/scheduler settings (unchanged
 here). Restore production exactly as W8 did and verify the K2 drafter identity `be2c1436…` afterwards.

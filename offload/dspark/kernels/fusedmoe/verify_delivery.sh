@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Verify the chosen default on the final pointer ABI/source, after stride fixes.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 kx_root="$HOME/dsv41-offload/kx-fusedmoe"
 kx_runner="$kx_root/src/offload/dspark/kernels/fusedmoe/run_locked.sh"
 for stage in 0 1 2; do

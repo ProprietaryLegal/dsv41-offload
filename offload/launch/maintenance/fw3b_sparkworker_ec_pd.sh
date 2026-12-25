@@ -2,7 +2,7 @@
 # FW3b (coordinator only, 2026-10-26): the sparkworker Embedded Controller (EC 0x02000005 -> 0x02000007, ec_3.5.11.4) and USB-PD
 # (0x00000001 -> 0x00000516, usbpd_5.22) capsules. FW3 flashed the BSP (0x03000008, BIOS 0106) but the ESRT shows the EC
 # unchanged (entry c3cccaf0… ver 0x02000005, last attempt 0x02000005): the BSP file name lists ec_3.5.11.4, the EC is a
-# separate capsule. sparkhead received its EC and PD capsules in FW1. NDM 2026-10-26: "Ok update firmware".
+# separate capsule. sparkhead received its EC and PD capsules in FW1. Approved by the owner on 2026-10-26.
 # Everything below is FW3 with the target set changed; FW3's header follows for provenance.
 # FW3 (coordinator only, 2026-10-26): sparkworker (rank 1, ASUS Ascent GX10) board firmware via fwupd/LVFS capsule-on-disk —
 # the step FW2 skipped. FW2's "no capsules on the GX10" came from a fwupd probe that TIMED OUT ("Failed to connect to daemon",
@@ -112,7 +112,7 @@ PY2
     q "REBOOT issued; waiting up to 45 min for a new boot (the capsule may reboot more than once; never power it off)"
     sleep 60; deadline=$((SECONDS + 2640))
     until b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ -n "$b" ] && [ "$b" != "$old" ] || [ $SECONDS -ge $deadline ]; do sleep 30; done
-    b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ "$b" != "$old" ] || die "sparkworker not back on a NEW boot after 45 min: ask NDM to look at it (power LED); do NOT power-cycle during a firmware flash"
+    b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ "$b" != "$old" ] || die "sparkworker not back on a NEW boot after 45 min: ask the owner to look at it (power LED); do NOT power-cycle during a firmware flash"
     # stable: the same boot for 3 minutes (a capsule that reboots again would change it)
     sleep 180; [ "$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null)" = "$b" ] || die "sparkworker rebooted again within 3 min; rerun reboot's wait by hand before post"
     r 'tmux has-session -t dsv41-hold 2>/dev/null || tmux new-session -d -s dsv41-hold "exec -a \"vllm serve [DSV41-OFFLOAD hold]\" sleep 86400"'

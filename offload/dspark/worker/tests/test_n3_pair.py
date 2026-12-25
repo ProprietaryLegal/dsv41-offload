@@ -13,7 +13,7 @@ from offload.dspark.native.tools.n3.soak import rounds
 
 
 def test_pair_script_refuses_before_any_gpu_or_lock_action(tmp_path):
-    config = tmp_path/'.config/ndm'
+    config = tmp_path/'.config/dsv41'
     config.mkdir(parents=True)
     (config/'paths.sh').write_text(':\n')
     script = Path(__file__).resolve().parents[2]/'native/tools/n3/pair.sh'
@@ -36,7 +36,7 @@ import fcntl, os
 from pathlib import Path
 from offload.dspark.native.tools.n3.guards import require_pair_ownership
 streams=[]
-for fd,name in ((8,'gpu-c4e7a371.lock'),(9,'gpu-7744b44b.lock')):
+for fd,name in ((8,'gpu-00000002.lock'),(9,'gpu-00000001.lock')):
     f=open(Path.home()/'dsv41-offload/locks'/name,'a')
     os.dup2(f.fileno(),fd)
     streams.append(f)
@@ -64,10 +64,10 @@ def fake_pair(tmp_path):
     """All GPU commands/children are fakes; only temporary real flocks are used."""
     import sys
     root = tmp_path/'dsv41-offload/n3'
-    for directory in (root/'repo',root/'results',tmp_path/'.config/ndm',tmp_path/'bin',
+    for directory in (root/'repo',root/'results',tmp_path/'.config/dsv41',tmp_path/'bin',
                       tmp_path/'dsv41-offload/e/venv/bin',tmp_path/'dsv41-offload/locks'):
         directory.mkdir(parents=True,exist_ok=True)
-    (tmp_path/'.config/ndm/paths.sh').write_text(':\n')
+    (tmp_path/'.config/dsv41/paths.sh').write_text(':\n')
     (root/'repo/SOURCE_COMMIT').write_text('fake-source\n')
     import hashlib
     cu=root/'repo/offload/dspark/worker/p2p/p2p.cu'
@@ -128,12 +128,12 @@ def test_pair_fake_sequence_and_no_hold_of_first_lock_while_second_is_busy(fake_
     import time
     root,env,script = fake_pair
     locks = root.parents[0]/'locks'
-    with (locks/'gpu-7744b44b.lock').open('a') as second:
+    with (locks/'gpu-00000001.lock').open('a') as second:
         fcntl.flock(second,fcntl.LOCK_EX)
         child = subprocess.Popen(['bash',str(script)],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
         try:
             time.sleep(.4)
-            with (locks/'gpu-c4e7a371.lock').open('a') as first:
+            with (locks/'gpu-00000002.lock').open('a') as first:
                 # The worker cannot run yet, but rank0's lock must be released.
                 fcntl.flock(first,fcntl.LOCK_EX|fcntl.LOCK_NB)
                 fcntl.flock(first,fcntl.LOCK_UN)

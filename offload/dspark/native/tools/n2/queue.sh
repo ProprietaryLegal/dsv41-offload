@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 root=${N2_ROOT:-$HOME/dsv41-offload/n2}
 run=$root/repo/offload/dspark/native/tools/n2/run_locked.sh
 for rank in 0 1; do

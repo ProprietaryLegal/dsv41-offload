@@ -6,7 +6,7 @@ second logger) and stops the watched tmux session at once on:
   * a stale log (no new sample for STALE_S seconds: the logger or the host is in trouble),
   * a card missing from a sample, or a reading that is not a number ([N/A], [GPU is lost]),
   * any card above its own power limit + 5 W, or all four together above TOTAL_W (default: the sum of their caps) for 3 samples in a row,
-  * more than MEM_MIB of GPU memory on GPU-c4e7a371 held by processes that were not there when the watchdog started
+  * more than MEM_MIB of GPU memory on GPU-00000002 held by processes that were not there when the watchdog started
     (the coordinator's budget while the live worker shares that card: 14 GiB).
 Writes every sample of the window (the four cards' draw) and the verdict to OUT (JSON lines), so the run's power
 trace goes with its results. Exits 0 when the watched session ends normally, 3 after stopping it.
@@ -22,7 +22,7 @@ import time
 
 sess, out_path = sys.argv[1], sys.argv[2]
 MEM_MIB = 14 * 1024
-SHARED_UUID = "GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93"
+SHARED_UUID = "GPU-00000002-0000-0000-0000-000000000000"
 TOTAL_W = float(sys.argv[3]) if len(sys.argv) > 3 else 850.0      # the four cards' caps: 325 + 325 + 100 + 100 W
 STALE_S = float(sys.argv[4]) if len(sys.argv) > 4 else 6.0
 log = sorted(glob.glob(os.path.expanduser("~/dsv41-offload/prod/run/gpu-power-*.csv")), key=os.path.getmtime)[-1]

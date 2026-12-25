@@ -340,7 +340,7 @@ def window(b: Backend, checkpoint: Callable[[dict[str, Json]], None]) -> dict[st
 
 
 def plan() -> str:
-    return ('DRY RUN: no command, network or file. Coordinator Deepseek/coordinator only.\n'
+    return ('DRY RUN: no command, network or file. Coordinator window/coordinator only.\n'
             'Precheck: inherited PF1 preflight, no HOLD, reviewed clean checkout/pins, image, equal O_DIRECT plan hashes,\n'
             '  node-local home disk >=10 GiB; both post-FW1/FW2 7.0.0-1019-nvidia / 580.178.04.\n'
             'HOLD + drain; inherited snapshot + idle; explicit ./stop.sh; both GPUs idle, MemAvailable >=40 GiB.\n'
@@ -370,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
         print(plan())
         return 0
     try:
-        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'WINDOW_COORDINATOR=Deepseek/coordinator required')
+        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'WINDOW_COORDINATOR=window/coordinator required')
         ck.require(args.out is not None and args.out.resolve().parent == pf.CAMPAIGN and not args.out.exists(),
                    'fresh --out directly inside campaign directory required')
         ck.require(re.fullmatch('[0-9a-f]{40}', args.expected_experiment_commit) is not None, 'full reviewed commit required')

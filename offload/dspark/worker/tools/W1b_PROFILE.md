@@ -1,6 +1,6 @@
 # W1b current baseline — 2026-10-23 UTC
 
-Revision f4d7898, isolated GPU-7744b44b, 325 W unchanged. Both runs completed
+Revision f4d7898, isolated GPU-00000001, 325 W unchanged. Both runs completed
 80 B1–4/n_out1–5/one-or-six insert rows per request/Markov hit-or-miss cases,
 20 measured samples per mode, 3 warmups. All graph/eager replies identical.
 Synthetic inputs, replies, expert counts and raw paired samples are retained on

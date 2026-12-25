@@ -7,7 +7,7 @@ BASES.json. The K1 runner and FlashInfer bases also match the current local
 `offload-x86host` tree inspected during this lane. No merge was performed.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES='' "$HARNESS_PYTHON" -m offload.prefill_trace.build_overlay \
   --enabled --output-root offload/prefill_trace/generated
 (cd offload/prefill_trace/generated && sha256sum -c ../OVERLAY.sha256)

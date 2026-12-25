@@ -4,8 +4,8 @@
 # Production rank 0 + 1 = dsv41-dspark-worker-tp2-prod (enabled; its worker holds both GPU locks through
 # worker/run/gpu_locked.sh). It stays ENABLED through every window, so a reboot brings TP2 production back on its own.
 #   prod_window.sh train OWNER   training window: stop the TP2 worker (its locks come free), start the one-card production
-#                                worker on GPU-c4e7a371 (same `current`, same Spark config: no Spark restart), wait for its
-#                                ready line, write ~/dsv41-offload/d2/TRAIN_OK naming OWNER. OWNER may use GPU-7744b44b.
+#                                worker on GPU-00000002 (same `current`, same Spark config: no Spark restart), wait for its
+#                                ready line, write ~/dsv41-offload/d2/TRAIN_OK naming OWNER. OWNER may use GPU-00000001.
 #   prod_window.sh pair OWNER    pair window: stop the TP2 worker, no worker at all (the Spark runs target-only rounds
 #                                until close), write ~/dsv41-offload/PAIR_OK naming OWNER. OWNER may use both cards.
 #   prod_window.sh close         remove TRAIN_OK and PAIR_OK, wait until both GPU locks are free (a lane exits within 60 s
@@ -25,7 +25,7 @@
 set -euo pipefail
 D=$HOME/dsv41-offload; L=$D/locks
 PAIR_OK=$D/PAIR_OK; TRAIN_OK=$D/d2/TRAIN_OK
-LOCKS=("$L/gpu-c4e7a371.lock" "$L/gpu-7744b44b.lock")
+LOCKS=("$L/gpu-00000002.lock" "$L/gpu-00000001.lock")
 ONE=dsv41-dspark-worker.service; PROD=dsv41-dspark-worker-tp2-prod.service
 LOG=$D/prod/logs/dspark-worker.log; STATUS=$D/prod/run/dspark-worker.status.json
 PW=${PAIR_WINDOW_SH:-$D/pair_window.sh}
@@ -109,9 +109,9 @@ stop_prod() {
 }
 cards() {
   nvidia-smi --query-gpu=uuid,memory.used,power.draw,power.limit,clocks.sm,temperature.gpu --format=csv,noheader \
-    | grep -E "c4e7a371|7744b44b" || true
+    | grep -E "00000002|00000001" || true
   nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader \
-    | grep -E "c4e7a371|7744b44b" || true
+    | grep -E "00000002|00000001" || true
 }
 mark() {   # mark FILE OWNER WHAT
   mkdir -p "$(dirname "$1")"
@@ -159,11 +159,11 @@ case "${1:-}" in
   stops, not $owner: $w (after promotion lanes use flock -n under a marker only; stop them first)"
     stop_prod
     if [ "$what" = train ]; then
-      before=$(ready_count); systemctl --user start $ONE; log "$ONE starting on GPU-c4e7a371"
+      before=$(ready_count); systemctl --user start $ONE; log "$ONE starting on GPU-00000002"
       wait_ready $ONE "$before"
-      lock_free "${LOCKS[1]}" || die "GPU-7744b44b lock is held after the swap: $(holders "${LOCKS[1]}")"
+      lock_free "${LOCKS[1]}" || die "GPU-00000001 lock is held after the swap: $(holders "${LOCKS[1]}")"
       mark "$TRAIN_OK" "$owner" "training window opened"
-      log "TRAIN_OK -> $owner (GPU-7744b44b only; production = one-card worker on GPU-c4e7a371)"
+      log "TRAIN_OK -> $owner (GPU-00000001 only; production = one-card worker on GPU-00000002)"
     else
       [ "$(state $ONE)" = inactive ] || { systemctl --user stop $ONE; log "$ONE stopped"; }
       mark "$PAIR_OK" "$owner" "pair window opened"

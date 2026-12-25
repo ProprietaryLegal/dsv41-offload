@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# pair_window.sh: coordinator PAIR WINDOW on x86host's NVLink pair (GPU-c4e7a371 + GPU-7744b44b), per the GPU ownership
+# pair_window.sh: coordinator PAIR WINDOW on x86host's NVLink pair (GPU-00000002 + GPU-00000001), per the GPU ownership
 # protocol in documents/plans/2026-10-23-dual3090-plan.md. Run ON x86host; open, hand, hold and close are coordinator-only.
-#   pair_window.sh open OWNER         take both GPU locks (waits for the lane holding 7744b44b to finish its step), stop
+#   pair_window.sh open OWNER         take both GPU locks (waits for the lane holding 00000001 to finish its step), stop
 #                                     the one-card production worker, write ~/dsv41-offload/PAIR_OK naming OWNER. The
 #                                     coordinator's hold (tmux session dsv41-pairhold) keeps both locks for the WHOLE
 #                                     window: OWNER runs its GPU commands with `run`, never with its own flock (a released
@@ -26,11 +26,11 @@
 # lock) is not stopped by run: close refuses while it lives and status names it; the coordinator stops it by hand. The Spark engine runs target-only rounds while no worker answers and
 # reconnects by itself (backoff cap 5 s).
 # BEFORE PROMOTION ONLY: open, hand, run, hold and close refuse while the TP2 production unit
-# (dsv41-dspark-worker-tp2-prod) is enabled or running, because GPU-7744b44b is then production rank 1 and the unit
+# (dsv41-dspark-worker-tp2-prod) is enabled or running, because GPU-00000001 is then production rank 1 and the unit
 # itself holds both locks; windows after promotion go through offload/launch/prod_window.sh (S12 F1).
 set -euo pipefail
 D=$HOME/dsv41-offload; L=$D/locks; PAIR_OK=$D/PAIR_OK; MARK=$L/.pairhold-acquired
-LOCKS=("$L/gpu-c4e7a371.lock" "$L/gpu-7744b44b.lock")
+LOCKS=("$L/gpu-00000002.lock" "$L/gpu-00000001.lock")
 RUNLOCK=$L/.pairrun.lock; RUNINFO=$L/.pairrun
 ONE=dsv41-dspark-worker.service; TP2=dsv41-dspark-worker-tp2.service; PROD_TP2=dsv41-dspark-worker-tp2-prod.service
 ONE_LOG=$D/prod/logs/dspark-worker.log
@@ -44,7 +44,7 @@ not_promoted() {   # refuse before touching anything once the TP2 production uni
   st=$(systemctl --user is-active $PROD_TP2 2>/dev/null || true)
   case "$en/$st" in
     yes/*|*/active|*/activating|*/deactivating|*/reloading|*/refreshing)
-      echo "pair_window: refusing '$1': $PROD_TP2 is enabled ($en) / $st: GPU-7744b44b is production rank 1 and that" \
+      echo "pair_window: refusing '$1': $PROD_TP2 is enabled ($en) / $st: GPU-00000001 is production rank 1 and that" \
            "unit holds both GPU locks; use offload/launch/prod_window.sh (training and pair windows after promotion," \
            "documents/plans/2026-10-23-dual3090-plan.md)" >&2
       exit 1 ;;
@@ -55,8 +55,8 @@ take_hold() {
   tmux has-session -t dsv41-pairhold 2>/dev/null && { log "hold already taken"; return; }
   rm -f "$MARK"
   tmux new-session -d -s dsv41-pairhold \
-    "flock $L/gpu-c4e7a371.lock flock $L/gpu-7744b44b.lock sh -c 'date -u > $MARK; exec sleep infinity'"
-  log "waiting for both GPU locks (a lane step may hold 7744b44b for up to 15 min)"
+    "flock $L/gpu-00000002.lock flock $L/gpu-00000001.lock sh -c 'date -u > $MARK; exec sleep infinity'"
+  log "waiting for both GPU locks (a lane step may hold 00000001 for up to 15 min)"
   for _ in $(seq 1 1800); do [ -f "$MARK" ] && { log "both locks held by dsv41-pairhold"; return; }; sleep 1; done
   tmux kill-session -t dsv41-pairhold; echo "pair_window: locks not acquired in 30 min" >&2; exit 1
 }
@@ -104,8 +104,8 @@ waiters() {   # "pid(path)" for each process queued in flock on a pair lock
 }
 cards() {
   nvidia-smi --query-gpu=uuid,memory.used,power.draw,power.limit,clocks.sm,temperature.gpu --format=csv,noheader \
-    | grep -E "c4e7a371|7744b44b"
-  nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader | grep -E "c4e7a371|7744b44b" || true
+    | grep -E "00000002|00000001"
+  nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader | grep -E "00000002|00000001" || true
 }
 
 case "${1:-}" in
@@ -182,10 +182,10 @@ case "${1:-}" in
       sleep 1
     done
     if systemctl --user is-active --quiet $TP2; then systemctl --user stop $TP2; log "TP2 unit stopped"; fi
-    hold_alive || log "WARNING: the hold does not hold both locks (a lane may already be on 7744b44b)"
+    hold_alive || log "WARNING: the hold does not hold both locks (a lane may already be on 00000001)"
     apps=$(nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader) \
       || refuse "close: nvidia-smi cannot list compute processes; the hold stays"
-    apps=$(grep -E "c4e7a371|7744b44b" <<<"$apps" || true)
+    apps=$(grep -E "00000002|00000001" <<<"$apps" || true)
     [ -z "$apps" ] || refuse "close: compute processes still on the pair: $(tr '\n' ';' <<<"$apps")" \
       "the hold stays: stop them (an escaped job of the window?), then run close again (or open COORD to go on)"
     drop_hold

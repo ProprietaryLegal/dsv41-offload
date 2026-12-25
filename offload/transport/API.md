@@ -1,4 +1,4 @@
-Status 2026-10-23: TCP diagnostic and RDMA production transport; checkpoint identity, bounded host buffers and exact replies remain the contract. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: TCP diagnostic and RDMA production transport; checkpoint identity, bounded host buffers and exact replies remain the contract. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # ofl — the DSV41-OFFLOAD request/response transport (API v1)
 

@@ -12,7 +12,7 @@ the server's own template (POST /tokenize, chat form) and sent to /v1/completion
 the stream's token_ids deltas are the sampled ids, and the echoed prompt_token_ids must equal what was sent.
 
 Idle gate (the brief): submit only when running + waiting - own == 0 has held for >= 60 s (120 s after an abort);
-own streams 1..3, default 3 (one sequence slot stays free for NDM's requests); when another request appears (seen on a 0.5 s poll), abort every own stream at
+own streams 1..3, default 3 (one sequence slot stays free for the owner's requests); when another request appears (seen on a 0.5 s poll), abort every own stream at
 once (closing the connection makes the server abort) and keep the received tokens. A partial response is an exact T=1
 sample of its prefix, so the prompt is later resumed from prompt + received tokens (same token-id path), and the
 sequence stays one exact sample. Pauses (own streams aborted, nothing submitted): sparkhead ~/dsv41-deploy/HOLD exists,
@@ -59,7 +59,7 @@ SCHEMA = "d2.genstate.v1"
 MAX_STREAMS = 3          # D2-FIX1: leave one of the four sequence slots for legal work
 AUX_PRIORITY = 20       # installed image CPU proof: 0 < 10 < 20
 GENERATOR_REVISION = "d2-decode-capture-option-ii-v2"
-DEFAULT_STREAMS = 3      # coordinator 2026-10-23 (S14 F5): one sequence slot stays free, so NDM's requests start at once
+DEFAULT_STREAMS = 3      # coordinator 2026-10-23 (S14 F5): one sequence slot stays free, so the owner's requests start at once
 
 
 def now() -> float:

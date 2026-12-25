@@ -23,8 +23,8 @@ import time
 from typing import Any, IO, cast
 
 MEM_FLOOR_KB = 5_242_880
-PAIR = ('GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93',
-        'GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc')
+PAIR = ('GPU-00000002-0000-0000-0000-000000000000',
+        'GPU-00000001-0000-0000-0000-000000000000')
 REQUIRED: dict[str, set[str]] = {
     'preflight': {'exclusive_window', 'production_drained', 'rollback_saved', 'd2_paused',
                   'source_pins', 'image_base_hashes', 'owned_processes'},

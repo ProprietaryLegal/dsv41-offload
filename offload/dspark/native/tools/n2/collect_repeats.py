@@ -11,7 +11,7 @@ from typing import Any
 from .profiling import category
 
 ARMS = ('k2-tp2', 'native-hybrid-kx', 'native-hybrid-kx2')
-UUID = 'GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc'
+UUID = 'GPU-00000001-0000-0000-0000-000000000000'
 
 
 def main() -> None:

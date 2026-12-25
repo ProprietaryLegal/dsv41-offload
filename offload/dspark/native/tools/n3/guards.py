@@ -6,7 +6,7 @@ import os
 import re
 from pathlib import Path
 
-PAIR = 'GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93,GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc'
+PAIR = 'GPU-00000002-0000-0000-0000-000000000000,GPU-00000001-0000-0000-0000-000000000000'
 
 
 def require_pair_ownership() -> None:
@@ -16,7 +16,7 @@ def require_pair_ownership() -> None:
         authorized |= bool(re.match(r'^N3(?:\s|-|$)',marker.read_text()))
     if not authorized or os.environ.get('CUDA_VISIBLE_DEVICES') != PAIR:
         raise RuntimeError('N3 coordinator authorization and exact UUID pair required')
-    for fd,name in ((8,'gpu-c4e7a371.lock'),(9,'gpu-7744b44b.lock')):
+    for fd,name in ((8,'gpu-00000002.lock'),(9,'gpu-00000001.lock')):
         path = Path.home()/'dsv41-offload/locks'/name
         held, actual = os.fstat(fd),path.stat()
         if (held.st_dev,held.st_ino) != (actual.st_dev,actual.st_ino):

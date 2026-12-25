@@ -18,8 +18,8 @@ code. The common experimental changes are port 8001 and the run label.
 | K | Enabled production TP2 K2 unit, unchanged current link | None |
 | I | Transient native-hybrid-kx2 from reviewed NB1 source, invariant level 2, N4 prebuilt binaries | Exactly VLLM_DSPARK_REMOTE_IDENTITY and VLLM_DSPARK_REMOTE_MARKOV_IDENTITY |
 
-I runs on GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93 and
-GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc under both nonblocking locks,
+I runs on GPU-00000002-0000-0000-0000-000000000000 and
+GPU-00000001-0000-0000-0000-000000000000 under both nonblocking locks,
 `prod_window.sh pair COORD`, same TP2/1048576 HELLO bound/listener.
 No production checkout, current link, enabled unit, image or target weights change.
 NB1's scratch source was deleted at closeout: the coordinator must stage a durable,

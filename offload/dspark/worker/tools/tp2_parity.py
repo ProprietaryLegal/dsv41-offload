@@ -11,7 +11,7 @@ logits (base + Markov bias of the common previous token):
   routing_tie_cascade  not a logit near-tie, but a token of the block changed its expert set between the models and
                        one model's 3rd / 4th expert scores are within 2x the cross-model score shift (floor 1e-3)
   unexplained          neither (a candidate bug; listed with details)
-Two visible GPUs (the pair): TP2 runs on both cards, the one-card model on card 1 (GPU-7744b44b: card 0 also hosts the
+Two visible GPUs (the pair): TP2 runs on both cards, the one-card model on card 1 (GPU-00000001: card 0 also hosts the
 live one-card worker during the pair window); one GPU: TP2 emulated on it, the one-card model next to it.
 Per-round token ids stay on x86host (decodable legal output, COMMON rule 5); the summary carries aggregates only.
 Usage: python -m worker.tools.tp2_parity ROOT CAPTURE_DIR OUT.json [OUT_DETAIL.json]

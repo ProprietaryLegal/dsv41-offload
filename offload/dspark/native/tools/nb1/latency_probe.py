@@ -22,7 +22,7 @@ import sys
 import time
 from typing import Any, Callable
 
-UUID = 'GPU-bc62df2a-59cf-9828-7d43-558d1355bab7'
+UUID = 'GPU-00000003-0000-0000-0000-000000000000'
 K = 5
 BUCKETS = (8, 16, 32, 64, 128)
 
@@ -161,7 +161,7 @@ def main() -> None:
     summary = {k: dict(median_us=statistics.median(v), run_medians_us=v, min_us=min(v), max_us=max(v))
                for k, v in cells.items()}
     print('RESULT_JSON ' + json.dumps(dict(
-        label='MEASURED', mode='per-shard (solo_rank) CUDA-graph replay on bc62df2a, 225 W, flock -n',
+        label='MEASURED', mode='per-shard (solo_rank) CUDA-graph replay on 00000003, 225 W, flock -n',
         reps=args.reps, iters=args.iters, warmup=args.warmup, cells=summary, loads_seconds=loads,
         model_bytes=memory, clocks=clock_log, prebuilt_extensions_sha256=binaries,
         torch_version=torch.__version__, seconds=time.monotonic() - start)), flush=True)

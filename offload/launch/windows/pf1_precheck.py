@@ -1,4 +1,4 @@
-"""PF1-WINDOW read-only precheck (coordinator Deepseek / coordinator only; the PF1-WINDOW lane never runs it).
+"""PF1-WINDOW read-only precheck (the coordinator only; the PF1-WINDOW lane never runs it).
 
 Run on Controller from the reviewed checkout, with production serving, before `pf1_window.sh --execute`:
 

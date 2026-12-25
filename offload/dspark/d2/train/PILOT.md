@@ -1,6 +1,6 @@
 # Matched pilot with Amendment-4 sample and Amendment-6 acceptance rule
 
-NDM approved the matched pilot at 16:57Z on 2026-10-23. Amendment 4 (17:28Z)
+The owner approved the matched pilot at 16:57Z on 2026-10-23. Amendment 4 (17:28Z)
 fixes its evaluation population before any real pilot training. The binding plan
 is `documents/plans/2026-10-23-d2-plan.md`. Amendment 6 supersedes the old retention/spread rule before real pilot data. Reference arithmetic and final G2/packaging
 on the full held-out set are unchanged.
@@ -110,8 +110,8 @@ The coordinator's exact dry-default stage / prepare / train / evaluate / finish
 procedure is [PILOT-STAGE.md](PILOT-STAGE.md). Use its immutable snapshot
 `~/dsv41-offload/d2/pilot/decode-d2pass2-r1/repo`, its SOURCE_COMMIT and its output
 `/opt/dsv41/x86host-data/d2/pilot/decode-d2pass2-r1`. Do not change that snapshot
-while any pilot phase is running. The named solos remain GPU-240876ad and
-GPU-bc62df2a, each at 225 W with its individual nonblocking flock and <=128 GiB
+while any pilot phase is running. The named solos remain GPU-00000004 and
+GPU-00000003, each at 225 W with its individual nonblocking flock and <=128 GiB
 RSS/no-swap supervision. Neither production-pair card is authorized here.
 
 ## Exact coordinator steps
@@ -136,7 +136,7 @@ RSS/no-swap supervision. Neither production-pair card is authorized here.
    full-run cost sheet (about 2.70 FAST GPU-h plus up to 50.95 full-G2 GPU-h,
    ESTIMATED). The pilot sample restriction never applies to full G2.
 
-On FAIL report to NDM; no new arithmetic round, altered sample or changed pass
+On FAIL report to the owner; no new arithmetic round, altered sample or changed pass
 rule is authorized. Never commit real sample plans, receipts, shards or weights.
 
 ## Estimates and validation limits

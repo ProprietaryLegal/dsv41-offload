@@ -55,7 +55,7 @@ def readonly_runtime(root: Path) -> dict[str, str]:
             raise RuntimeError(f'read-only Triton group miss: {filename}')
 
     knobs.cache.manager_class = ReadOnlyCache
-    allowed_lock = str(Path.home() / 'dsv41-offload/locks/gpu-bc62df2a.lock')
+    allowed_lock = str(Path.home() / 'dsv41-offload/locks/gpu-00000003.lock')
 
     def audit(event: str, args: tuple[object, ...]) -> None:
         if event == 'open':

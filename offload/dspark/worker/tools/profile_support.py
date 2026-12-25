@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 from typing import Mapping, Sequence
 
-GPU_UUID = "GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc"
+GPU_UUID = "GPU-00000001-0000-0000-0000-000000000000"
 PROCESS_LIMIT_MIB = 20 * 1024
 
 

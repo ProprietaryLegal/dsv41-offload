@@ -120,7 +120,7 @@ def test_execute_refuses_before_any_remote_action(monkeypatch: pytest.MonkeyPatc
     monkeypatch.delenv('WINDOW_COORDINATOR', raising=False)
     assert s.main(['--execute']) == 1
     assert 'STOP before any remote action' in capsys.readouterr().err
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     assert s.main(['--execute', '--out', '/tmp/not-the-campaign', '--expected-experiment-commit', 'a' * 40]) == 1
     assert s.main(['--execute', '--out', str(pf.CAMPAIGN / 'SP1-W-new'), '--expected-experiment-commit', 'a' * 40,
                    '--remote-repo', 'dsv41-deploy']) == 1

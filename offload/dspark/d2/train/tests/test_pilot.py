@@ -62,7 +62,7 @@ def test_pilot_second_solo_owns_its_own_lock(tmp_path: Path, monkeypatch: pytest
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("D2_PILOT_LEASE", "1")
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", SOLO_B)
-    path = tmp_path/"dsv41-offload/locks/gpu-bc62df2a.lock"
+    path = tmp_path/"dsv41-offload/locks/gpu-00000003.lock"
     path.parent.mkdir(parents=True)
     with path.open("w") as f:
         monkeypatch.setenv("D2_LOCK_FD", str(f.fileno()))

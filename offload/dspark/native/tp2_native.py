@@ -12,7 +12,7 @@ Arms (``ArmConfig``; presets in ARMS):
   wo_a_qdq  True: act_quant(o) before the wo_a einsum (model.py) | False: bf16 o (the engine's W8A16 branch)
   combine   "official": per-slot fp32 partials all-reduced, each expert rounded to bf16, ascending-id fp32 sum, +
             bf16 shared, bf16 (MoE.forward) | "fused": one fp32 sum per rank, one all-reduce, one bf16 rounding
-  head      "k6" only so far (the target-shared head stays as deployed: NDM's first condition); the BF16 head arm
+  head      "k6" only so far (the target-shared head stays as deployed: the owner's first condition); the BF16 head arm
             is a separate step (NATIVE.md §5)
 
 Everything not listed (embedding, mHC, norms, routing, attention kernel, Markov, confidence) is E's code unchanged.

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Nonblocking solo lease. Run this wrapper in detached tmux on X86host.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 task_root=${D2_TRAIN_ROOT:?immutable source snapshot required}
 task_gpu=${D2_PILOT_GPU:?full permitted solo UUID required}
 case "$task_gpu" in
-  GPU-240876ad-ea42-47de-1b8d-f6153810b7e1) task_id=240876ad ;;
-  GPU-bc62df2a-59cf-9828-7d43-558d1355bab7) task_id=bc62df2a ;;
+  GPU-00000004-0000-0000-0000-000000000000) task_id=00000004 ;;
+  GPU-00000003-0000-0000-0000-000000000000) task_id=00000003 ;;
   *) echo 'Refusing GPU: pilot permits only the two named solo cards' >&2; exit 2 ;;
 esac
 mkdir -p "$task_root/logs"

@@ -78,7 +78,7 @@ def summarize(r: Result) -> Result:
     ins_iso = {k: v for k, v in fold(r['insert_isolated']).items() if v['exact'] != v['comparisons']}
     return dict(
         label='MEASURED', arm=r['arm'], invariant_env=r['invariant_env'], log_sha256=r['log_sha256'],
-        mode=r['mode'] + '; bc62df2a at 225 W under flock -n; no physical pair', repo=r['repo'],
+        mode=r['mode'] + '; 00000003 at 225 W under flock -n; no physical pair', repo=r['repo'],
         fixtures=r['fixtures'], batches=r['batches'], final=r['final'], depth_transitions=r['depth_transitions'],
         same_batch_companion_order=r['same_batch_companion_order'], graph_vs_eager=r['graph_vs_eager'],
         first_divergent_e2e=r['first_divergent_e2e'], first_divergent_isolated=r['first_divergent_isolated'],

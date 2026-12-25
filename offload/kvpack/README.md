@@ -1,4 +1,4 @@
-Status 2026-10-23: S8R2 fixes merged; W6/W6b under coordinator, S18 final pending. Current candidate is 524,288 / expected pool 2,820,756; historical 1M tests below are dropped by the evening amendment. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: S8R2 fixes merged; W6/W6b under coordinator, S18 final pending. Current candidate is 524,288 / expected pool 2,820,756; historical 1M tests below are dropped by the evening amendment. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # K1: KV page packing and head-node memory for the DSV41 serve (overlay on image v5)
 
@@ -88,7 +88,7 @@ protects them.
 
 ## EV1 actual-count audit (2026-10-23)
 
-[Saved R5 prompt counts](../evidence/K1-TOKEN-COUNTS.md) distinguish nominal needle/prefix labels from actual
+Saved R5 prompt counts (not published) distinguish nominal needle/prefix labels from actual
 chat tokens. R5-c500 already has three literal 500,000-token prompts (matching `/tokenize` and usage), each
 501,500 total with 1,500 reasoning and zero visible-answer tokens. Literal occupancy is covered; completed-answer
 usefulness is unproven. The partial-prefix full prompt lengths were not saved. 524,288 remains HOLD.

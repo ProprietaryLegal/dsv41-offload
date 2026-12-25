@@ -76,7 +76,7 @@ bash offload/dspark/d2/assemble.sh \
 ```
 
 Dry is the default: prints the quoted command and order without reading inputs
-or invoking Python. To execute, prepend `D2_COORDINATOR=Deepseek/coordinator`
+or invoking Python. To execute, prepend `D2_COORDINATOR=window/coordinator`
 and place `--execute` immediately after `assemble.sh`. Other identities refuse.
 There is no automatic remote invocation. This lane has not executed that command
 against x86host or any production input.
@@ -154,7 +154,7 @@ cannot establish those facts. Do not fill its nulls with guesses.
 The coordinator must provide a reviewed `d2.pass2-attestation.v1` JSON and record
 its SHA256 independently. Required fields:
 
-* `coordinator`: `Deepseek/coordinator`; `run`: `d2pass2-r1`.
+* `coordinator`: `window/coordinator`; `run`: `d2pass2-r1`.
 * `target`: `model_root`, `quantization`, `engine_revision`,
   `weights_manifest_sha256`, `quantization_manifest_sha256`. A separately supplied
   `target-receipt.json` must contain exactly this object. Its hashes must come
@@ -226,7 +226,7 @@ ROOT=/opt/dsv41/x86host-data/d2/decode-d2pass2-r1-c2   # verified copy retry; th
 R6_SHA256=b288080cc44f45c5edb9f5b96e4caff9327cfd29b32558e9741bb9bf1b812dde
 # Run in the existing reviewed x86host Python environment, locally on x86host.
 PY="$HOME/dsv41-offload/o2/venv/bin/python"
-D2_COORDINATOR=Deepseek/coordinator "$PY" - "$ROOT" "$COPY_TIME_NONCE" "$R6_SHA256" <<'PYRUN'
+D2_COORDINATOR=window/coordinator "$PY" - "$ROOT" "$COPY_TIME_NONCE" "$R6_SHA256" <<'PYRUN'
 import hashlib, json, pathlib, subprocess, sys
 root = pathlib.Path(sys.argv[1])
 data = json.loads((root / 'inputs/context-inputs/STAGED.json').read_text())

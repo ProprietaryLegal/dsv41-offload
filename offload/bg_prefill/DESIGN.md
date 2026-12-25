@@ -1,6 +1,6 @@
 # SO2: priority-correct bounded background scheduling (default OFF)
 
-This is a new overlay on the pinned installed scheduler/0031c, not SO1. NDM 0 and
+This is a new overlay on the pinned installed scheduler/0031c, not SO1. The owner's requests (priority 0) and
 legal 10 remain foreground; priority >=20 is auxiliary background. No request,
 sampling setting, token, queue ownership or worker is relabelled. CPU qualification
 is not permission to deploy. The production profile is unchanged.

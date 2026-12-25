@@ -129,7 +129,7 @@ def latency_delta(before: str, after: str, expected_requests: int = 1) -> dict[s
 
 
 def window_gate(window: dict[str, object], source: str, now: float) -> None:
-    require(window.get('coordinator') == 'Deepseek/coordinator' and window.get('source') == source,
+    require(window.get('coordinator') == 'window/coordinator' and window.get('source') == source,
             'coordinator/source window receipt mismatch')
     require(0 <= now - float(cast(float, window.get('created_unix', 0))) < 3600, 'stale window receipt')
     samples = window.get('drain_samples')
@@ -323,7 +323,7 @@ def run(io: SmokeIO, spec: dict[str, object], repo: Path, out: Path, run_id: str
         require(number(cached) == baseline_cached, 'untagged latency cache condition differs from K1')
 
     def informational_output(response: dict[str, object]) -> dict[str, object]:
-        # Record only (coordinator 2026-10-24 after the R4 stop, NDM go): a control batched beside the two tagged
+        # Record only (coordinator 2026-10-24 after the R4 stop, with the go of the owner): a control batched beside the two tagged
         # requests runs a different batch shape, and near-tied greedy steps can flip (window 8; R4 diverged at char
         # 52/121 while R1's control ALONE with capture mounted was byte-identical). The capture-identity check is the
         # isolated controls' hard byte check below.
@@ -475,7 +475,7 @@ def main() -> None:
         from .decode_smoke_dry import dry_run
         dry_run(repo)
         return
-    require(os.environ.get('D2_COORDINATOR') == 'Deepseek/coordinator', 'coordinator execution only')
+    require(os.environ.get('D2_COORDINATOR') == 'window/coordinator', 'coordinator execution only')
     require(re.fullmatch('[0-9a-f]{40}', a.source) is not None, 'full immutable source SHA required')
     require(subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip() == a.source, 'wrong source HEAD')
     require(not subprocess.check_output(['git','-C',str(repo),'status','--porcelain'],text=True).strip(), 'source is dirty')

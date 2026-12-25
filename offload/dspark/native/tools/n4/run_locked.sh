@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Detached tmux caller; lock released after each bounded job.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 root=${N4_ROOT:-$HOME/dsv41-offload/n4}
 name=${1:?job name}; shift
 mkdir -p "$root/logs" "$root/results"
@@ -12,15 +12,15 @@ cd "$root/$tree"
 marker=$root/STOP
 # PAIR_OK reserves the NVLink pair; this assigned solo card is outside it.
 if [[ -e $marker ]]; then echo "N4 STOP present: solo step refused: $(cat "$marker")" >&2; exit 1; fi
-ssh -o BatchMode=yes controller 'source ~/.config/ndm/paths.sh; tail -4 /opt/dsv41/campaigns/DSV41-OFFLOAD/LANES.md' > "$root/logs/$name.lanes.txt"
+ssh -o BatchMode=yes controller 'source ~/.config/dsv41/paths.sh; tail -4 /opt/dsv41/campaigns/DSV41-OFFLOAD/LANES.md' > "$root/logs/$name.lanes.txt"
 cat "$root/logs/$name.lanes.txt"
 nvidia-smi -L
 free -g
-exec 9> "$HOME/dsv41-offload/locks/gpu-bc62df2a.lock"
+exec 9> "$HOME/dsv41-offload/locks/gpu-00000003.lock"
 echo "$(date -u +%FT%TZ) waiting $name"
 flock -w 3600 9
 [[ ! -e $marker ]] || { echo 'N4 STOP appeared while waiting; refusing' >&2; exit 1; }
-export CUDA_VISIBLE_DEVICES=GPU-bc62df2a-59cf-9828-7d43-558d1355bab7
+export CUDA_VISIBLE_DEVICES=GPU-00000003-0000-0000-0000-000000000000
 export TORCH_CUDA_ARCH_LIST=8.6 MAX_JOBS=2 OMP_NUM_THREADS=8
 export TORCH_EXTENSIONS_DIR="$root/build" TRITON_CACHE_DIR="$root/triton" PYTHONPATH="$root/$tree"
 export KX_FP8DENSE_LOCK_FD=9 KX_FP8DENSE_LOCKED=1 KX_FUSEDMOE_LOCKED=1

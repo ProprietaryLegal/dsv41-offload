@@ -3,7 +3,7 @@
 All values below are **MEASURED from existing files**, not new inference. Reproduce:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" -m offload.prefill_maxlen.request_evidence \
   --results /opt/dsv41/repos/dsv41-deploy/offload/results/K1 \
   --production /opt/dsv41/campaigns/DSV41-OFFLOAD/K1-production \

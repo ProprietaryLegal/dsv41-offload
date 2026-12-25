@@ -88,7 +88,7 @@ snapshot taken at the window's start, `/serve.sh` excepted. Argv equals producti
 
 | Fact | Evidence |
 |---|---|
-| Running worker | revision fb68c52, `--tp 2 --max-model-len 1048576`, GPUs c4e7a371/7744b44b, `tp_comm_errors` 0. MEASURED 13:15Z (`UP2-screen-300K-…/0008-x86host.log`) |
+| Running worker | revision fb68c52, `--tp 2 --max-model-len 1048576`, GPUs 00000002/00000001, `tp_comm_errors` 0. MEASURED 13:15Z (`UP2-screen-300K-…/0008-x86host.log`) |
 | A 524,288 HELLO is accepted | `server.py:244` at fb68c52 (`1 <= req.max_model_len <= exp.max_model_len`); worker bound `server.py:781`; RoPE rows `max_model_len + 2048` (`model.py:166`) |
 | Positions past 327,680 never GPU-served by TP2 | S22 FLAG D (`S22.report.md:43`); R5's 500K drafting used the one-card worker; `offload/promote/k1/README.md:195-198` |
 

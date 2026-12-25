@@ -32,7 +32,7 @@ sub-batch helper).
 
 Same probe and fixtures as item 1 (12 captured N4/V1 states, 12 synthetic stress states, every ordered B2 pair and
 B3/B4 permutation), plus insertion at 32 and 128 rows per request and FP64 accuracy of every B1 insert projection.
-Runs on bc62df2a at 225 W under the lane lock, all rc 0 (`evidence/item2/f-*.json`, reduced by `collect.py`;
+Runs on 00000003 at 225 W under the lane lock, all rc 0 (`evidence/item2/f-*.json`, reduced by `collect.py`;
 gate `evidence/item2/gate.json` by `gate.py`, PASSED at both levels):
 
 |run|code|switch|output digest (all eager/graph outputs + windows)|isolated batch-dependent op cells|
@@ -67,7 +67,7 @@ gate `evidence/item2/gate.json` by `gate.py`, PASSED at both levels):
 
 ## Cost
 
-Per-shard CUDA-graph replay on bc62df2a (`latency_probe.py`, one process per TP2 rank, `solo_rank` with local
+Per-shard CUDA-graph replay on 00000003 (`latency_probe.py`, one process per TP2 rank, `solo_rank` with local
 collective stand-ins): median of 5 interleaved runs, each the median of 200 replays after 40 warm-up, every arm and
 cell in one rotated order per run. Table = the slower shard. Full table incl. microbatching and per-rank values:
 `evidence/item2/LATENCY.md`, `latency.json`. MEASURED 2026-10-26 16:22–16:43Z.

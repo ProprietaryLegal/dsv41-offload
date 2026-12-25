@@ -3,14 +3,14 @@
 This is offline preparation for `d2pass2-r1`, not authority to deploy or collect
 from a lane. Read [the evidence map](PASS2-ATTEST-EVIDENCE.md) and
 [the assembly schema](ASSEMBLE.md#second-pass-d2pass2-r1-context-evidence-and-coordinator-command).
-Only Deepseek/coordinator runs `pass2_collect.sh`; the authoring lane has never
+Only window/coordinator runs `pass2_collect.sh`; the authoring lane has never
 run it, including dry mode. No running generator, W12 files or services change.
 
 ## Collection (coordinator only)
 
-From a reviewed checkout, source `~/.config/ndm/paths.sh`. `pass2_collect.sh`
+From a reviewed checkout, source `~/.config/dsv41/paths.sh`. `pass2_collect.sh`
 with no arguments prints the read plan without accessing hosts or creating files.
-For actual collection, the coordinator sets `D2_COORDINATOR=Deepseek/coordinator`
+For actual collection, the coordinator sets `D2_COORDINATOR=window/coordinator`
 and passes `--execute` followed by an absolute NEW directory under
 `/opt/dsv41/campaigns/DSV41-OFFLOAD/`, outside W12 and scratch. Its parent
 must already exist. The script refuses identity/path errors and busy or missing
@@ -77,7 +77,7 @@ The resolution document is:
 ```json
 {
   "schema": "d2.pass2-resolution.v1",
-  "coordinator": "Deepseek/coordinator",
+  "coordinator": "window/coordinator",
   "run": "d2pass2-r1",
   "approved": false,
   "claims": {}
@@ -103,9 +103,9 @@ rate.jsonl or state; the coordinator supplies a separate scoped review of that
 existing evidence if authorized. No new inference or /tokenize request is part
 of this lane's procedure. Leave any unresolved obligation missing.
 
-## Coordinator signature (NDM 2026-10-25)
+## Coordinator signature (the owner, 2026-10-25)
 
-For `d2pass2-r1` NDM decided ("Sign them") that the coordinator signs the open
+For `d2pass2-r1` the owner decided that the coordinator signs the open
 configuration fields from the configuration of record rather than running
 another collection. Only the fields in `pass2_attest.SIGNABLE` may carry
 `"status": "COORDINATOR_ATTESTED"`: both `engine_revision` fields,
@@ -125,7 +125,7 @@ imports the pinned generator or encoder source. All output paths must be NEW and
 outside production and W12; no existing output is overwritten.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 : "${MAP_SHA256:?independently recorded map digest}"
 : "${RESOLUTION:?absolute approved resolution path}"
 : "${RESOLUTION_SHA256:?independently recorded resolution digest}"

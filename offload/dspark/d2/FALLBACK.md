@@ -1,4 +1,4 @@
-Status 2026-10-23: Conditional design only, used if real replay equivalence fails; calibrated amendments 1–2 apply. Real G1 data and matched-pilot gates remain pending. See [live roadmap](../../../documents/plans/roadmap.md) and [measured record](../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Conditional design only, used if real replay equivalence fails; calibrated amendments 1–2 apply. Real G1 data and matched-pilot gates remain pending. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # D2 decode-capture fallback: design and option A implementation
 
@@ -75,7 +75,7 @@ set, and the image prefix stays byte-identical.
 
 The generation driver already tags its requests `d2g.<pid>.<seg>`. The tag would become `d2c.<pid>.<seg>.<r0>`, with
 `r0 = max(0, prompt_len - 128)` taken from the driver's `prompt_ids`. That is a one-line change in `generate.py`.
-Untagged requests are never copied off the GPU, so NDM's requests and anything else stay in device memory only. The
+Untagged requests are never copied off the GPU, so the owner's requests and anything else stay in device memory only. The
 per-round cost for them is one regex over `req_ids`.
 
 ### Rows per round
@@ -131,7 +131,7 @@ The overlay has to be mounted on the serving container. That means generation ru
 
 - on production with a D config plus the decode-capture overlay. That takes two coordinator restarts (in and out),
   and the overlay is inert for everyone else; or
-- on :8001 in a window, which blocks NDM for 3–4 h. Not recommended.
+- on :8001 in a window, which blocks the owner for 3–4 h. Not recommended.
 
 Production with the overlay is the practical choice. It is the coordinator's call, because it changes production.
 
@@ -156,7 +156,7 @@ The production worker already receives every validated decode row and each prefi
 request per step, over the direct link. Capturing there writes nothing on the Sparks and uses x86host's NVMe.
 
 The problem is identity. The wire carries slot, positions, session and seq, but no request id (CONTRACT §6). The
-worker therefore cannot tell D2 requests from NDM's without a change to the contract (v1.9: a request tag or hash in
+worker therefore cannot tell D2 requests from the owner's without a change to the contract (v1.9: a request tag or hash in
 the per-request record) and to the Spark proxy that fills it.
 
 It would also put capture code into the production worker's hot path. A dropped or slow write must never delay a

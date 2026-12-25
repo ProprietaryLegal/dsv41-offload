@@ -385,7 +385,7 @@ def main() -> None:
     repo = Path(__file__).resolve().parents[3]
     io: IO
     if a.execute:
-        require(os.environ.get('D2_COORDINATOR') == 'Deepseek/coordinator', 'coordinator execution only')
+        require(os.environ.get('D2_COORDINATOR') == 'window/coordinator', 'coordinator execution only')
         require(re.fullmatch('[0-9a-f]{40}', a.source) is not None, 'full immutable source commit required')
         actual = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'], text=True).strip()
         require(actual == a.source, 'local runner HEAD differs from source pin')

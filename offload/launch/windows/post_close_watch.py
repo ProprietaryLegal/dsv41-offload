@@ -298,8 +298,8 @@ def main(argv: list[str] | None = None) -> int:
               'busy/unknown -> inconclusive; two confirmed idle/unreachable failures -> ONE scoped HOLD + W8 recovery; '
               'strict six-distinct-IDENTICAL, all-host absence before HOLD release. No network or mutation.')
         return 0
-    require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator',
-            'WINDOW_COORDINATOR=Deepseek/coordinator required before watchdog execution')
+    require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator',
+            'WINDOW_COORDINATOR=window/coordinator required before watchdog execution')
     require(bool(args.tag) and args.out is not None, '--execute requires --tag and --out')
     out = cast(Path, args.out)
     out.mkdir(parents=True, exist_ok=False)

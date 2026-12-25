@@ -1,6 +1,6 @@
 # PF1-R2 replacement GB10 window recipe
 
-This **replaces** the original PF1 recipe. Only coordinator Deepseek / coordinator
+This **replaces** the original PF1 recipe. Only the coordinator
 may execute its Spark/API/service commands, after D2 generation/native W8 and
 other owners release the window. PF1-R2 executed none of them. Keep 524288 on
 HOLD. No 1M experiment, attention change, 0075, workspace candidate, factor-1,
@@ -34,7 +34,7 @@ any pinned K1/image base changed, rebuild/review pins against the actual
 composed source first; never force hashes to pass.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 cd /opt/dsv41/repos/.worktrees/dsv41-pf1
 PF1_RUN_DIR=$(mktemp -d /opt/dsv41/campaigns/DSV41-OFFLOAD/PF1-R2-window.XXXXXX)
@@ -64,7 +64,7 @@ Only after coordinator review/staging authorization, copy this small code and
 its generated sources to the experiment checkout (not weights/model files):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 cd /opt/dsv41/repos/.worktrees/dsv41-pf1
 tar -C offload --exclude=__pycache__ --exclude=.pytest_cache \
@@ -84,7 +84,7 @@ available, stop and return a dependency to the coordinator, not a worker edit.
 ## Window and arms (coordinator on sparkhead)
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 cd "$HOME/dsv41-deploy"
 bash offload/kvpack/stage_overlay.sh verify-checkout
@@ -105,7 +105,7 @@ for two trace targets; do not describe that checker as passed on an ON arm.
 On Controller (coordinator only; no forwarder daemon), open a separate terminal:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 PF1_RUN_DIR=$(cat /opt/dsv41/campaigns/DSV41-OFFLOAD/PF1-R2-window-current.txt)
 # Set once after open, before the first arm; exclusive creation prevents renewal.
 (set -o noclobber; date -u -d '+150 minutes' +%s > "$PF1_RUN_DIR/submission-deadline.txt")
@@ -116,7 +116,7 @@ For **each arm**, select PF1_ARM explicitly on Controller (e.g. off-327-a,
 off-524, on-327, on-524, off-327-return):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 cd /opt/dsv41/repos/.worktrees/dsv41-pf1
 PF1_RUN_DIR=$(cat /opt/dsv41/campaigns/DSV41-OFFLOAD/PF1-R2-window-current.txt)
@@ -140,7 +140,7 @@ using the existing bounded capture helper with phase none. Verify its actual
 usage/worker rounds; an EOS one-token output is not a1500-token warmup.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" -m offload.gb10_budget.capture --execute --ctx 32000 \
   --batch 1 --phase none --output "$PF1_RUN_DIR/$PF1_ARM-warmup.json"
 # Low-cap arm: two points. High-cap arm: all five. Select after readiness.
@@ -168,7 +168,7 @@ watcher/demand guard too. Its errors must surface to the window owner.
 
 ```bash
 # On EACH node: select this arm's unique name; same name as API --trace-run.
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 PF1_ARM=off-327-a
 mkdir -p "$HOME/dsv41-offload-run/pf1-trace/$PF1_ARM"
 tmux new-session -d -s "pf1-telemetry-$PF1_ARM" \
@@ -189,7 +189,7 @@ After uninstrumented OFF runs, for each ON arm prepare that unique directory on
 BOTH nodes, then start sequentially on sparkhead:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 cd "$HOME/dsv41-deploy"
 # ON327; collect fully, then ON524. Do not reuse RUN across process starts.
@@ -216,7 +216,7 @@ trace members; if none match, inspect the installed API ID path and stop fitting
 If graph tails refuse, use a separate diagnostic config on sparkhead:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd "$HOME/dsv41-deploy"
 cat > offload/launch/configs/PF1-R2-eager-window.env <<'SH'
 . offload/launch/configs/PF1-R2-trace.env
@@ -238,7 +238,7 @@ After copying fresh trace files to `PF1_RUN_DIR/on-{327,524}/{sparkhead,sparkwor
 run (paths contain no private text):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 cd /opt/dsv41/repos/.worktrees/dsv41-pf1
 "$HARNESS_PYTHON" -m offload.prefill_trace.fit_cost \
@@ -304,7 +304,7 @@ or chunk change is authorized merely because this recipe exists.
 Coordinator restores on sparkhead, using the current production ledger:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 set -euo pipefail
 cd "$HOME/dsv41-deploy"
 ./stop.sh

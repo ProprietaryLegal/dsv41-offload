@@ -108,7 +108,7 @@ After the coordinator has staged and attested an arm, this is a representative
 client invocation **for the coordinator only**, never run by this CPU lane:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" offload/bench/bench2.py \
   --url http://HEAD_IP:8001 --label PP1-G-fixed5 \
   --ctx 32000 --workload summary --concurrency 1 --reps 3 \

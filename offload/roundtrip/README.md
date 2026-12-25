@@ -1,4 +1,4 @@
-Status 2026-10-23: R1 decomposition delivered; process-proxy remedy measured W4 and async promoted W5. Historical synchronous/thread investigations remain evidence. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: R1 decomposition delivered; process-proxy remedy measured W4 and async promoted W5. Historical synchronous/thread investigations remain evidence. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # R1 round-trip experiments
 
@@ -10,7 +10,7 @@ contact the live worker, change services, or send traffic to a Spark. Results be
 Copy `observe_x86host.sh` to `~/dsv41-offload/r1/` on x86host. Run detached:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 tmux new-session -d -s dsv41-r1-observe \
   'bash ~/dsv41-offload/r1/observe_x86host.sh ~/dsv41-offload/r1/sample-next 45'
 ```
@@ -26,7 +26,7 @@ Use existing `g++` and the pinned O2 transport; no new packages. Copy `ofl_loopb
 `../transport/ofl.h` to x86host's `~/dsv41-offload/r1/`. On x86host:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cp ~/dsv41-offload/o2/lib/libofl.so ~/dsv41-offload/r1/libofl.so
 sha256sum ~/dsv41-offload/r1/libofl.so
 g++ -std=c++17 -O3 -Wall -Wextra -Werror -pthread \

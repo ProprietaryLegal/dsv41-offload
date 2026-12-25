@@ -1,4 +1,4 @@
-Status 2026-10-23: X1 source/design package delivered; accepted ports now owned by UP1/S17, 0078 dropped and SO1 shelved. Historical leads below are not a deployment queue. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: X1 source/design package delivered; accepted ports now owned by UP1/S17, 0078 dropped and SO1 shelved. Historical leads below are not a deployment queue. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # X1 Spark-side leads and policy package
 
@@ -21,7 +21,7 @@ exports, pushes or merges were performed. Branch `offload/x1-leads`.
 Reproduce CPU checks on Controller:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd /opt/dsv41/repos/.worktrees/dsv41-x1
 "$HARNESS_PYTHON" -m pytest -q offload/spark_leads/tests
 "$HARNESS_PYTHON" offload/spark_leads/compose_check.py --out /tmp/X1-composition.json

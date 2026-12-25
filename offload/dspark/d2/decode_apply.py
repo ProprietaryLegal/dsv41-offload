@@ -75,7 +75,7 @@ def apply(root: Path, source: str, run: str, review: Path) -> None:
     r = obj(review)
     target = hashlib.sha256(after).hexdigest()
     if (r.get('schema') != 'd2.decode-apply-review.v1' or r.get('approved') is not True
-            or r.get('coordinator') != 'Deepseek/coordinator' or r.get('source') != source
+            or r.get('coordinator') != 'window/coordinator' or r.get('source') != source
             or r.get('base_commit') != BASE_COMMIT or r.get('base_env_sha256') != BASE_ENV
             or r.get('capture_env_sha256') != target):
         raise ValueError('missing SHA-bound coordinator review of the rendered diff')

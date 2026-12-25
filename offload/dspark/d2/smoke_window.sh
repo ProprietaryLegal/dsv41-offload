@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # W10 R2: five-repeat median gate; dry by default.
-# --execute is for Deepseek/coordinator only; inputs default to the R2 receipt.
+# --execute is for window/coordinator only; inputs default to the R2 receipt.
 set -euo pipefail
-source "$HOME/.config/ndm/paths.sh"
+source "$HOME/.config/dsv41/paths.sh"
 : "${HARNESS_PYTHON:?}"
 # D2_SMOKE_REPO can name a coordinator-reviewed clean worktree after integration.
 cd "${D2_SMOKE_REPO:-/opt/dsv41/repos/.worktrees/dsv41-smoke}"

@@ -26,7 +26,7 @@ and the final report are lane-written files in the campaign directory.
 
 ## Reproduce
 
-Run from this worktree on Controller, sourcing `~/.config/ndm/paths.sh` first:
+Run from this worktree on Controller, sourcing `~/.config/dsv41/paths.sh` first:
 
 ```bash
 mkdir -p offload/dspark/.s2-artifacts

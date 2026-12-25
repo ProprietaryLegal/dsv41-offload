@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Coordinator only. Default is a network-free plan; --execute opens the HOLD, runs the KL1 kernel window and ALWAYS restores (W8).
 set -euo pipefail
-source "$HOME/.config/ndm/paths.sh"
+source "$HOME/.config/dsv41/paths.sh"
 : "${HARNESS_PYTHON:?}"
 cd "$(dirname "$0")/../../.."
 export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1

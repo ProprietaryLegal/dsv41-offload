@@ -9,7 +9,7 @@ from offload.launch.windows import nbw_window as n
 
 NATIVE_COMMIT = 'dc6de03a8601acba039e972e69c8cee54560f4d7'
 NATIVE_TREE = 'dsv41-offload/nbw-source/repo'
-SOLO_GPU = 'GPU-bc62df2a-59cf-9828-7d43-558d1355bab7'
+SOLO_GPU = 'GPU-00000003-0000-0000-0000-000000000000'
 # S49 hashes, independently present on X86host. Stage reads these; never builds or changes shared files.
 BINARIES = {
     'lib/libofl.so': '9f11b6e8d4f459c07ac35745eec95e5e54fcf705d5085e454faab7386520356d',
@@ -30,8 +30,8 @@ def stage_script() -> str:
     Original W8 tune bytes/hash were not recovered. Require explicit review of the E/TP2 alternative;
     copy identical pinned bytes to NBW's new private directory, leaving E/production/N4 files alone.
     """
-    lines = ['#!/usr/bin/env bash', 'set -euo pipefail', 'source ~/.config/ndm/paths.sh',
-             'test "${WINDOW_COORDINATOR:-}" = Deepseek/coordinator',
+    lines = ['#!/usr/bin/env bash', 'set -euo pipefail', 'source ~/.config/dsv41/paths.sh',
+             'test "${WINDOW_COORDINATOR:-}" = window/coordinator',
              'test "${NBW_REVIEWED_CACHE_ALTERNATIVE:-}" = E-TP2-937e9633 || { '
              'echo "STOP: review the missing-W8-cache alternative in NBW-WINDOW.md first" >&2; exit 2; }',
              'bundle=${1:?absolute source bundle already copied to X86host}',
@@ -78,20 +78,20 @@ print('NBW_SOLO_RECEIPT ' + json.dumps({{'native_tree':{NATIVE_TREE!r},
 
 
 def solo_script(gpu: str) -> str:
-    # Frozen dc6de03's check_visible only admits bc62df2a for a non-pair solo card.
+    # Frozen dc6de03's check_visible only admits 00000003 for a non-pair solo card.
     # Never bypass that guard or select the production pair to dodge a busy solo.
     if gpu != SOLO_GPU:
-        raise ValueError('frozen dc6de03 supports only solo bc62df2a; wait for its owner to release it; '
+        raise ValueError('frozen dc6de03 supports only solo 00000003; wait for its owner to release it; '
                          'another solo UUID needs a separately reviewed source guard change')
     return '\n'.join([
-        '#!/usr/bin/env bash', 'set -euo pipefail', 'source ~/.config/ndm/paths.sh',
-        'test "${WINDOW_COORDINATOR:-}" = Deepseek/coordinator',
+        '#!/usr/bin/env bash', 'set -euo pipefail', 'source ~/.config/dsv41/paths.sh',
+        'test "${WINDOW_COORDINATOR:-}" = window/coordinator',
         f'cd "$HOME/{NATIVE_TREE}"', f'test "$(git rev-parse HEAD)" = {NATIVE_COMMIT}',
         f'test "$(cat SOURCE_COMMIT)" = {NATIVE_COMMIT}',
         'test -z "$(git status --porcelain --untracked-files=no)"',
         hash_check(n.TUNE_CACHE, n.TUNE_SHA256),
         # The actual descriptor must survive into Python (check_visible -> require_lock checks fd9).
-        'exec 9>> "$HOME/dsv41-offload/locks/gpu-bc62df2a.lock"',
+        'exec 9>> "$HOME/dsv41-offload/locks/gpu-00000003.lock"',
         'flock -n 9 || { echo "STOP: selected solo GPU is owned/busy; no wait, no startup" >&2; exit 73; }',
         f'export CUDA_VISIBLE_DEVICES={gpu}',
         'apps=$(nvidia-smi -i "$CUDA_VISIBLE_DEVICES" --query-compute-apps=pid --format=csv,noheader)',
@@ -128,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         print('DRY PLAN: emit scripts only; no host, GPU or file action. Coordinator only, before HOLD.\n'
               '1. Review the explicit E/TP2 cache alternative; original W8 cache bytes/hash unavailable.\n'
               '2. Copy a reviewed full source bundle to X86host; --emit stage -> attended X86host bash with bundle argument.\n'
-              '3. Coordinator selects/releases a supported solo GPU (PP3 holds bc62df2a); --emit solo --solo-gpu UUID.\n'
+              '3. Coordinator selects/releases a supported solo GPU (PP3 holds 00000003); --emit solo --solo-gpu UUID.\n'
               '4. Review complete zero-exit solo log and fresh identities before the window. No automatic promotion.')
     return 0
 

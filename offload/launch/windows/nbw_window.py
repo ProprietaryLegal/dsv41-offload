@@ -187,7 +187,7 @@ def native_script(native: Native, tag: str) -> str:
             f'EXLLAMAV3_TUNE_CACHE=$HOME/{TUNE_CACHE}\n'
             'unset DSPARK_V1_DUMP_DIR DSPARK_WORKER_TP_EMULATE DSPARK_D2_ADAPTER\n'
             'exec sh "$HOME/dsv41-offload/prod/dspark-worker/current/offload/dspark/worker/run/gpu_locked.sh" '
-            '"$HOME/dsv41-offload/locks/gpu-c4e7a371.lock" "$HOME/dsv41-offload/locks/gpu-7744b44b.lock" -- '
+            '"$HOME/dsv41-offload/locks/gpu-00000002.lock" "$HOME/dsv41-offload/locks/gpu-00000001.lock" -- '
             f'"$HOME/dsv41-offload/e/venv/bin/python" -u -c {shlex.quote(NATIVE_BOOTSTRAP)} '
             '--tp 2 --root /opt/dsv41/x86host-data/dspark --max-model-len 1048576 '
             f'--ofl 10.202.28.1:18620 --status-file "$HOME/{directory}/status.json"')
@@ -671,7 +671,7 @@ def window(b: Backend, checkpoint: Callable[[dict[str, Json]], None]) -> dict[st
 
 
 def plan() -> str:
-    return ('DRY RUN: no command, network or file. Coordinator Deepseek/coordinator only.\n'
+    return ('DRY RUN: no command, network or file. Coordinator window/coordinator only.\n'
             'Current production 596ba1c / prod-k1-327-ops1-20261026; K1 327680, KV 2502600, TP2 K2 fb68c52.\n'
             'Preflight: reviewed clean Spark experiment checkout, current production env/mounts; NB1 durable tree, N4 prebuilt caches,\n'
             '  full native source commit + both solo-reviewed identities. W5 six prompts and K1 references; public corpus only.\n'
@@ -706,7 +706,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     native = Native(args.native_tree, args.native_commit, args.native_identity, args.native_markov_identity)
     try:
-        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'WINDOW_COORDINATOR=Deepseek/coordinator required')
+        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'WINDOW_COORDINATOR=window/coordinator required')
         native.validate()
         ck.require(args.out is not None and args.out.resolve().parent == pf.CAMPAIGN and not args.out.exists(), 'fresh --out inside campaign required')
         ck.require(re.fullmatch('[0-9a-f]{40}', args.expected_experiment_commit) is not None, 'full reviewed experiment commit required')

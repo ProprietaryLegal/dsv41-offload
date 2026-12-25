@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 import subprocess
 
-GPU = "GPU-240876ad-ea42-47de-1b8d-f6153810b7e1"
-SOLO_B = "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7"
+GPU = "GPU-00000004-0000-0000-0000-000000000000"
+SOLO_B = "GPU-00000003-0000-0000-0000-000000000000"
 
 
 def leased_gpu() -> str:

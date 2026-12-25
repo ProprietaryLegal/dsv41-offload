@@ -72,7 +72,7 @@ def test_rendered_order_uuid_leases_and_shell_syntax(tmp_path: Path) -> None:
     assert not s.snapshot.exists() and not s.output.exists()
 
 
-@pytest.mark.parametrize('gpu', ['GPU-c4e7a371-production-pair', 'GPU-7744b44b-production-pair', '0', SOLO_B])
+@pytest.mark.parametrize('gpu', ['GPU-00000002-production-pair', 'GPU-00000001-production-pair', '0', SOLO_B])
 def test_production_pair_or_wrong_ref_allocation_refused_even_dry(tmp_path: Path, gpu: str) -> None:
     with pytest.raises(ValueError, match='prescribed solo UUIDs'):
         S.commands(replace(settings(tmp_path), ref_gpu=gpu))

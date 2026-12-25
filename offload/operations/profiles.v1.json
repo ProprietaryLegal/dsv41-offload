@@ -45,8 +45,8 @@
       "engram": "dsv41-engram.service"
     },
     "gpu_uuids": [
-      "GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93",
-      "GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc"
+      "GPU-00000002-0000-0000-0000-000000000000",
+      "GPU-00000001-0000-0000-0000-000000000000"
     ]
   },
   "rollback_runbook": "offload/operations/README.md",
@@ -296,7 +296,7 @@
       "label": "legal-v2a target; existing EXL3 K2 drafter",
       "config": {
         "path": "offload/promote/k1/dsv41.env.327680.patch",
-        "sha256": "06df37dd6b0bd02ec21d0c175fa05e2e74c4e2ee5c6412d6e5a31e919c08aefe",
+        "sha256": "ceb1e9f6ac7fcebcfc501f4c0cb0001bc19982b7a3578e4c7781565ee0a1f569",
         "source_commit": "f4bc392ad88da4b4ddf794a99b56c2a9a41ce694"
       },
       "rollback_section": "K1",
@@ -455,7 +455,7 @@
       "label": "legal-v2a target; existing EXL3 K2 drafter",
       "config": {
         "path": "offload/promote/k1/dsv41.env.524288.patch",
-        "sha256": "831e98b35550c218fe95d801d5453732eaa99f438eea7396da5e4752561d60af",
+        "sha256": "1afbfea739793b542862cef23a0ceb2e55ac9cf5a536cdfef697ee6bd78c92c1",
         "source_commit": "f4bc392ad88da4b4ddf794a99b56c2a9a41ce694"
       },
       "rollback_section": "K1",

@@ -63,7 +63,7 @@ def main() -> None:
     parser.add_argument('--tune',action='store_true')
     parser.add_argument('--layout',choices=['register','simt'],default='register')
     args=parser.parse_args()
-    if os.environ.get('KX_FP8DENSE_LOCKED')!='1' or os.environ.get('CUDA_VISIBLE_DEVICES')!='GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc':
+    if os.environ.get('KX_FP8DENSE_LOCKED')!='1' or os.environ.get('CUDA_VISIBLE_DEVICES')!='GPU-00000001-0000-0000-0000-000000000000':
         raise RuntimeError('use run_locked.sh')
     require_lock()
     torch.set_num_threads(8)

@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 from types import ModuleType
 
-UUID = "GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc"
+UUID = "GPU-00000001-0000-0000-0000-000000000000"
 SHA = "ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e"
 
 
@@ -18,7 +18,7 @@ def require_lock() -> None:
     if os.environ.get("CUDA_VISIBLE_DEVICES") != UUID:
         raise RuntimeError(f"must pin CUDA_VISIBLE_DEVICES={UUID}")
     fd = int(os.environ["KX_GROUPED_LOCK_FD"])
-    lock = Path.home()/"dsv41-offload/locks/gpu-7744b44b.lock"
+    lock = Path.home()/"dsv41-offload/locks/gpu-00000001.lock"
     if os.fstat(fd).st_ino != lock.stat().st_ino or os.fstat(fd).st_dev != lock.stat().st_dev:
         raise RuntimeError("inherited fd does not refer to the development-card lock")
     fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)

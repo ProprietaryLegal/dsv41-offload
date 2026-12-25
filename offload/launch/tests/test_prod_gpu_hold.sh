@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regression for S12 F1 (R3-PROMOTE): after the TP2 promotion nothing may hand GPU-7744b44b (or c4e7a371) to a lane while
+# Regression for S12 F1 (R3-PROMOTE): after the TP2 promotion nothing may hand GPU-00000001 (or 00000002) to a lane while
 # the production TP2 worker runs on it.
 #   1. worker/run/gpu_locked.sh: the command holds both locks for its own lifetime (same pid, a real python too); a lock
 #      held elsewhere -> refusal (exit 75, one line), the command never runs, nothing stays locked.
@@ -7,7 +7,7 @@
 #   3. pair_window.sh refuses open / open hold / hand / hold / close while the TP2 production unit is enabled or running
 #      (no unit, tmux or PAIR_OK change); before promotion it still opens a window.
 #   4. prod_window.sh against stub systemctl / nvidia-smi whose TP2 unit runs the REAL gpu_locked.sh on real lock files:
-#      check -> train (one-card production, TRAIN_OK, 7744b44b free) -> a lane holds 7744b44b -> close waits for it and
+#      check -> train (one-card production, TRAIN_OK, 00000001 free) -> a lane holds 00000001 -> close waits for it and
 #      restores TP2 with the hold -> pair (no worker, PAIR_OK) -> close; refusals (window open, not promoted, a lane that
 #      keeps the lock).
 # CPU only, scratch HOME; nothing on x86host and no real unit is touched.   bash offload/launch/tests/test_prod_gpu_hold.sh
@@ -53,7 +53,7 @@ expect "gpu_locked: no lock -> usage error" test "$rc" = 2
 
 # ---------------------------------------------------------------- 2. the unit
 expect "TP2 production unit: ExecStart runs gpu_locked.sh on both locks before the worker" \
-  grep -Eq '^ExecStart=/bin/sh %h/dsv41-offload/prod/dspark-worker/current/offload/dspark/worker/run/gpu_locked\.sh %h/dsv41-offload/locks/gpu-c4e7a371\.lock %h/dsv41-offload/locks/gpu-7744b44b\.lock -- %h/dsv41-offload/o2/venv/bin/python -m worker\.server --tp 2 ' "$UNITF"
+  grep -Eq '^ExecStart=/bin/sh %h/dsv41-offload/prod/dspark-worker/current/offload/dspark/worker/run/gpu_locked\.sh %h/dsv41-offload/locks/gpu-00000002\.lock %h/dsv41-offload/locks/gpu-00000001\.lock -- %h/dsv41-offload/o2/venv/bin/python -m worker\.server --tp 2 ' "$UNITF"
 expect "TP2 production unit: still Conflicts= with both other worker units" \
   grep -q '^Conflicts=dsv41-dspark-worker.service dsv41-dspark-worker-tp2.service$' "$UNITF"
 expect "TP2 production unit: Restart=on-failure (a refused start retries)" grep -q '^Restart=on-failure$' "$UNITF"
@@ -88,7 +88,7 @@ case "\${a[0]}" in
     rm -f \$S/\$u.failed
     if [ \$u = dsv41-dspark-worker-tp2-prod.service ]; then
       stop dsv41-dspark-worker.service                                     # Conflicts=
-      ( exec sh \$GL \$LK/gpu-c4e7a371.lock \$LK/gpu-7744b44b.lock -- sleep 1000 ) </dev/null >>\$LOGF 2>&1 &
+      ( exec sh \$GL \$LK/gpu-00000002.lock \$LK/gpu-00000001.lock -- sleep 1000 ) </dev/null >>\$LOGF 2>&1 &
       echo \$! > \$S/\$u.pid; disown; sleep 0.4
       if alive \$u; then echo "TP=2 worker ready in 1.0 s" >> \$LOGF; echo '{"tp": 2, "worker": "stub"}' > \$ST
       else rm -f \$S/\$u.pid; touch \$S/\$u.failed; exit 0; fi
@@ -106,9 +106,9 @@ S=$S
 alive() { [ -f \$S/\$1.pid ] && kill -0 "\$(cat \$S/\$1.pid)" 2>/dev/null; }
 case "\$*" in
   *compute-apps*)
-    alive dsv41-dspark-worker-tp2-prod.service && { echo "GPU-c4e7a371, 1, python, 9000 MiB"; echo "GPU-7744b44b, 1, python, 9000 MiB"; }
-    alive dsv41-dspark-worker.service && echo "GPU-c4e7a371, 2, python, 8000 MiB" ;;
-  *query-gpu*) echo "GPU-c4e7a371, 1 MiB"; echo "GPU-7744b44b, 1 MiB" ;;
+    alive dsv41-dspark-worker-tp2-prod.service && { echo "GPU-00000002, 1, python, 9000 MiB"; echo "GPU-00000001, 1, python, 9000 MiB"; }
+    alive dsv41-dspark-worker.service && echo "GPU-00000002, 2, python, 8000 MiB" ;;
+  *query-gpu*) echo "GPU-00000002, 1 MiB"; echo "GPU-00000001, 1 MiB" ;;
 esac
 exit 0
 EOS
@@ -162,20 +162,20 @@ expect "prod_window.sh train refuses before promotion" bash -c "[ $rc = 1 ] && g
 run systemctl --user enable $PROD; run systemctl --user start $PROD
 out=$(run bash "$PRW" check 2>&1); rc=$?
 expect "prod_window.sh check passes on the promoted state" bash -c "[ $rc = 0 ] && grep -q 'PRODUCTION HOLD OK' <<<\"\$1\"" _ "$out"
-expect "check: flock -n on 7744b44b fails, holder = the TP2 worker's pid" \
-  grep -q "ok: flock -n $LK/gpu-7744b44b.lock fails; held by the TP2 worker" <<<"$out"
+expect "check: flock -n on 00000001 fails, holder = the TP2 worker's pid" \
+  grep -q "ok: flock -n $LK/gpu-00000001.lock fails; held by the TP2 worker" <<<"$out"
 expect "check: pair_window.sh open refuses" grep -q "ok: pair_window.sh open refuses" <<<"$out"
-expect "a lane's flock -n on 7744b44b fails while production runs" bash -c "! flock -n '$LK/gpu-7744b44b.lock' true"
+expect "a lane's flock -n on 00000001 fails while production runs" bash -c "! flock -n '$LK/gpu-00000001.lock' true"
 
-# a lane queued in flock -w on 7744b44b would take the card the moment TP2 stops (window-5 starvation): train refuses
-flock -w 30 "$LK/gpu-7744b44b.lock" sh -c "echo got > '$T/queued.got'" & qlane=$!
+# a lane queued in flock -w on 00000001 would take the card the moment TP2 stops (window-5 starvation): train refuses
+flock -w 30 "$LK/gpu-00000001.lock" sh -c "echo got > '$T/queued.got'" & qlane=$!
 sleep 0.4
 rc=0; out=$(run bash "$PRW" check 2>&1) || rc=$?
-expect "check FAILS while a process waits in flock on 7744b44b and names it (S12 R2: the 10 s restart gap)" \
-  bash -c "[ $rc = 1 ] && grep -q 'FAIL: pid(s) [0-9 ]* wait in flock on $LK/gpu-7744b44b.lock' <<<\"\$1\" && \
-           grep -q 'ok: no process waits on $LK/gpu-c4e7a371.lock' <<<\"\$1\"" _ "$out"
+expect "check FAILS while a process waits in flock on 00000001 and names it (S12 R2: the 10 s restart gap)" \
+  bash -c "[ $rc = 1 ] && grep -q 'FAIL: pid(s) [0-9 ]* wait in flock on $LK/gpu-00000001.lock' <<<\"\$1\" && \
+           grep -q 'ok: no process waits on $LK/gpu-00000002.lock' <<<\"\$1\"" _ "$out"
 out=$(run bash "$PRW" status 2>&1)
-expect "status lists the queued process" bash -c "grep -q 'queued on the locks: [0-9]*($LK/gpu-7744b44b.lock)' <<<\"\$1\"" _ "$out"
+expect "status lists the queued process" bash -c "grep -q 'queued on the locks: [0-9]*($LK/gpu-00000001.lock)' <<<\"\$1\"" _ "$out"
 rc=0; out=$(run bash "$PRW" train D2-TRAIN 2>&1) || rc=$?
 expect "train refuses while a lane is queued on a GPU lock; TP2 untouched; the lane still waits" \
   bash -c "[ $rc = 1 ] && grep -q 'queued on the GPU locks' <<<\"\$1\" && [ ! -e '$T/queued.got' ] && \
@@ -187,13 +187,13 @@ expect "train: TRAIN_OK names D2-TRAIN" test "$(head -1 "$H/dsv41-offload/d2/TRA
 expect "train: one-card production worker running, TP2 stopped, TP2 still enabled" \
   bash -c "[ \"\$(HOME=$H PATH=$BIN:\$PATH systemctl --user is-active dsv41-dspark-worker)\" = active ] && \
            [ \"\$(HOME=$H PATH=$BIN:\$PATH systemctl --user is-active $PROD)\" = inactive ] && grep -qx $PROD '$S/enabled'"
-expect "train: GPU-7744b44b lock free for the lane" flock -n "$LK/gpu-7744b44b.lock" true
+expect "train: GPU-00000001 lock free for the lane" flock -n "$LK/gpu-00000001.lock" true
 rc=0; out=$(run bash "$PRW" pair N3 2>&1) || rc=$?
 expect "pair refuses while the training window is open" bash -c "[ $rc = 1 ] && grep -q 'a window is open' <<<\"\$1\"" _ "$out"
 out=$(run bash "$PRW" check 2>&1); rc=$?
 expect "check fails inside a training window (TP2 not running, TRAIN_OK present)" test "$rc" = 1
-# the trainer holds 7744b44b and exits 2 s after TRAIN_OK disappears (the D2-TRAIN rule: within 60 s)
-flock "$LK/gpu-7744b44b.lock" sh -c "while [ -e '$H/dsv41-offload/d2/TRAIN_OK' ]; do sleep 0.2; done; sleep 2" & lane=$!
+# the trainer holds 00000001 and exits 2 s after TRAIN_OK disappears (the D2-TRAIN rule: within 60 s)
+flock "$LK/gpu-00000001.lock" sh -c "while [ -e '$H/dsv41-offload/d2/TRAIN_OK' ]; do sleep 0.2; done; sleep 2" & lane=$!
 sleep 0.3
 t0=$SECONDS; out=$(run bash "$PRW" close 2>&1); rc=$?
 expect "close: waited for the trainer, then TP2 production back with the hold (rc 0, PRODUCTION HOLD OK)" \
@@ -206,23 +206,23 @@ expect "pair: PAIR_OK names N3, no worker runs, both locks free" \
   bash -c "[ $rc = 0 ] && [ \"\$(head -1 '$H/dsv41-offload/PAIR_OK')\" = N3 ] && \
            [ \"\$(HOME=$H PATH=$BIN:\$PATH systemctl --user is-active dsv41-dspark-worker)\" = inactive ] && \
            [ \"\$(HOME=$H PATH=$BIN:\$PATH systemctl --user is-active $PROD)\" = inactive ] && \
-           flock -n '$LK/gpu-c4e7a371.lock' true && flock -n '$LK/gpu-7744b44b.lock' true"
+           flock -n '$LK/gpu-00000002.lock' true && flock -n '$LK/gpu-00000001.lock' true"
 out=$(run bash "$PRW" close 2>&1); rc=$?
 expect "close after the pair window: PRODUCTION HOLD OK" bash -c "[ $rc = 0 ] && grep -q 'PRODUCTION HOLD OK' <<<\"\$1\"" _ "$out"
 
 # a lane that keeps the lock past close's wait: close fails loudly, production is NOT started next to it
 run bash "$PRW" train D2-TRAIN > /dev/null 2>&1
-flock "$LK/gpu-7744b44b.lock" sleep 30 & lane=$!
+flock "$LK/gpu-00000001.lock" sleep 30 & lane=$!
 sleep 0.3
 rc=0; out=$(PROD_WINDOW_WAIT_S=3 run bash "$PRW" close 2>&1) || rc=$?
-expect "close: a lane holding 7744b44b past the wait -> rc 1, names the holder, TP2 not started" \
+expect "close: a lane holding 00000001 past the wait -> rc 1, names the holder, TP2 not started" \
   bash -c "[ $rc = 1 ] && grep -q 'still held' <<<\"\$1\" && \
            [ \"\$(HOME=$H PATH=$BIN:\$PATH systemctl --user is-active $PROD)\" != active ]" _ "$out"
 # the TP2 unit started anyway (e.g. at boot) while the lane holds the card: it refuses and logs it
 run systemctl --user start $PROD
-expect "TP2 unit start while a lane holds 7744b44b: refused (failed), refusal line in the worker log" \
+expect "TP2 unit start while a lane holds 00000001: refused (failed), refusal line in the worker log" \
   bash -c "[ \"\$(HOME=$H PATH=$BIN:\$PATH systemctl --user is-active $PROD)\" = failed ] && \
-           grep -q 'gpu-7744b44b.lock is held by another process' '$LOGF'"
+           grep -q 'gpu-00000001.lock is held by another process' '$LOGF'"
 pkill -P "$lane" 2>/dev/null; kill "$lane" 2>/dev/null; wait "$lane" 2>/dev/null   # its sleep child holds the lock too
 
 # x86host rebooted inside a training window: the enabled TP2 unit started at boot and holds both locks, TRAIN_OK is stale.

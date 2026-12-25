@@ -8,7 +8,7 @@ import pytest
 from offload.dspark.kernels.fp8dense.api import require_lock
 from offload.dspark.worker.tp2 import check_visible
 
-SOLO = "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7"
+SOLO = "GPU-00000003-0000-0000-0000-000000000000"
 
 
 def test_new_solo_requires_its_actual_lock(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -16,7 +16,7 @@ def test_new_solo_requires_its_actual_lock(tmp_path: Path, monkeypatch: pytest.M
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", SOLO)
     directory = tmp_path / "dsv41-offload/locks"
     directory.mkdir(parents=True)
-    lock = directory / "gpu-bc62df2a.lock"
+    lock = directory / "gpu-00000003.lock"
     with lock.open("a") as held:
         monkeypatch.setenv("KX_FP8DENSE_LOCK_FD", str(held.fileno()))
         fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)

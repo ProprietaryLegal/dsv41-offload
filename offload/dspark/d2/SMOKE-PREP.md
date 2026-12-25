@@ -86,7 +86,7 @@ bash /opt/dsv41/campaigns/DSV41-OFFLOAD/W10/smoke_window.sh
 bash offload/dspark/d2/decode_smoke.sh --dry-run
 ```
 
-Only Deepseek/coordinator may use `--execute`, after independent source review,
+Only window/coordinator may use `--execute`, after independent source review,
 pausing generation drivers and saving/aborting their own streams. The existing
 D2-GEN.PAUSE marker, SHA-bound inputs, exact clean source and NEW run/output are
 required. The runner refuses an existing HOLD; records 300 seconds of continuous

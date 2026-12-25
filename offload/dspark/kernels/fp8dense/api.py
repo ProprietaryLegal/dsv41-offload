@@ -15,8 +15,8 @@ import torch
 
 def require_lock() -> None:
     """Qualification-only guard: verify the inherited exclusive flock, not a flag."""
-    locks = {'GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc': 'gpu-7744b44b.lock',
-             'GPU-bc62df2a-59cf-9828-7d43-558d1355bab7': 'gpu-bc62df2a.lock'}
+    locks = {'GPU-00000001-0000-0000-0000-000000000000': 'gpu-00000001.lock',
+             'GPU-00000003-0000-0000-0000-000000000000': 'gpu-00000003.lock'}
     visible = os.environ.get('CUDA_VISIBLE_DEVICES', '')
     if visible not in locks:
         raise RuntimeError('qualification must pin the development UUID')

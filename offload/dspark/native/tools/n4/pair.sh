@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prepared for the COORDINATOR. N4 itself uses only the assigned solo card.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 [[ ${N4_PAIR_BY_COORD:-0} == 1 ]] || { echo 'coordinator-only N4 pair recipe' >&2; exit 1; }
 root=${N4_ROOT:-$HOME/dsv41-offload/n4}
 cd "$root/repo"

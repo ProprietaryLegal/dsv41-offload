@@ -1,7 +1,7 @@
 # PF2-LOWKV: what a 524K-LOW production profile would have to pass (written, NOT run)
 
 Written 2026-10-26 by lane PF2-LOWKV. This is a gate list for a later lane and window, and only if the PF2 window reads
-HEADROOM_IMPLICATED or NO_CAUSE_SHOWN and NDM asks for it. Nothing here is promoted without NDM's word. Production stays
+HEADROOM_IMPLICATED or NO_CAUSE_SHOWN and the owner asks for it. Nothing here is promoted without the owner's word. Production stays
 K1 @ 327,680 / 6 GiB (21bed31, prod-k1-327-20261023).
 
 ## Profile to be built (not built here)

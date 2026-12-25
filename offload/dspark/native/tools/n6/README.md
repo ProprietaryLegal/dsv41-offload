@@ -46,16 +46,16 @@ directory; native runtime identities are unchanged.
 Reproduce from this worktree, launching the long job detached on Controller:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd /opt/dsv41/repos/.worktrees/dsv41-n6
 tmux new-session -d -s dsv41-n6-reproduce \
-  'source ~/.config/ndm/paths.sh; bash offload/dspark/native/tools/n6/run_readonly.sh /opt/dsv41/campaigns/DSV41-OFFLOAD/N6-reproduce'
+  'source ~/.config/dsv41/paths.sh; bash offload/dspark/native/tools/n6/run_readonly.sh /opt/dsv41/campaigns/DSV41-OFFLOAD/N6-reproduce'
 ```
 
 Then reduce each successful log (require the runner's `.exit` to be zero):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd /opt/dsv41/repos/.worktrees/dsv41-n6
 for arm in k2-tp2 native-hybrid-kx2; do
   "$HARNESS_PYTHON" -m offload.dspark.native.tools.n6.collect_probe \

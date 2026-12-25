@@ -1,12 +1,12 @@
 # The two-card (TP = 2) DSpark worker on x86host's NVLink pair (lane E)
 
 **In short.** `tp2.py` runs the same drafter as the one-card worker (same checkpoint tensors, same contract, same
-server, same port) split over the NVLink pair `GPU-c4e7a371` (rank 0) + `GPU-7744b44b` (rank 1), selected with
+server, same port) split over the NVLink pair `GPU-00000002` (rank 0) + `GPU-00000001` (rank 1), selected with
 `--tp 2` / `DSPARK_WORKER_TP=2`; one card stays the default. Each card does half of the
 bandwidth-bound work (vocabulary head + Markov, routed and shared experts, wq_b / attention / wo_a / wo_b) and
 replicates the small rest; the halves meet in 6 all-reduces and one argmax exchange per drafted position per step,
 through lane E's own NVLink peer-to-peer kernels inside the CUDA graphs. **Measured on the pair** (2026-10-23
-00:32-00:42Z, both cards at NDM's 325 W cap): the draft step takes 1.94 ms at 1 request (one card: 2.94 ms, -34 %) and
+00:32-00:42Z, both cards at the owner's 325 W cap): the draft step takes 1.94 ms at 1 request (one card: 2.94 ms, -34 %) and
 3.17 ms at 4 requests with n_out 4 (one card: 4.89 ms, -35 %); a whole STEP over lane O1's RDMA transport takes
 2.34 ms at 1 request (one card: 3.14 ms) and 3.67 ms at 4 requests (one card: 5.01 ms). The real pair computes the
 same bits as the single-card emulation, and its drafts agree with the Spark's own drafter exactly as often as the
@@ -32,7 +32,7 @@ diverges; per drafted position one exchange of (shard max, index) folded into th
 
 ## Collectives (`p2p/p2p.cu`)
 
-One process drives both GPUs (`CUDA_VISIBLE_DEVICES=GPU-c4e7a371...,GPU-7744b44b...`, peer access enabled both ways).
+One process drives both GPUs (`CUDA_VISIBLE_DEVICES=GPU-00000002...,GPU-00000001...`, peer access enabled both ways).
 One-shot push: each rank writes its payload straight into the peer's receive buffer over NVLink (UVA stores), signals
 with `st.release.sys` on the peer's flag, waits with `ld.acquire.sys` on its own, then combines. Epoch counter per
 rank (read at kernel start, published by the last block), double-buffered by epoch parity, per-block flags. Waits are
@@ -70,7 +70,7 @@ it on.
 
 ## Timing on one card (solo shards; `results/e/e3_bench_solo_v3.json`)
 
-RTX 3090 `GPU-7744b44b`, 325 W cap (NDM), P2, SM 1965 MHz / mem 9501 MHz at the end of the run; graph replay p50 over
+RTX 3090 `GPU-00000001`, 325 W cap (the owner), P2, SM 1965 MHz / mem 9501 MHz at the end of the run; graph replay p50 over
 300 replays, inputs as O2's D5 bench (full 128-row windows, real English anchors, synthetic taps). "one card" = O2's
 deployed model.py on this card; "E tp=1" = this code unsplit on this card; rank 0 / rank 1 = one rank's share of the
 TP = 2 step with the collectives replaced by local stand-ins (rank 1's Markov and expert times are inflated by the
@@ -95,8 +95,8 @@ Where the time goes at 1 request (rank 0, kernel us): experts 383 (one card 812)
 
 ## Pair (2026-10-23 00:32-00:42Z, `results/e/e7_*`)
 
-Conditions: both cards at 325 W (NDM), P2 / SM 1965-1980 MHz / mem 9501 MHz at the end, the live one-card worker
-idle on GPU-c4e7a371 (8.3 GiB, no traffic) during the window; power watchdog on the coordinator's 1 s power log (no
+Conditions: both cards at 325 W (the owner), P2 / SM 1965-1980 MHz / mem 9501 MHz at the end, the live one-card worker
+idle on GPU-00000002 (8.3 GiB, no traffic) during the window; power watchdog on the coordinator's 1 s power log (no
 anomaly; both pair cards reached their 325 W cap, at most 710 W for all four); NVLink replay / recovery / CRC errors
 0 before and after. "one card" = O2's model.py on this card model at 325 W (`e3_bench_solo_v3.json`); TP2 = the real
 pair (`e7_bench_pair.json`; the repeat `e7_bench_pair_run2.json` is within 0.5 %). Graph replay p50 over 300 replays,
@@ -139,14 +139,14 @@ bit-identical to direct model calls, n_out prefix, rollback, partial window, bad
 | 4 requests, n_out 4 | 3.46 | **3.67** (3.79) | 3.74 | 5.01 |
 | 4 requests, n_out 5 | 3.88 | 4.09 (4.21) | 4.16 | 5.74 |
 
-**Memory per card** (bench process, `nvidia-smi`): 5,726 MiB on GPU-c4e7a371, 5,050 MiB on GPU-7744b44b (torch
+**Memory per card** (bench process, `nvidia-smi`): 5,726 MiB on GPU-00000002, 5,050 MiB on GPU-00000001 (torch
 reserved 5,316 / 4,656 MiB; all CUDA graphs captured in 1.5 s); the one-card worker: 8,152 MiB on one card.
 
 **Correctness on the pair**: `test_pair_equals_emulation` (real pair == emulation bit for bit: drafts, confidences,
 margins, base logits, head hidden; graph == eager); capture parity on the pair (`e7_parity_pair.json`): TP2 vs the
 engine's drafter 92.6 % (A) / 93.4 % (B) of live blocks exact — the emulated numbers exactly; all 53 live first
 mismatches against the one-card reference numeric near-ties. (The one-card reference itself scored 92.6 / 91.9 % here
-instead of 91.5 / 93.4 % on 7744b44b alone: model.py autotunes its EXL3 kernels by timing per card, so the same model
+instead of 91.5 / 93.4 % on 00000001 alone: model.py autotunes its EXL3 kernels by timing per card, so the same model
 picks other kernels on another card or in another process and flips other near-ties. TP2 forces its kernels and gives
 the same bits on either card.)
 
@@ -163,7 +163,7 @@ the same bits on either card.)
   one card). 0.80 ms less at 1 request is ~1.7 % more rounds per second (48.1 -> 47.3 ms); 1.34 ms less at 4 requests is
   ~3 %. Against the upstream single-stream profile (38.9 ms with the local drafter) the same savings are 2-3.5 %. That
   holds if acceptance is unchanged, and the parity shows it is: same agreement with the engine as the one-card worker.
-  Against NDM's promotion threshold (>= ~5 %, repeatable) TP2 alone is below it at 1 request and short of it at 4.
+  Against the owner's promotion threshold (>= ~5 %, repeatable) TP2 alone is below it at 1 request and short of it at 4.
 * With TP2 the depth policy's REMOTE_DRAFT_MS (4.4 ms, one card) overprices the draft by ~0.8 ms at 1 request, so a
   TP2 configuration should be recalibrated (or the policy keeps choosing as if the drafter were slower).
 * Cost: the second 3090 fully (5 GB, ~260 W under load, both cards reach the 325 W cap in sustained benches), the

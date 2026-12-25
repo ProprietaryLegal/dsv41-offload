@@ -1,4 +1,4 @@
-Status 2026-10-23: Normative wire/state contract v1.8; capacity + async production W5. prompt_logprobs row retention note is current; no new wire version is introduced by this docs pass. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Normative wire/state contract v1.8; capacity + async production W5. prompt_logprobs row retention note is current; no new wire version is introduced by this docs pass. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Remote DSpark drafter — wire and state contract (DSV41-OFFLOAD)
 

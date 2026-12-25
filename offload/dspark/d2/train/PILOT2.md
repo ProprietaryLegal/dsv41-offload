@@ -2,7 +2,7 @@
 
 D2-PILOT2 prepares recipe options only. This is proposed text, **not an amendment
 adopted into the binding plan**, an approval to run, or a diagnostic conclusion.
-The coordinator records NDM's authorization and a confirmed DIAG.md reading
+The coordinator records the owner's authorization and a confirmed DIAG.md reading
 before choosing a recipe, staging its immutable snapshot or seeing second-pilot
 data. The diagnosis is the one on `offload/d2-diag`,
 `offload/dspark/d2/train/DIAG.md`, including its clarifications and binding menu.
@@ -81,12 +81,12 @@ changed source/inputs/commands, and changed recipe/run tag after staging.
 
 ## Coordinator commands (local x86host only; not executed by this lane)
 
-First record NDM authorization, diagnostic receipt hash/readings and the chosen
+First record the authorization by the owner, diagnostic receipt hash/readings and the chosen
 recipe in the campaign preregistration. Wait for the diagnostic and other jobs
 to release **both** solo leases; do not stage/run into the D2-DIAG snapshot.
 Keep the existing power logger alive, confirm no swap and sufficient RAM for
-the existing two-job limits. Leases remain REF GPU-240876ad and FAST/FAST-B
-GPU-bc62df2a, 225 W, individual nonblocking flock, <=128 GiB RSS, no production
+the existing two-job limits. Leases remain REF GPU-00000004 and FAST/FAST-B
+GPU-00000003, 225 W, individual nonblocking flock, <=128 GiB RSS, no production
 pair. This procedure neither changes services nor sends target requests.
 
 Review and transfer the integration commit using the existing coordinator
@@ -96,10 +96,10 @@ commands are **coordinator-only**, not lane rehearsal instructions.
 
 ```bash
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 umask 077
 export PYTHONPATH="$PWD:$PWD/offload/dspark" CUDA_VISIBLE_DEVICES=''
-export D2_COORDINATOR='Deepseek/coordinator'
+export D2_COORDINATOR='window/coordinator'
 P2_COMMIT=REVIEWED_FULL_40_HEX_COMMIT
 P2_RECIPE=CHOSEN_RECIPE_FROM_PREREGISTRATION
 P2_TAG=decode-d2pass2-r1

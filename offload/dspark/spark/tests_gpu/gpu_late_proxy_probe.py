@@ -38,7 +38,7 @@ def main() -> int:
     # never sent: the defect would not show)
     ap.add_argument("--stall-ms", type=int, default=150)
     ap.add_argument("--watchdog-ms", type=int, default=100)
-    ap.add_argument("--allow-device", default="GPU-7744b44b")
+    ap.add_argument("--allow-device", default="GPU-00000001")
     ap.add_argument("--out", default="")
     args = ap.parse_args()
     vis = os.environ.get("CUDA_VISIBLE_DEVICES", "")

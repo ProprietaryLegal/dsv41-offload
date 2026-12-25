@@ -1,4 +1,4 @@
-Status 2026-10-23: Exact remote Engram in production since D; measured cold-prefill benefit and exactness in COMPARISON. Original integration steps retain history. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Exact remote Engram in production since D; measured cold-prefill benefit and exactness in COMPARISON. Original integration steps retain history. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Remote Engram (configuration B) — integration, in-engine test, rollback
 
@@ -33,7 +33,7 @@ rank with 2 × 13 MB NIC-registered staging. Any gain is lookup latency.
   - in the engine's own `ParallelEngramEmbedding`, where the overlay with remote rows gives bf16 outputs bit-identical
     to the image's disk path, for layers 1 and 14, TP ranks 0 and 1 (`tests/test_overlay_module.py`).
 - Spin-mode stream memops, stream ordering, CUDA graph replay and failure injection (frozen, killed and restarted
-  server) are proven **on an RTX 3090 (x86_64, x86host GPU-240876ad), not on GB10.** The GB10 proof is the first boot
+  server) are proven **on an RTX 3090 (x86_64, x86host GPU-00000004), not on GB10.** The GB10 proof is the first boot
   below. Two things differ on GB10, and neither is new to this container:
   - The NIC registration of `cudaHostRegister`ed anonymous memory is exactly how the production RDMA ring
     (vllm_exl3_moe `pinned()`) allocates its buffers.
@@ -42,7 +42,7 @@ rank with 2 × 13 MB NIC-registered staging. Any gain is lookup latency.
 
 **Update 2026-10-22 ~20:00Z (coordinator, GB10):**
 - `spark_exact.sh` passed on both Spark ranks: 839,040 lookup entries per rank (corrected 2026-10-23 from the raw logs; earlier 838,880 was wrong), 0 bad, 12/12 refusals (logs in
-  `offload/results/o1/spark_exact_rank{0,1}_20261022.log`; count reconciliation in [COMPARISON Exactness](../results/COMPARISON.md#exactness-b)).
+  `offload/results/o1/spark_exact_rank{0,1}_20261022.log`; count reconciliation in COMPARISON Exactness (not published)).
 - B boots on GB10 (:8001), with both ranks on rocep1s0f0 GID 3, the right identities, 0 fallbacks and a mean lookup of
   50–60 µs.
 - `logit_ab.py` puts B vs A inside the A-vs-A floor. The short prompt is identical; at 8K and 32K both A-A and A-B

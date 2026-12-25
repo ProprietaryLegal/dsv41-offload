@@ -19,15 +19,15 @@ from offload.launch.windows import nbw_window as n
 def run(script: str, home: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(['bash', '-c', script, 'nbw-test', *args], text=True, capture_output=True,
                           env={**os.environ, 'HOME': str(home), 'PATH': str(home / 'bin') + ':' + os.environ['PATH'],
-                               'WINDOW_COORDINATOR': 'Deepseek/coordinator',
+                               'WINDOW_COORDINATOR': 'window/coordinator',
                                'NBW_REVIEWED_CACHE_ALTERNATIVE': 'E-TP2-937e9633', 'CUDA_VISIBLE_DEVICES': ''}, timeout=20)
 
 
 @pytest.fixture
 def node(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
     home = tmp_path / 'x86host'
-    (home / '.config/ndm').mkdir(parents=True)
-    (home / '.config/ndm/paths.sh').write_text(':\n')
+    (home / '.config/dsv41').mkdir(parents=True)
+    (home / '.config/dsv41/paths.sh').write_text(':\n')
     (home / 'bin').mkdir()
     # Executing production/GPU/network commands is always a test failure. Solo overrides ONLY nvidia-smi below.
     for name in ('ssh', 'scp', 'curl', 'systemctl', 'nvidia-smi'):
@@ -114,7 +114,7 @@ def solo_fake(home: Path) -> None:
     worker.write_text(f'#!{sys.executable}\n' + '''import fcntl, os
 from pathlib import Path
 root = Path.home()
-lock = root / 'dsv41-offload/locks/gpu-bc62df2a.lock'
+lock = root / 'dsv41-offload/locks/gpu-00000003.lock'
 a, b = os.fstat(9), lock.stat()
 assert (a.st_ino, a.st_dev) == (b.st_ino, b.st_dev)
 with lock.open('a') as probe:
@@ -124,7 +124,7 @@ with lock.open('a') as probe:
 assert os.environ['DSPARK_NATIVE_BATCH_INVARIANT'] == '2'
 assert os.environ['DSPARK_WORKER_TP_EMULATE'] == '1'
 assert os.environ['KX_FP8DENSE_LOCK_FD'] == '9'
-assert os.environ['CUDA_VISIBLE_DEVICES'].startswith('GPU-bc62df2a-')
+assert os.environ['CUDA_VISIBLE_DEVICES'].startswith('GPU-00000003-')
 (root / 'solo-started').touch()
 print('FAKE CPU SOLO STARTUP; NO GPU IMPORT')
 ''')
@@ -136,7 +136,7 @@ def test_solo_command_inherits_real_nonblocking_fd9(node: tuple[Path, Path], bus
     staged = run(p.stage_script(), home, str(bundle))
     assert staged.returncode == 0, staged.stderr
     solo_fake(home)
-    with (home / 'dsv41-offload/locks/gpu-bc62df2a.lock').open('a') as lock:
+    with (home / 'dsv41-offload/locks/gpu-00000003.lock').open('a') as lock:
         if busy:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         result = run(p.solo_script(p.SOLO_GPU), home)
@@ -162,7 +162,7 @@ def test_scripts_pin_real_prerequisites_and_parse_without_execution() -> None:
     words = shlex.split(p.solo_script(p.SOLO_GPU))
     assert bootstrap in words
     with pytest.raises(ValueError, match='another solo UUID needs'):
-        p.solo_script('GPU-240876ad-ea42-47de-1b8d-f6153810b7e1')
+        p.solo_script('GPU-00000004-0000-0000-0000-000000000000')
 
 
 def test_cli_only_emits_and_requires_explicit_gpu(capsys: pytest.CaptureFixture[str]) -> None:

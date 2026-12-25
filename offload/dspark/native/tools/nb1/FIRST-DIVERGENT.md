@@ -20,7 +20,7 @@ At B2/B3 every gap is within error (ratios 0.85–1.0 for the split-K changes).
 
 ## Method
 
-`stage_probe.py` ran on x86host's solo `GPU-bc62df2a` (225 W, own `flock -n`, nice 19, CPUs 12–15/28–31, 48 GiB
+`stage_probe.py` ran on x86host's solo `GPU-00000003` (225 W, own `flock -n`, nice 19, CPUs 12–15/28–31, 48 GiB
 scope), both TP2 ranks emulated with local collectives, reusing N6's frozen N4 d1dfe13 runtime read-only
 (116 runtime source hashes; prebuilt `kx_fp8dense`/`kx_fusedmoe`/`kx_mxfp4_regfed`; no Triton compile was needed).
 Fixtures, all with four requests in slots 0–3:

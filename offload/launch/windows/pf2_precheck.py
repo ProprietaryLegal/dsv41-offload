@@ -1,4 +1,4 @@
-"""PF2-LOWKV read-only precheck (coordinator Deepseek / coordinator only; the PF2-LOWKV lane never runs it).
+"""PF2-LOWKV read-only precheck (the coordinator only; the PF2-LOWKV lane never runs it).
 
 Run on Controller from the reviewed checkout, with production serving, before `pf2_window.sh --execute`:
 

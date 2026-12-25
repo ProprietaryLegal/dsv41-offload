@@ -296,7 +296,7 @@ class Live:
         argv = ck.strings(probe['cmd'])
         ck.require(argv[argv.index('--tp')+1] == '2' and argv[argv.index('--max-model-len')+1] == '1048576',
                    'running worker layout/position support mismatch')
-        ck.require(probe.get('gpus') == 'GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93,GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc',
+        ck.require(probe.get('gpus') == 'GPU-00000002-0000-0000-0000-000000000000,GPU-00000001-0000-0000-0000-000000000000',
                    'running worker GPU identity mismatch')
         data = record(probe['status'])
         ck.require(data.get('tp') == 2 and data.get('tp_comm_errors') == 0 and
@@ -497,7 +497,7 @@ def plan(phase: str, *, screen: bool = False, contexts: tuple[int, ...] = (15000
     ck.measured_contexts(contexts)
     selected = ARMS if phase == 'all' else ARMS[:2] if phase == 'diagnostics' else ARMS[2:]
     lines = ['DRY RUN: no commands executed; no network or output files.',
-        'Coordinator Deepseek/coordinator; HOLD already open; current production snapshot + idle + worker + source guard.',
+        'Coordinator window/coordinator; HOLD already open; current production snapshot + idle + worker + source guard.',
         'Continuous both-rank5s memory supervision >=3GiB; SwapFree recorded; STOP/deadline abort.',
         'Each start: idle, source/worker pins, start_exp, cap/KV, both-rank verify_runtime42 files, argv/env, proxy/Engram/no local drafter.']
     for arm,replay,audit in selected:
@@ -553,7 +553,7 @@ def validate_qualification(directory: Path, expected: str, *, screen: bool = Fal
 
 def coordinator() -> None:
     values = [os.environ[k] for k in ('D2_COORDINATOR','WINDOW_COORDINATOR') if k in os.environ]
-    ck.require(bool(values) and all(v == 'Deepseek/coordinator' for v in values), 'coordinator identity required')
+    ck.require(bool(values) and all(v == 'window/coordinator' for v in values), 'coordinator identity required')
 
 
 def main() -> int:

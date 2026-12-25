@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # DSV41-OFFLOAD maintenance window on the Sparks (run on sparkhead from ~/dsv41-deploy).
-#   offload/launch/window.sh open "<purpose>"   wait until the serve is idle, write HOLD (pauses the local-law K24 queue),
+#   offload/launch/window.sh open "<purpose>"   wait until the serve is idle, write HOLD (pauses the drafting client's queue),
 #                                               start a placeholder `vllm serve [DSV41-OFFLOAD hold]` process on both nodes
-#                                               (the NVO drama3 waiter treats a node with a `vllm serve` process as busy)
+#                                               (another client's waiter treats a node with a `vllm serve` process as busy)
 #   offload/launch/window.sh close             production must answer on :8000 with /srv/dsv41/legal-v2a loaded; then
 #                                               remove the placeholders and HOLD
 #   offload/launch/window.sh status
 set -euo pipefail; cd "$(dirname "$0")/../.."; set -a; . ./dsv41.env; set +a
-HOLDF=$HOME/dsv41-deploy/HOLD   # the production checkout; the K24 driver reads exactly this path
+HOLDF=$HOME/dsv41-deploy/HOLD   # the production checkout; the drafting client reads exactly this path
 # idle: the metrics fetch must succeed (HTTP 2xx) and BOTH request gauges must be present and zero; anything else is busy
 # (S5R fix 3: an empty or partial page used to read as idle)
 idle() {

@@ -7,7 +7,7 @@ import statistics
 from pathlib import Path
 from typing import Any
 
-UUID = "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7"
+UUID = "GPU-00000003-0000-0000-0000-000000000000"
 ARMS = ("native-packed", "native-expanded", "native-hybrid-kx", "native-hybrid-kx2")
 
 

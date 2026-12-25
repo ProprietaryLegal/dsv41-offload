@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# DSV41-OFFLOAD screening suite: the same prompts, sampling (T=1, top_p=1), thinking at effort "high" (= local-law's 75),
-# priority 10 (local-law's), cold salts unless warm, fixed 1,500-token budgets plus one full task, for every configuration.
+# DSV41-OFFLOAD screening suite: the same prompts, sampling (T=1, top_p=1), thinking at effort "high" (= the drafting client's 75),
+# priority 10 (the drafting client's), cold salts unless warm, fixed 1,500-token budgets plus one full task, for every configuration.
 #   offload/bench/suite.sh <LABEL> <URL> <OUTDIR> [stage ...]     stages: short c32 warm32 c150 warm150 full (default: all); finalists c256 c300 cap4
 # Coordinator only, inside an open window.
 set -euo pipefail; cd "$(dirname "$0")/../.."

@@ -1,4 +1,4 @@
-Status 2026-10-23: Stage A cleared for GB10 P0–P2 after S15; no physical qualification or production adoption. Stage B remains a separate unmounted prototype; 1M extension dropped. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Stage A cleared for GB10 P0–P2 after S15; no physical qualification or production adoption. Stage B remains a separate unmounted prototype; 1M extension dropped. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # RP1: prefixes beyond the GPU pool
 
@@ -8,7 +8,7 @@ x86host RAM/RDMA design and working CPU prototype with fake clients, described i
 It is not connected to vLLM.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 python3 offload/prefixstore/build_overlay.py
 python3 offload/prefixstore/make_configs.py --check
 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 "$HARNESS_PYTHON" -m unittest discover -s offload/prefixstore/tests -v

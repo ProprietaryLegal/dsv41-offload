@@ -1,4 +1,4 @@
-Status 2026-10-23: S17 round 2 cleared a274e33 for GB10 testing; merged 7bf6adb. No UP1 production result. 0078 dropped; SO1 shelved and excluded. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: S17 round 2 cleared a274e33 for GB10 testing; merged 7bf6adb. No UP1 production result. 0078 dropped; SO1 shelved and excluded. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # UP1 adoption candidates on image v5
 
@@ -13,7 +13,7 @@ in-image patch chain (fuzz0): there are no unexplained changes hiding outside pa
 ## Rebuild and check (Controller CPU only)
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES= "$HARNESS_PYTHON" -m offload.upstream_adopt.catalogue --check --audit-image
 CUDA_VISIBLE_DEVICES= "$HARNESS_PYTHON" -m offload.upstream_adopt.build_overlay
 "$HARNESS_PYTHON" -m offload.upstream_adopt.make_configs --check
@@ -83,7 +83,7 @@ On Controller emit the stdlib-only script, then in the coordinator's RESERVED wi
 experiment container (use its actual container name, not an assumed one):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" offload/upstream_adopt/verify_runtime.py --emit > /opt/dsv41/campaigns/DSV41-OFFLOAD/UP1-runtime-check.py
 # Coordinator, both ranks, after starting the selected arm:
 # ssh HOST 'docker exec -i EXPERIMENT_CONTAINER python3 -' < /opt/dsv41/campaigns/DSV41-OFFLOAD/UP1-runtime-check.py

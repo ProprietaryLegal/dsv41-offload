@@ -19,7 +19,7 @@ def source_config(overlay: Path, **settings: str) -> subprocess.CompletedProcess
     env["PF1_SOURCE_OVERLAY"] = str(overlay)
     # Sourcing a config does not invoke any launcher, SSH, docker or HTTP.
     return subprocess.run(
-        ["bash", "-euc", f'source ~/.config/ndm/paths.sh\n. {CONFIG}\n'
+        ["bash", "-euc", f'source ~/.config/dsv41/paths.sh\n. {CONFIG}\n'
          'printf "%s\\n" "$MAX_LEN_OVERRIDE" "$LABEL" "$EXP_DOCKER_ENV" "$OVERLAYS"'],
         cwd=REPO, env=env, capture_output=True, text=True,
     )

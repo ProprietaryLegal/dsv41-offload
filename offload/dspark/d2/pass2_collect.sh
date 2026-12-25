@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Coordinator-only metadata collection. Never run this from a lane.
 set -euo pipefail
-source "$HOME/.config/ndm/paths.sh"
+source "$HOME/.config/dsv41/paths.sh"
 if [[ "${1:-}" != --execute ]]; then
     if [[ $# -ne 0 ]]; then echo 'usage: pass2_collect.sh [--execute NEW_PRIVATE_CAMPAIGN_DIRECTORY]' >&2; exit 2; fi
     cat <<'PLAN'
@@ -16,8 +16,8 @@ Raw outputs require semantic review; collection alone proves no effective defaul
 PLAN
     exit 0
 fi
-[[ $# -eq 2 && "${D2_COORDINATOR:-}" == Deepseek/coordinator ]] || {
-    echo 'refused: --execute requires D2_COORDINATOR=Deepseek/coordinator and a NEW output directory' >&2; exit 2;
+[[ $# -eq 2 && "${D2_COORDINATOR:-}" == window/coordinator ]] || {
+    echo 'refused: --execute requires D2_COORDINATOR=window/coordinator and a NEW output directory' >&2; exit 2;
 }
 : "${HARNESS_PYTHON:?source paths.sh must set HARNESS_PYTHON}"
 exec "$HARNESS_PYTHON" - "$2" <<'PY'
@@ -119,7 +119,7 @@ collect('models.json', lambda: get('/v1/models'))
 for host in ('sparkhead', 'sparkworker-wired'):
     collect(host + '-inspect.json', lambda h=host: ssh(h, ['docker', 'inspect', 'dsv41-serve']))
     collect(host + '-files.json', lambda h=host: ssh(h, ['docker', 'exec', '-i', 'dsv41-serve', 'python3', '-'], remote.encode()))
-receipt = {'schema': 'd2.pass2-collection.v1', 'coordinator': 'Deepseek/coordinator',
+receipt = {'schema': 'd2.pass2-collection.v1', 'coordinator': 'window/coordinator',
            'status': 'RAW_REQUIRES_REVIEW', 'initial_idle': first, 'files': records,
            'limitations': ['snapshot idle checks cannot exclude arrivals between checks',
                           'no model/tokenize requests; renderer coverage remains coordinator evidence',

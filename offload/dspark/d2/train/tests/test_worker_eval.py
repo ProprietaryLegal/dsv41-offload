@@ -60,7 +60,7 @@ def test_comparison_uses_same_complete_keys_and_bonus_excluded_prefixes(tmp_path
 
 
 def test_worker_eval_refuses_production_pair_before_cuda(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "GPU-c4e7a371,GPU-7744b44b")
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "GPU-00000002,GPU-00000001")
     monkeypatch.setenv("D2_ADAPTER_EVAL", "1")
     with pytest.raises(RuntimeError, match="only both named solos"):
         require_evaluation_lease(False)

@@ -1,7 +1,7 @@
 """SP1-WINDOW coordinator runner: HOLD, stage, one profiled 327,680 arm (never-started controls, then torch-profiler
 captures on both TP ranks), bounded trace collection, ALWAYS the W8 restore.
 
-Dry plan by default (no command, network or file). Only Deepseek / coordinator runs --execute, after review and staging.
+Dry plan by default (no command, network or file). Only the coordinator runs --execute, after review and staging.
 Records numbers and hashes only: no prompt or generated text is saved. Reuses the reviewed PF1 runner
 (offload/launch/windows/pf1_window.py: Supervisor, Live preflight/HOLD/snapshot/start/restore, runtime(), restored()).
 See offload/gb10_budget/PROFILE-WINDOW.md (coordinator sheet), PROFILE-WINDOW-DESIGN.md and PROFILE-WINDOW-RECONCILE.md.
@@ -366,7 +366,7 @@ def window(b: Backend, checkpoint: Callable[[dict[str, Json]], None]) -> dict[st
 # ---------------------------------------------------------------- entry point
 
 def plan() -> str:
-    lines = ['DRY RUN: no command, network or file. Coordinator Deepseek/coordinator only (--execute).',
+    lines = ['DRY RUN: no command, network or file. Coordinator window/coordinator only (--execute).',
              'Preflight (read-only, production serving): PF1 preflight (restore.sh pin; D2 pause; corpus; production 21bed31/tag,',
              f'  clean, no HOLD; ~/dsv41-deploy-offload = reviewed commit or --stage-bundle; {len(PIN_FILES)} staged pins incl. {CONFIG};',
              '  :8000 K1 327680; x86host TP2 worker fb68c52 read-only probe; nvidia-smi + MemAvailable >= 5 GiB); 1 s telemetry both Sparks;',
@@ -413,7 +413,7 @@ def main(argv: list[str] | None = None) -> int:
         print(plan())
         return 0
     try:
-        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'WINDOW_COORDINATOR=Deepseek/coordinator required')
+        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'WINDOW_COORDINATOR=window/coordinator required')
         ck.require(args.out is not None and args.out.resolve().parent == pf.CAMPAIGN and not args.out.exists(),
                    'fresh --out directly inside the campaign directory required')
         ck.require(re.fullmatch('[0-9a-f]{40}', args.expected_experiment_commit) is not None, 'full reviewed commit required')

@@ -144,7 +144,7 @@ def test_dry_and_unauthorized_execute_never_dispatch(monkeypatch: pytest.MonkeyP
     monkeypatch.delenv('WINDOW_COORDINATOR', raising=False)
     assert n.main(['--execute']) == 1
     assert 'before any remote action' in capsys.readouterr().err
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     assert n.main(['--execute']) == 1  # missing reviewed identities must refuse before git or remote access
 
 

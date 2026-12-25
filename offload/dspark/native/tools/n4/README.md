@@ -1,4 +1,4 @@
-Status 2026-10-23: Official attention/head arithmetic port d1dfe13 merged after S20 MERGE; strict attention-band limitation retained, physical-pair timings and GB10 A/B still required. See [live roadmap](../../../../../documents/plans/roadmap.md) and [measured record](../../../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Official attention/head arithmetic port d1dfe13 merged after S20 MERGE; strict attention-band limitation retained, physical-pair timings and GB10 A/B still required. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # N4 native arithmetic and reproduction
 
@@ -16,9 +16,9 @@ source hashes and all historical, same-card baseline and corrected verdicts.
 
 ## Hardware and staging
 
-N4 uses only X86host `GPU-bc62df2a-59cf-9828-7d43-558d1355bab7`, fixed 225 W,
-under `~/dsv41-offload/locks/gpu-bc62df2a.lock`. The coordinator reassigned it
-from 7744b44b; old N2/N3 latency numbers are not comparison baselines. Production
+N4 uses only X86host `GPU-00000003-0000-0000-0000-000000000000`, fixed 225 W,
+under `~/dsv41-offload/locks/gpu-00000003.lock`. The coordinator reassigned it
+from 00000001; old N2/N3 latency numbers are not comparison baselines. Production
 PAIR_OK refers to the separate NVLink pair. `run_locked.sh` owns each bounded
 830+5s hold, checks actual occupancy/cap, samples memory and releases between
 steps. STOP is `<N4_ROOT>/STOP`. It never changes a service, power or clocks.
@@ -45,7 +45,7 @@ Model files are reused at the existing S2 paths; no weight download is needed.
 On Controller, from this worktree:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 "$HARNESS_PYTHON" -m pytest -q \
   offload/dspark/native/tests/test_fidelity_reference.py \
   offload/dspark/native/tests/test_solo_ownership.py
@@ -74,7 +74,7 @@ process, so it does not depend on tmux inheriting CUDA_VISIBLE_DEVICES.
 Aggregate with the collectors only after the cohorts finish:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd ~/dsv41-offload/n4/repo
 CUDA_VISIBLE_DEVICES= ~/dsv41-offload/e/venv/bin/python -m offload.dspark.native.tools.n4.collect \
   --root ../results/repeated --out ../results/repeated-summary.json

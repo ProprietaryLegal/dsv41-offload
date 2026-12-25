@@ -18,7 +18,7 @@ from typing import cast
 from . import pass2_context as context
 from .copy_binding import digest
 
-COORDINATOR = 'Deepseek/coordinator'
+COORDINATOR = 'window/coordinator'
 RUN = 'd2pass2-r1'
 TARGET = ('model_root', 'quantization', 'engine_revision',
           'weights_manifest_sha256', 'quantization_manifest_sha256')
@@ -38,7 +38,7 @@ for label in ('tokenizer', 'encoder', 'chat_template'):
     for key in ('path', 'sha256'):
         FIELDS['identity.' + label + '.' + key] = ('identity', label, key)
 OBLIGATIONS = ('verification.served_identity', 'verification.effective_defaults', 'verification.renderer_raw_ids')
-# NDM 2026-10-25 ("Sign them"): these configuration fields may carry the named coordinator's signature from the
+# Decided by the owner on 2026-10-25: these configuration fields may carry the named coordinator's signature from the
 # configuration of record instead of a measurement. Integrity fields (target and derivative hashes, identity files,
 # evidence, generator source, run identity) never can; every other proof rule still applies to a signed claim.
 SIGNED = 'COORDINATOR_ATTESTED'

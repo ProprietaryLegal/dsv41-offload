@@ -7,7 +7,7 @@ a cap-dependent repeated prefill sweep has **not** been found. Do not promote a 
 Reproduce the numeric evidence (no requests, GPU imports or network):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" -m offload.prefill_maxlen.evidence \
   --results /opt/dsv41/repos/dsv41-deploy/offload/results/K1 \
   --output /opt/dsv41/campaigns/DSV41-OFFLOAD/PF1-evidence.json

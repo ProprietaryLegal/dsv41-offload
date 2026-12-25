@@ -15,7 +15,7 @@ Transports: ofl (service dspark-v1, TCP + RDMA backends, zero-copy payload) on t
 contract's length-prefixed TCP stub (optional). One lock serializes all frames; within a connection ofl answers in
 order; frames of a superseded connection are refused by seq.
 
-Run (x86host):  CUDA_VISIBLE_DEVICES=GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93 python -m worker.server \\
+Run (x86host):  CUDA_VISIBLE_DEVICES=GPU-00000002-0000-0000-0000-000000000000 python -m worker.server \\
                   --root /opt/dsv41/x86host-data/dspark --ofl 10.202.28.1:18620
 """
 
@@ -41,7 +41,7 @@ from .window import WindowRange
 
 log = logging.getLogger("dspark_worker")
 
-GPU_UUID = "GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93"
+GPU_UUID = "GPU-00000002-0000-0000-0000-000000000000"
 SERVICE = "dspark-v1"
 MAX_REQ = 16 << 20
 MAX_RESP = 64 << 10
@@ -736,8 +736,8 @@ def build_core(root: str, graphs: bool = True, tp: int = 1, max_model_len: int =
 
 
 def build_core_tp2(root: str, graphs: bool = True, max_model_len: int = 327680) -> tuple[DraftCore, object]:
-    """The TP = 2 worker (tp2.py, lane E) on the NVLink pair: CUDA_VISIBLE_DEVICES = c4e7a371,7744b44b (in that order;
-    rank 0 = c4e7a371, PHB to the ConnectX-5). DSPARK_WORKER_TP_EMULATE=1 runs both ranks on GPU-7744b44b alone
+    """The TP = 2 worker (tp2.py, lane E) on the NVLink pair: CUDA_VISIBLE_DEVICES = 00000002,00000001 (in that order;
+    rank 0 = 00000002, PHB to the ConnectX-5). DSPARK_WORKER_TP_EMULATE=1 runs both ranks on GPU-00000001 alone
     (tests only: one card's speed, the same contract and drafts). max_model_len as in build_core (each rank holds the
     replicated RoPE table: (max_model_len + 2048) x 64 fp32, 269 MB at 1,048,576)."""
     from .arm_selection import selected_arm

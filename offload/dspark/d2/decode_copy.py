@@ -346,7 +346,7 @@ def main() -> None:
     parser.add_argument('--top20-root')
     parser.add_argument('--pause-wait-cap-seconds', type=float, default=4*3600)
     args = parser.parse_args()
-    require(os.environ.get('D2_COORDINATOR') == 'Deepseek/coordinator', 'coordinator execution only')
+    require(os.environ.get('D2_COORDINATOR') == 'window/coordinator', 'coordinator execution only')
     require(bool(re.fullmatch(r'[A-Za-z0-9_-]{1,120}', args.nonce)), 'unsafe nonce')
     capture = Remote(transfer.SSH, True)
     if args.flush:

@@ -1,6 +1,6 @@
 # NBW coordinator sheet — prepared, not run
 
-Only Deepseek / coordinator runs these commands after review. NBW made no
+Only the coordinator runs these commands after review. NBW made no
 Spark connection or serving request. Round 2 used X86host file-only searches
 (`ls`/`find`/`sha256sum`) under the brief's narrow exception; no live state was changed. Do not use W8/native_ab.sh or its pre-K1 configs.
 Read NBW-ARMS.md and NBW-PROMOTION.md first. This runner always restores K2;
@@ -66,7 +66,7 @@ From the reviewed checkout (this branch, or the coordinator's reviewed integrati
 
 ```bash
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 NBW_REPO=$PWD
 NBW_CAMPAIGN=/opt/dsv41/campaigns/DSV41-OFFLOAD
 NBW_SCRATCH=$NBW_CAMPAIGN/scratch/NBW
@@ -127,7 +127,7 @@ ssh sparkhead "test ! -e ~/$NBW_REMOTE && git clone --no-checkout ~/$NBW_BUNDLE 
 /home/operator/miniconda3/bin/python3 -m offload.launch.windows.nbw_prerequisites \
   --emit stage > "$NBW_SCRATCH/stage-native.sh"
 # Set the cache-alternative token ONLY after reviewing the Round 2 provenance section below.
-ssh x86host "WINDOW_COORDINATOR=Deepseek/coordinator NBW_REVIEWED_CACHE_ALTERNATIVE=E-TP2-937e9633 \
+ssh x86host "WINDOW_COORDINATOR=window/coordinator NBW_REVIEWED_CACHE_ALTERNATIVE=E-TP2-937e9633 \
   bash -s -- \"\$HOME/$NBW_BUNDLE\"" < "$NBW_SCRATCH/stage-native.sh"
 ```
 
@@ -142,10 +142,10 @@ partially staged tree stays for inspection; it is never silently overwritten.
 No production, unit, N4 cache or shared E file is changed.
 
 Review host-local `nvidia-smi -L` and current allocation immediately before
-selecting a solo GPU. **PP3 currently owns bc62df2a; do not start there until it
+selecting a solo GPU. **PP3 currently owns 00000003; do not start there until it
 releases it.** There is no default GPU choice or automatic fallback. Frozen
-dc6de03's `check_visible` permits only bc62df2a among X86host's solo cards. Passing
-240876ad refuses during script generation: that card would require a separately
+dc6de03's `check_visible` permits only 00000003 among X86host's solo cards. Passing
+00000004 refuses during script generation: that card would require a separately
 reviewed source guard change, which this package does not make. Never use the
 production pair to bypass a busy solo. No power/clock change is prescribed.
 
@@ -160,10 +160,10 @@ Run attended or in a coordinator-owned detached session.
 ```bash
 set -euo pipefail
 # Explicit coordinator selection after allocation/host-local UUID checks and PP3 release:
-NBW_SOLO_GPU=GPU-bc62df2a-59cf-9828-7d43-558d1355bab7
+NBW_SOLO_GPU=GPU-00000003-0000-0000-0000-000000000000
 /home/operator/miniconda3/bin/python3 -m offload.launch.windows.nbw_prerequisites \
   --emit solo --solo-gpu "$NBW_SOLO_GPU" > "$NBW_SCRATCH/solo-native.sh"
-ssh x86host 'WINDOW_COORDINATOR=Deepseek/coordinator bash -s' \
+ssh x86host 'WINDOW_COORDINATOR=window/coordinator bash -s' \
   < "$NBW_SCRATCH/solo-native.sh" > "$NBW_CAMPAIGN/NBW-native-solo.log" 2>&1
 # Require the SSH/startup exit status to be zero and review the COMPLETE log before this step.
 NBW_SOLO_GPU="$NBW_SOLO_GPU" /home/operator/miniconda3/bin/python3 - <<'PYRECEIPT'
@@ -191,7 +191,7 @@ use; retain reviewed source/cache receipts and do not remove shared N4 files.
 
 ## Attended serving window
 
-Keep D2/local-law producers paused; one coordinator owns all endpoints. Ensure
+Keep the D2 and drafting producers paused; one coordinator owns all endpoints. Ensure
 no other window/HOLD exists. Public files `opinions_cl.jsonl` and
 `filings_recap.jsonl` must already exist in `/opt/dsv41/data/bench-data`.
 The six K1 references are read from `K1-production/greedy-post.jsonl`; native
@@ -199,7 +199,7 @@ outputs are compared in memory and only hashes/counts are saved.
 
 ```bash
 set -euo pipefail
-export WINDOW_COORDINATOR=Deepseek/coordinator
+export WINDOW_COORDINATOR=window/coordinator
 NBW_OUT=$NBW_CAMPAIGN/NBW-W-$(date -u +%Y%m%dT%H%M%SZ)
 # The output must NOT already exist. Use the still-reviewed HEAD from staging.
 /home/operator/miniconda3/bin/python3 - "$NBW_OUT" "$NBW_HEAD" "$NBW_REMOTE" <<'PY'

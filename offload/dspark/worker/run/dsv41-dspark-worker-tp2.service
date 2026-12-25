@@ -1,16 +1,16 @@
 # DSV41-OFFLOAD lane E: the TP = 2 DSpark drafter worker on x86host's NVLink pair (systemd --user unit). Installed (NOT
 # enabled) by start_tp2.sh into ~/.config/systemd/user/. Same contract, port and listener as the one-card unit
-# (dsv41-dspark-worker.service, which it conflicts with: both use GPU-c4e7a371 and 10.202.28.1:18620), so the Spark
-# proxy needs no change to switch. rank 0 = GPU-c4e7a371 (PHB to the ConnectX-5), rank 1 = GPU-7744b44b (NV4).
+# (dsv41-dspark-worker.service, which it conflicts with: both use GPU-00000002 and 10.202.28.1:18620), so the Spark
+# proxy needs no change to switch. rank 0 = GPU-00000002 (PHB to the ConnectX-5), rank 1 = GPU-00000001 (NV4).
 # --max-model-len 1048576 as in the production one-card unit (1M context; shorter engine sessions are accepted).
 [Unit]
-Description=DSV41-OFFLOAD DSpark drafter worker TP=2 (RTX 3090 pair c4e7a371 + 7744b44b, ofl 10.202.28.1:18620)
+Description=DSV41-OFFLOAD DSpark drafter worker TP=2 (RTX 3090 pair 00000002 + 00000001, ofl 10.202.28.1:18620)
 After=network-online.target
 Conflicts=dsv41-dspark-worker.service
 
 [Service]
 Type=simple
-Environment=CUDA_VISIBLE_DEVICES=GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93,GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc
+Environment=CUDA_VISIBLE_DEVICES=GPU-00000002-0000-0000-0000-000000000000,GPU-00000001-0000-0000-0000-000000000000
 Environment=DSPARK_WORKER_TP=2
 # O1 transport pinned into e/lib by run/pin_ofl.sh (OFL_PIN_DST); the p2p extension's build dir; lane E's own
 # exllamav3 tune cache (every TP = 2 GEMM runs a forced kernel, tp2_kernels.json, so nothing is autotuned)

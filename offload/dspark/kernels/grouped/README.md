@@ -1,4 +1,4 @@
-Status 2026-10-23: Native-expanded SM86 component and FIX1 delivered; native arm qualification follows N4/S20, not a standalone kernel win. See [live roadmap](../../../../documents/plans/roadmap.md) and [measured record](../../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Native-expanded SM86 component and FIX1 delivered; native arm qualification follows N4/S20, not a standalone kernel win. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Native-expanded SM86 kernels (KX-GROUPED)
 
@@ -123,7 +123,7 @@ No EXL3 operation is used as an implicit fallback in a native profile.
 ## FIX1 head regression probe
 
 `probe_head.py DONOR BUILD CHECKPOINT OUTPUT CAPTURE [CAPTURE ...]` runs under
-`run_locked.sh` on X86host's GPU-7744b44b only (14-minute acquisition bound).
+`run_locked.sh` on X86host's GPU-00000001 only (14-minute acquisition bound).
 CAPTURE is a V1 reference dump with `head_hidden` and `variants.own.prev`.
 It reads native safetensors directly, computes FP32 Markov rows from the actual
 preceding tokens, and checks exact `(value, global ID)` equality to Torch FP32

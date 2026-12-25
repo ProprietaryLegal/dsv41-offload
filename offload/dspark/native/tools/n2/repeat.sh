@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Launch in detached tmux. One lock acquisition per benchmark, <=14min each.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 root=${N2_ROOT:-$HOME/dsv41-offload/n2}
 run=$root/repo/offload/dspark/native/tools/n2/run_locked.sh
 out=${N2_REPEAT_OUTPUT:-$root/results/repeated}

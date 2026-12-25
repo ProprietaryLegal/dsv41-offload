@@ -29,7 +29,7 @@ from offload.dspark.d2.train.tests.test_g1_live import metrics
 
 REPO = Path(__file__).resolve().parents[4]
 IMAGE = Path('/opt/dsv41/data/src-image/vllm')
-PINNED_GENERATOR_SHA256 = '56c2fd7152e8dd8a8ccbce2a2bf79ad1382a9f68d03f343fba25116c76ddfd7a'  # W12 w12.log GEN line
+PINNED_GENERATOR_SHA256 = 'e9ab4aa236df0ce475b1c5fd25a8c4710c0ecc77d26b2d98cf78414033e4fd12'  # W12 w12.log GEN line
 # Production remote-round costs (sparkhead main 21bed31 dsv41.env OFFLOAD_DSPARK_ENV: REMOTE_ROUND_MS, REMOTE_DRAFT_MS)
 ROUND_MS = [28.79, 31.86, 34.44, 37.76, 41.56, 43.68]
 DRAFT_MS = 4.4

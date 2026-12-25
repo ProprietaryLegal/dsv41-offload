@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 : "${KX_FUSEDMOE_ROOT:=$HOME/dsv41-offload/kx-fusedmoe/src}"
-exec 9>"$HOME/dsv41-offload/locks/gpu-7744b44b.lock"
+exec 9>"$HOME/dsv41-offload/locks/gpu-00000001.lock"
 flock -w 1800 9
-export CUDA_VISIBLE_DEVICES=GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc
+export CUDA_VISIBLE_DEVICES=GPU-00000001-0000-0000-0000-000000000000
 export KX_FUSEDMOE_LOCKED=1
 export OMP_NUM_THREADS=8 MAX_JOBS=2
 export CUDA_HOME=/usr/local/cuda-12.6

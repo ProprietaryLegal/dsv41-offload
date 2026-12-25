@@ -97,8 +97,8 @@ checkout. Local and remote code hashes and the frozen input/plan hashes are chec
 Only the coordinator runs, in detached tmux:
 
 ```bash
-source ~/.config/ndm/paths.sh
-export D2_COORDINATOR=Deepseek/coordinator
+source ~/.config/dsv41/paths.sh
+export D2_COORDINATOR=window/coordinator
 export D2_REPO=/absolute/reviewed/checkout
 bash /opt/dsv41/campaigns/DSV41-OFFLOAD/W9/replay_window.sh --execute --phase window \
   --source FULL_REVIEWED_40_CHARACTER_SHA \
@@ -145,7 +145,7 @@ CPU once-only sample and plan validation. S25 writes only aggregate counts of re
 top_lp, max |sum(exp(top_lp))+resid-1| and counts over 1e-6/1e-4, with manifest identity and explicit
 synthetic status. No actual S25 data measurement is claimed before replay/build.
 
-G1 uses only solo GPU-bc62df2a, nonblocking its existing lock, checks the existing power logger and
+G1 uses only solo GPU-00000003, nonblocking its existing lock, checks the existing power logger and
 225 W cap, and limits each hold to 840 seconds (780-second internal deadline). Its compiler/tuning
 caches stay in D2. A deadline can return zero with partial output, so a separate sequence/block
 coverage check refuses scoring until complete. If interrupted, `--phase g1` resumes K2's saved
@@ -164,7 +164,7 @@ do not recreate the root or redraw a sample. A fresh --execute output directory 
 
 These are future coordinator GPU commands, not GPU work performed by this preparation lane. No
 production-pair UUID/unit/window command is invoked by either W9 script. Review and integration
-remain with Deepseek/coordinator; the lane performs no merge or push.
+remain with window/coordinator; the lane performs no merge or push.
 
 ## CPU verification record
 

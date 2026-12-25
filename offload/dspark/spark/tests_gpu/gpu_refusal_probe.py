@@ -45,7 +45,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pkg", required=True)
     ap.add_argument("--tests", required=True)
-    ap.add_argument("--allow-device", default="GPU-7744b44b")
+    ap.add_argument("--allow-device", default="GPU-00000001")
     ap.add_argument("--out", default="")
     args = ap.parse_args()
     vis = os.environ.get("CUDA_VISIBLE_DEVICES", "")

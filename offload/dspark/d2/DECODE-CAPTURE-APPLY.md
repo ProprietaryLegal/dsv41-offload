@@ -1,7 +1,7 @@
 # D2 generation-time decode capture — coordinator apply plan
 
 Prepared on Controller, CPU only. No apply, inference, service or GPU operation was
-performed. Deepseek / coordinator owns independent review and every live command.
+performed. The coordinator owns independent review and every live command.
 The smoke runner defaults to a synthetic offline rehearsal. Never run its execute
 mode from a lane. It does not start/stop a service or manage a x86host worker.
 
@@ -49,7 +49,7 @@ its original/profile fields stay intact, promoted.env becomes the rendered hash,
 and d2_decode_derivative records the base config/record, source and review hashes.
 It saves byte-exact env/start.sh/K1-record backups in NEW logs/d2-decode-RUN. The review
 receipt must be `d2.decode-apply-review.v1`, approved=true,
-coordinator=Deepseek/coordinator, source=SOURCE, base_commit=21bed313…,
+coordinator=window/coordinator, source=SOURCE, base_commit=21bed313…,
 base_env_sha256=the base hash above and capture_env_sha256=the rendered hash.
 No tool fabricates this approval. Any other base or existing run refuses.
 
@@ -122,7 +122,7 @@ file, correct legal-v2a root/context and zero :8001 gauges before each request.
 Only the coordinator, from a clean immutable source with all required modules:
 
 ```bash
-export D2_COORDINATOR=Deepseek/coordinator
+export D2_COORDINATOR=window/coordinator
 bash offload/dspark/d2/decode_smoke.sh --execute --source "$SOURCE" --run "$NEW_SMOKE_RUN" \
   --inputs /private/smoke-input.json --window /private/window.json \
   --out /opt/dsv41/campaigns/DSV41-OFFLOAD/NEW_SMOKE_OUTPUT

@@ -1,9 +1,9 @@
 #!/bin/bash
 # Start the TP = 2 DSpark worker on x86host (run ON x86host). Installs the unit if needed; never enables it.
 # Refuses while anything runs on either card of the pair (the one-card unit, a vision service, a benchmark), while the
-# one-card unit is active (they share the port and GPU-c4e7a371), or without the pinned transport / direct link.
+# one-card unit is active (they share the port and GPU-00000002), or without the pinned transport / direct link.
 set -euo pipefail
-UUIDS="GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93 GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc"
+UUIDS="GPU-00000002-0000-0000-0000-000000000000 GPU-00000001-0000-0000-0000-000000000000"
 UNIT=dsv41-dspark-worker-tp2.service
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p ~/.config/systemd/user ~/dsv41-offload/e/logs ~/dsv41-offload/e/run

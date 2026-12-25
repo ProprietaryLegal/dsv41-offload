@@ -28,7 +28,7 @@ values are refused. No config/worker overwrite is permitted on a mismatch.
 | Admission / batching | 4 sequences, MAX_BATCH4096, threshold1024, priority scheduler, throttle min5 / every24 |
 | Speculation | dspark5; K5 at B1–2, K4 at B3–4; adaptive margin1/min2/hi1.6/maxreq4; no K5 override |
 | Remote worker | fb68c5291792ab90c0f468bd94010917967799f3; TP2, maximum1048576, checkpoint/adapters unchanged |
-| Worker GPUs (identity only) | GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93 / GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc; never changed by runner |
+| Worker GPUs (identity only) | GPU-00000002-0000-0000-0000-000000000000 / GPU-00000001-0000-0000-0000-000000000000; never changed by runner |
 | HELLO identities | be2c1436fa9f9e66b398e1b1da2e140e6fddc82a11939e2ac4240a0ca79543bd / Markov0b6e71e638abd5abce2db433965bb5ff523cbbe92ed7ae54324a50ccaeffa19a |
 | Worker transport/cost | o1rdma://10.202.28.1:18620; bind10.202.28.2; timeout50; round28.79,31.86,34.44,37.76,41.56,43.68; draft4.4ms |
 | Proxy | capacity, async1/process, spin50us/nap20us, backoff5000ms, respawns3/reset3600s; no local drafter, no proxy torch |

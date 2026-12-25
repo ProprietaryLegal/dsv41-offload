@@ -668,7 +668,7 @@ def test_dry_run_and_refusals_make_no_remote_call(tmp_path: Path) -> None:
         result = subprocess.run([sys.executable, '-m', 'offload.launch.windows.pf1_window', *extra, '--out', str(tmp_path / 'x')],
                                 cwd=w.ROOT, text=True, capture_output=True, env=env)
         assert result.returncode == 1 and message in result.stderr and not (tmp_path / 'x').exists()
-    coord = {**env, 'WINDOW_COORDINATOR': 'Deepseek/coordinator'}
+    coord = {**env, 'WINDOW_COORDINATOR': 'window/coordinator'}
     for extra, message in ((['--out', str(tmp_path / 'y')], 'campaign directory'),
                            (['--out', str(w.CAMPAIGN / 'PF1-WINDOW-never-created'), '--remote-repo', 'dsv41-deploy',
                              '--expected-experiment-commit', 'a' * 40], 'never ~/dsv41-deploy'),

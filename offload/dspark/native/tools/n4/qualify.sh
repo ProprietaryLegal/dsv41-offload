@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Actual solo shards, all40 worker graph shapes and2000replays each.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 root=${N4_ROOT:-$HOME/dsv41-offload/n4}
 export OFL_LIB=$root/lib/libofl.so DSPARK_P2P_PREBUILT=$root/p2p
 for arm in native-packed native-expanded native-hybrid-kx native-hybrid-kx2; do

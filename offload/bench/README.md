@@ -1,4 +1,4 @@
-Status 2026-10-23: Benchmark tooling in use; only coordinator executes generation suites. Measured results and W4 percentage correction are in COMPARISON. See [live roadmap](../../documents/plans/roadmap.md) and [measured record](../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Benchmark tooling in use; only coordinator executes generation suites. Measured results and W4 percentage correction are in COMPARISON. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Extended benchmark harness (S3)
 
@@ -7,7 +7,7 @@ Status 2026-10-23: Benchmark tooling in use; only coordinator executes generatio
 Only the coordinator runs generation benchmarks. This lane sent **zero** generation requests. Connectivity-only validation (no `/tokenize` or completions):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 python3 offload/bench/bench2.py --dry-run --out offload/bench/logs/connectivity.jsonl
 ```
 
@@ -16,7 +16,7 @@ The real corpus files are ignored by git and absent from the lane worktree. Poin
 Coordinator examples, after reserving an idle window and arranging HOLD with other workloads:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 python3 offload/bench/bench2.py --label A --ctx 0 32000 150000 --workload legal synth --data-dir /path/to/existing/data --concurrency 1 2 3 --mixed --mixed-short-ctx 8000 --max-tokens 1500 --reps 3 --thinking --reasoning-effort high --priority 10 --cache-mode cold --out offload/results/A-cold.jsonl
 python3 offload/bench/bench2.py --label A --ctx 32000 --workload synth --data-dir /path/to/existing/data --concurrency 1 2 3 --max-tokens 1500 --reps 4 --cache-mode warm --out offload/results/A-warm.jsonl
 python3 offload/bench/report.py offload/results/A-cold.jsonl offload/results/A-warm.jsonl --out offload/results/comparison.md
@@ -40,14 +40,14 @@ Match all flags and corpus across variants. Repeat warm groups at least twice: r
 
 Every 2 seconds, bounded parallel SSH reads sample `sparkhead`, `sparkworker`, and `x86host`; an additional terminal sample captures the last counter interval. Slow probes record `sample_duration_s` rather than pretend to maintain a 2-second cadence. No GPU contexts are created. The Spark GPU's unified memory usage may appear `[N/A]`; `/proc/meminfo` is retained.
 
-X86host GPU queries resolve only UUID prefixes `c4e7a371` and `7744b44b`. `--process-name NAME` (repeatable) matches exact `/proc/comm` or executable basename; use a process's actual name, e.g. `python3`, if workers run under an interpreter. Each observation includes PID and start ticks to distinguish restarts, RSS and cumulative major faults. No names by default means an empty process list. NICs default to `enp130s0f0np0` and `enp130s0f1np1`; override both with `--x86host-nic`. Byte, retransmit, retry, error, drop and discard counters and interval deltas are retained independently; do not sum overlapping ethtool counters. Baseline `nic_delta` is empty. Negative deltas indicate reset/wrap and must not be interpreted as traffic.
+X86host GPU queries resolve only UUID prefixes `00000002` and `00000001`. `--process-name NAME` (repeatable) matches exact `/proc/comm` or executable basename; use a process's actual name, e.g. `python3`, if workers run under an interpreter. Each observation includes PID and start ticks to distinguish restarts, RSS and cumulative major faults. No names by default means an empty process list. NICs default to `enp130s0f0np0` and `enp130s0f1np1`; override both with `--x86host-nic`. Byte, retransmit, retry, error, drop and discard counters and interval deltas are retained independently; do not sum overlapping ethtool counters. Baseline `nic_delta` is empty. Negative deltas indicate reset/wrap and must not be interpreted as traffic.
 
 `--extra-metrics URL` adds raw per-sample scrapes for offload timings. Every probe error is printed and recorded. Dry-run exits nonzero on telemetry errors; generation results retain errors so missing telemetry cannot silently look healthy. Run summaries retain raw observations instead of inventing peaks between samples.
 
 ## Local checks
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 python3 -m unittest discover -s offload/bench -p 'test_*.py'
 python3 -m mypy --strict offload/bench/
 python3 -m ruff check offload/bench/
@@ -59,4 +59,4 @@ Tests mock transport and telemetry. They check simultaneous reasoning/content pa
 
 Use `R = (1 + E[A]) / C` for steady B1: accepted draft tokens A exclude the correction/bonus, and C is complete
 round time. Actual committed counts govern clipped/terminal/mixed rounds. SSE p50 remains a delivery metric,
-not an engine/GPU timer. See [repo metric and paper-unit audit](../evidence/THROUGHPUT.md).
+not an engine/GPU timer. See repo metric and paper-unit audit (not published).

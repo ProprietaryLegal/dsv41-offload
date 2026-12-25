@@ -35,7 +35,7 @@ def test_post_window_dry_run_has_only_x86host_commands_and_current_pilot_contrac
     assert 'amendment-6ab-source-prompt-bootstrap-v2' in commands
     assert 'G2-reference-top20-tail-fixed-K2-amend6ab-v2' in commands
     assert 'flock -n 9' in commands and 'timeout 840' in commands
-    for forbidden in ('GPU-c4e7a371', 'GPU-7744b44b', 'prod_window.sh', 'systemctl', 'http://', 'pilot arm'):
+    for forbidden in ('GPU-00000002', 'GPU-00000001', 'prod_window.sh', 'systemctl', 'http://', 'pilot arm'):
         assert forbidden not in commands
 
 

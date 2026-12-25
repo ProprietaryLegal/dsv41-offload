@@ -1,6 +1,6 @@
 """Fused Triton kernels (fused.py) against the plain torch ops (ops.py) they replace. GPU required.
 
-Run on x86host: CUDA_VISIBLE_DEVICES=GPU-c4e7a371-... python -m pytest -q worker/tests/test_fused.py
+Run on x86host: CUDA_VISIBLE_DEVICES=GPU-00000002-... python -m pytest -q worker/tests/test_fused.py
 """
 
 import pytest

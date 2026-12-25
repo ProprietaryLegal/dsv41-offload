@@ -24,7 +24,7 @@ from .decode_smoke import checked_spec, window_gate
 from .replay_window import CAMPAIGN, IMAGE, LiveIO, gauges, require
 from .smoke_prepare import PRIVATE
 
-COORDINATOR = 'Deepseek/coordinator'
+COORDINATOR = 'window/coordinator'
 RANKS = ('sparkhead', 'sparkworker-wired')
 FILES = ('capture/speculator_replay.py', 'capture/decode_capture.py', 'spark/remote_dspark/speculator.py')
 RESTORE = 'bash /opt/dsv41/campaigns/DSV41-OFFLOAD/W8/restore.sh'

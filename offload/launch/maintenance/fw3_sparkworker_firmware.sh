@@ -98,7 +98,7 @@ PY
     q "REBOOT issued; waiting up to 45 min for a new boot (the capsule may reboot more than once; never power it off)"
     sleep 60; deadline=$((SECONDS + 2640))
     until b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ -n "$b" ] && [ "$b" != "$old" ] || [ $SECONDS -ge $deadline ]; do sleep 30; done
-    b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ "$b" != "$old" ] || die "sparkworker not back on a NEW boot after 45 min: ask NDM to look at it (power LED); do NOT power-cycle during a firmware flash"
+    b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ "$b" != "$old" ] || die "sparkworker not back on a NEW boot after 45 min: ask the owner to look at it (power LED); do NOT power-cycle during a firmware flash"
     # stable: the same boot for 3 minutes (a capsule that reboots again would change it)
     sleep 180; [ "$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null)" = "$b" ] || die "sparkworker rebooted again within 3 min; rerun reboot's wait by hand before post"
     r 'tmux has-session -t dsv41-hold 2>/dev/null || tmux new-session -d -s dsv41-hold "exec -a \"vllm serve [DSV41-OFFLOAD hold]\" sleep 86400"'

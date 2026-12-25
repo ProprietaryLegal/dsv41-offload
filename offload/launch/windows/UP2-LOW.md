@@ -25,7 +25,7 @@ isolated stable short greedy check, needles and provenance are correctness gates
 
 ## Preparation and exact coordinator commands
 
-Only Deepseek / coordinator executes. Independently review/integrate the lane,
+Only the coordinator executes. Independently review/integrate the lane,
 then stage the identical reviewed checkout to sparkhead's `~/dsv41-deploy-offload`.
 Source/config hashes and the full expected experiment commit must agree; a dirty
 local or remote tracked tree refuses. Source input drift requires owner review and a new
@@ -38,7 +38,7 @@ X86host is read only throughout; its worker/GPU units/clocks are never changed.
 First, on Controller CPU in the reviewed integration checkout:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
 bash offload/launch/windows/up2_low.sh --dry-run
 ```
@@ -53,8 +53,8 @@ saved K1 rollback and no other producer. `--screen` is required on EVERY window.
 Omit the absent native directory and leave native wait at its default zero:
 
 ```bash
-source ~/.config/ndm/paths.sh
-export WINDOW_COORDINATOR=Deepseek/coordinator
+source ~/.config/dsv41/paths.sh
+export WINDOW_COORDINATOR=window/coordinator
 export UP2_REVIEWED_COMMIT=$(git rev-parse HEAD)
 export UP2_SCREEN_DIAG_OUT=/opt/dsv41/campaigns/DSV41-OFFLOAD/UP2-screen-diagnostic-$(date -u +%Y%m%dT%H%M%SZ)
 bash offload/launch/windows/up2_low.sh --execute --screen --phase diagnostics \
@@ -79,8 +79,8 @@ named restoration gates below. Reserve/open a NEW HOLD, keeping the identical
 reviewed source/config/worker and the actual diagnostic path from above:
 
 ```bash
-source ~/.config/ndm/paths.sh
-export WINDOW_COORDINATOR=Deepseek/coordinator
+source ~/.config/dsv41/paths.sh
+export WINDOW_COORDINATOR=window/coordinator
 bash offload/launch/windows/up2_low.sh --execute --screen --phase measured --contexts 300000 \
   --expected-experiment-commit "$UP2_REVIEWED_COMMIT" \
   --qualification "$UP2_SCREEN_DIAG_OUT" \
@@ -92,8 +92,8 @@ Reserve/open another NEW HOLD, retaining the same reviewed commit and diagnostic
 qualification; do not update either variable to a different source/run:
 
 ```bash
-source ~/.config/ndm/paths.sh
-export WINDOW_COORDINATOR=Deepseek/coordinator
+source ~/.config/dsv41/paths.sh
+export WINDOW_COORDINATOR=window/coordinator
 bash offload/launch/windows/up2_low.sh --execute --screen --phase measured --contexts 150000 \
   --expected-experiment-commit "$UP2_REVIEWED_COMMIT" \
   --qualification "$UP2_SCREEN_DIAG_OUT" \
@@ -130,8 +130,8 @@ target metadata, Engram shim/source/manifest/JIT/transport hashes, env and compl
 Diagnostic window, exact invocation from that reviewed checkout:
 
 ```bash
-source ~/.config/ndm/paths.sh
-export WINDOW_COORDINATOR=Deepseek/coordinator
+source ~/.config/dsv41/paths.sh
+export WINDOW_COORDINATOR=window/coordinator
 export UP2_REVIEWED_COMMIT=$(git rev-parse HEAD)
 export UP2_NATIVE_EVIDENCE=/opt/dsv41/campaigns/DSV41-OFFLOAD/UP2-native-qualification
 export UP2_DIAG_OUT=/opt/dsv41/campaigns/DSV41-OFFLOAD/UP2-low-diagnostic-$(date -u +%Y%m%dT%H%M%SZ)
@@ -156,8 +156,8 @@ on the exact same experiment source/config/worker. Keep UP2_DIAG_OUT pointing to
 the successful diagnostic run (not a guessed path):
 
 ```bash
-source ~/.config/ndm/paths.sh
-export WINDOW_COORDINATOR=Deepseek/coordinator
+source ~/.config/dsv41/paths.sh
+export WINDOW_COORDINATOR=window/coordinator
 bash offload/launch/windows/up2_low.sh --execute --phase measured \
   --expected-experiment-commit "$UP2_REVIEWED_COMMIT" \
   --qualification "$UP2_DIAG_OUT" \

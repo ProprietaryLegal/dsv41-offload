@@ -51,7 +51,7 @@ From the N5 worktree, launch long classification detached in tmux. For each
 `arm=native-hybrid-kx2` and `arm=native-packed`, execute:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=12 MKL_NUM_THREADS=12 PYTHONDONTWRITEBYTECODE=1
 export TMPDIR=/opt/dsv41/data/n5
 arm=native-hybrid-kx2
@@ -75,7 +75,7 @@ A traceback or missing output is not a gate verdict.
 Collectors (these overwrite their aggregate outputs):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=2
 "$HARNESS_PYTHON" -m offload.dspark.native.tools.n5.strict_summary \
   --campaign /opt/dsv41/campaigns/DSV41-OFFLOAD \

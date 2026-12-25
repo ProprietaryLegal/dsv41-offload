@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # CPU only. Writes on x86host stay inside the assigned private D2 tree.
 set -euo pipefail
-source "$HOME/.config/ndm/paths.sh"
+source "$HOME/.config/dsv41/paths.sh"
 umask 077
 repo=$(git rev-parse --show-toplevel)
 scratch=/opt/dsv41/campaigns/DSV41-OFFLOAD/scratch/D2-REPLAY-PREP

@@ -19,19 +19,19 @@ def engine() -> SimpleNamespace:
 
 
 @pytest.mark.parametrize('asynchronous', [False, True])
-@pytest.mark.parametrize('aux_priority,expected', [(5, ['ndm', 'd2', 'legal']),
-                                                  (20, ['ndm', 'legal', 'd2'])])
+@pytest.mark.parametrize('aux_priority,expected', [(5, ['owner', 'd2', 'legal']),
+                                                  (20, ['owner', 'legal', 'd2'])])
 def test_actual_waiting_admission_order(asynchronous: bool, aux_priority: int,
                                        expected: list[str]) -> None:
     e = engine()
     s = make_scheduler(e, asynchronous)
-    for rid, priority in [('d2', aux_priority), ('legal', 10), ('ndm', 0)]:
+    for rid, priority in [('d2', aux_priority), ('legal', 10), ('owner', 0)]:
         r = make_request(e, rid, 100, priority=priority)
         s.requests[rid] = r
         s.waiting.add_request(r)
     assert list(s.schedule().num_scheduled_tokens) == expected
     assert [(r.request_id, r.priority) for r in s.running] == [
-        (rid, {'ndm': 0, 'legal': 10, 'd2': aux_priority}[rid]) for rid in expected]
+        (rid, {'owner': 0, 'legal': 10, 'd2': aux_priority}[rid]) for rid in expected]
 
 
 @pytest.mark.parametrize('asynchronous', [False, True])

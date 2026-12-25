@@ -1,6 +1,6 @@
 """TP = 2 drafter (tp2.py) on the real checkpoint.
 
-One visible GPU (GPU-7744b44b): emulation (both ranks on the card), checked against the one-card model.py.
+One visible GPU (GPU-00000001): emulation (both ranks on the card), checked against the one-card model.py.
   * every shard's decoded weights are the full tensor's decoded weights bit for bit (EXL3 trellis decode of the head,
     wq_b, wo_b, shared and routed experts per stage; FP8 wo_a bytes / scales, sinks; Markov head rows and cached bias
     rows against the one-card model's cache)
@@ -211,7 +211,7 @@ def test_agreement_with_one_card(ck, emu, off):
 def test_pair_equals_emulation(ck):
     """The real worker (two cards, p2p.cu) and the emulation (both ranks on one card, torch combine) compute the same
     bits: same kernels per rank, and the collectives' combine is the same arithmetic. The emulation runs on card 1
-    (GPU-7744b44b): card 0 also hosts the live one-card worker during the pair window (< 14 GiB of ours there)."""
+    (GPU-00000001): card 0 also hosts the live one-card worker during the pair window (< 14 GiB of ours there)."""
     d0, d1 = torch.device("cuda", 0), torch.device("cuda", 1)
     real = TPDrafter(ck, [d0, d1], slots=8)
     inp, taps, toks = _windows(real)

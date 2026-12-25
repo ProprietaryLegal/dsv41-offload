@@ -30,8 +30,8 @@ K2_REF = 1.82
 TOL = 0.1
 BINDING_SPLIT = "dev"          # Amendment 7; other splits are information
 # cards this lane may use (each under its own flock ~/dsv41-offload/locks/gpu-<8 hex>.lock, <= 14 min per hold);
-# Historical G1 allocation; coordinator must recheck availability. Never c4e7a371 or 240876ad.
-GPU_ALLOWED = ("GPU-bc62df2a-59cf-9828-7d43-558d1355bab7", "GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc")
+# Historical G1 allocation; coordinator must recheck availability. Never 00000002 or 00000004.
+GPU_ALLOWED = ("GPU-00000003-0000-0000-0000-000000000000", "GPU-00000001-0000-0000-0000-000000000000")
 ROOT = "/opt/dsv41/x86host-data/dspark"
 
 
@@ -316,7 +316,7 @@ def coordinator_procedure(shards: Path, work: Path, live: Path, gpu: str = GPU_A
         raise ValueError("G1 GPU must be in GPU_ALLOWED")
     lock = f"$HOME/dsv41-offload/locks/gpu-{gpu[4:12]}.lock"
     python = "$HOME/dsv41-offload/o2/venv/bin/python"
-    setup = "set -euo pipefail\numask 077\nsource ~/.config/ndm/paths.sh\nexport PYTHONPATH=\"$PWD/offload/dspark:$PWD\"\n"
+    setup = "set -euo pipefail\numask 077\nsource ~/.config/dsv41/paths.sh\nexport PYTHONPATH=\"$PWD/offload/dspark:$PWD\"\n"
     holds: dict[str, str] = {}
     scores: dict[str, str] = {}
     for split in (BINDING_SPLIT, "heldout_legal", "heldout_general"):

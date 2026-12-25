@@ -13,7 +13,7 @@ client; D2 already aborts on foreign demand.
 CPU checks (from repository root):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.
 "$HARNESS_PYTHON" -m pytest -q -p no:cacheprovider \
   --basetemp=/opt/dsv41/campaigns/DSV41-OFFLOAD/scratch/SO2-BG-PREFILL/cpu \

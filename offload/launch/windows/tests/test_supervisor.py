@@ -14,7 +14,7 @@ FAKE_SSH = '''#!/usr/bin/env python3
 import os, sys, time
 mode = os.environ.get('FAKE_MODE', 'good')
 if 'nvidia-smi' in sys.argv[-1]:
-    uuids = ['GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93', 'GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc']
+    uuids = ['GPU-00000002-0000-0000-0000-000000000000', 'GPU-00000001-0000-0000-0000-000000000000']
     while True:
         for uuid in uuids:
             print('now, ' + uuid + ', 4000, 100, 40', flush=True)
@@ -44,8 +44,8 @@ class Supervisor(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertIn('owned-command', p.stdout)
             self.assertFalse((root / 'STOP').exists())
-            self.assertIn('GPU-c4e7a371', (root / 'trial.gpu-fake-x86host.log').read_text())
-            self.assertIn('GPU-7744b44b', (root / 'trial.gpu-fake-x86host.log').read_text())
+            self.assertIn('GPU-00000002', (root / 'trial.gpu-fake-x86host.log').read_text())
+            self.assertIn('GPU-00000001', (root / 'trial.gpu-fake-x86host.log').read_text())
             self.assertEqual(len(json.loads((root / 'swap-baseline.json').read_text())), 2)
 
     def test_low_or_closed_prevents_command_start(self) -> None:

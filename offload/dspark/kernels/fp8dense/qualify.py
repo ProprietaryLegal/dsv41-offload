@@ -50,7 +50,7 @@ def main()->None:
     p.add_argument('--stage',type=int,choices=(0,1,2),required=True)
     p.add_argument('--output',type=Path,required=True)
     args=p.parse_args()
-    if os.environ.get('KX_FP8DENSE_LOCKED')!='1' or os.environ.get('CUDA_VISIBLE_DEVICES')!='GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc':
+    if os.environ.get('KX_FP8DENSE_LOCKED')!='1' or os.environ.get('CUDA_VISIBLE_DEVICES')!='GPU-00000001-0000-0000-0000-000000000000':
         raise RuntimeError('use locked runner')
     require_lock()
     torch.set_num_threads(8)

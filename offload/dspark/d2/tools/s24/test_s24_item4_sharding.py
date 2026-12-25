@@ -241,12 +241,12 @@ def test_s24_service_cli_cannot_reach_the_evaluation_factory() -> None:
     assert ident["drafter_identity"] != ident["markov_identity"]
 
 
-PROD = ("GPU-c4e7a371", "GPU-7744b44b")
+PROD = ("GPU-00000002", "GPU-00000001")
 
 
 @pytest.mark.parametrize("visible", [",".join(PROD), PROD[0], "", "0,1",
-                                     "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7,GPU-240876ad-ea42-47de-1b8d-f6153810b7e1",
-                                     "GPU-240876ad-ea42-47de-1b8d-f6153810b7e1," + PROD[0]])
+                                     "GPU-00000003-0000-0000-0000-000000000000,GPU-00000004-0000-0000-0000-000000000000",
+                                     "GPU-00000004-0000-0000-0000-000000000000," + PROD[0]])
 def test_s24_two_solo_lease_refuses_everything_but_the_ordered_solo_pair(visible: str, monkeypatch: pytest.MonkeyPatch) -> None:
     from offload.dspark.d2.train.worker_eval_lease import require_evaluation_lease
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", visible)
@@ -255,7 +255,7 @@ def test_s24_two_solo_lease_refuses_everything_but_the_ordered_solo_pair(visible
         require_evaluation_lease(False)
 
 
-@pytest.mark.parametrize("visible", [",".join(PROD), PROD[1], "GPU-240876ad-ea42-47de-1b8d-f6153810b7e1,GPU-bc62df2a-59cf-9828-7d43-558d1355bab7"])
+@pytest.mark.parametrize("visible", [",".join(PROD), PROD[1], "GPU-00000004-0000-0000-0000-000000000000,GPU-00000003-0000-0000-0000-000000000000"])
 def test_s24_emulated_lease_refuses_production_and_multi_card(visible: str, monkeypatch: pytest.MonkeyPatch) -> None:
     from offload.dspark.d2.train.worker_eval_lease import require_evaluation_lease
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", visible)
@@ -264,7 +264,7 @@ def test_s24_emulated_lease_refuses_production_and_multi_card(visible: str, monk
         require_evaluation_lease(True)
 
 
-@pytest.mark.parametrize("gpu", ["GPU-c4e7a371-0000-0000-0000-000000000000", "GPU-7744b44b-0000-0000-0000-000000000000", "0"])
+@pytest.mark.parametrize("gpu", ["GPU-00000002-0000-0000-0000-000000000000", "GPU-00000001-0000-0000-0000-000000000000", "0"])
 def test_s24_launcher_refuses_production_pair_before_any_side_effect(gpu: str, tmp_path: Path) -> None:
     import subprocess
     script = Path(__file__).resolve().parents[2]/"train/run_pilot_locked.sh"

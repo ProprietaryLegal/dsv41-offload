@@ -11,7 +11,7 @@ Synthetic measured counts are in [cpu_results.json](cpu_results.json).
 Run from the repository root on Controller:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 "$HARNESS_PYTHON" -m pytest -q -s offload/dspark/probabilistic/tests
 "$HARNESS_PYTHON" -m mypy --strict --follow-imports=skip offload/dspark/probabilistic/reference.py
 "$HARNESS_PYTHON" -m ruff check offload/dspark/probabilistic

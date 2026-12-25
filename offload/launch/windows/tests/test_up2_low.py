@@ -418,7 +418,7 @@ class StartFake(low.Live):
             return json.dumps({'revision':'wrong' if self.fail == 'worker' else ck.WORKER,
                 'current':'/prod/fb68c52','cwd':'/prod/fb68c52/offload/dspark',
                 'cmd':['python','--tp','2','--max-model-len','1048576'],
-                'gpus':'GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93,GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc',
+                'gpus':'GPU-00000002-0000-0000-0000-000000000000,GPU-00000001-0000-0000-0000-000000000000',
                 'status':{'tp':2,'tp_comm_errors':0,'listeners':['10.202.28.1:18620'],
                     'time':datetime.datetime.now(datetime.timezone.utc).isoformat()}})
         if 'start_exp.sh' in command:
@@ -489,7 +489,7 @@ def test_owned_command_timeout_and_failure_stop(tmp_path: Path) -> None:
 
 def test_invalid_cli_and_conflicting_coordinator_print_restore(tmp_path: Path) -> None:
     for args,env in [(['--bad-option'],os.environ),(['--execute'],{**os.environ,
-        'WINDOW_COORDINATOR':'Deepseek/coordinator','D2_COORDINATOR':'other'})]:
+        'WINDOW_COORDINATOR':'window/coordinator','D2_COORDINATOR':'other'})]:
         result = subprocess.run([sys.executable,'-m','offload.launch.windows.up2_low',*args],
             text=True,capture_output=True,env=env,check=False)
         assert result.returncode != 0

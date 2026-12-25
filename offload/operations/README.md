@@ -18,7 +18,7 @@ shared EXL3 K6 head**; it does not claim every tensor is official BF16.
 From Controller (no GPU/import of torch, no Spark HTTP, no remote writes):
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 CUDA_VISIBLE_DEVICES='' python3 offload/operations/live_profile.py --live
 # Save aggregate output only under the campaign directory if a receipt is needed.
 python3 offload/operations/live_profile.py --snapshot /path/to/saved-output.json
@@ -60,7 +60,7 @@ no new model requests or performance benchmarks were run by OPS1.
 
 | Item | Disposition | Evidence / remaining gate |
 |---|---|---|
-| Async process isolation / recovery | Promoted; preserve | W5 in [COMPARISON](../results/COMPARISON.md); R3/S12 reports in campaign directory. No replay of solved fixes |
+| Async process isolation / recovery | Promoted; preserve | W5 in COMPARISON (not published); R3/S12 reports in campaign directory. No replay of solved fixes |
 | TP2 production worker | Promoted 20:21Z; separately attributable to K1 | Campaign `LANES.md` 20:21 entry; W6-prod records; live unit active/current fb68c52 |
 | K1 at 327680 | Promoted 21:19Z; source record not yet committed on sparkhead | Campaign K1-production start/post logs and S18/S22; live cap 327680, pool 2502600, bytes/rank 6442450944, seqs 4, batch 4096 |
 | K1 at 524288 | HOLD | S18 final: cold prefill +35%; valid correctness does not waive speed gate. PF1-R2/coordinator own explanation and new qualification |
@@ -96,7 +96,7 @@ and rollback authority even after committing. Git commit/tag do not change
 those file bytes. If any precheck differs, inspect; do not overwrite/restage.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd ~/dsv41-deploy
 set -euo pipefail
 test "$(git branch --show-current)" = main
@@ -199,7 +199,7 @@ git restore --source=prod-d-20261023 -- dsv41.env start.sh serve.sh
 
 Use the reviewed one-card worker rollback above to match historical D's worker
 identity. Current safety-hardened runtime code remains; this command restores
-configuration files only. Confirm sync mode, KV1604926/max327680 and local-law
+configuration files only. Confirm sync mode, KV1604926/max327680 and the drafting client
 contract. Inspect the diff before restart; preserve any unrelated configuration
 change rather than overwriting it blindly.
 

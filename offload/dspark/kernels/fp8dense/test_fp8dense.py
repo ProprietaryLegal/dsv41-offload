@@ -20,7 +20,7 @@ def test_admission_refuses_bad_domain(bad:str)->None:
 
 def require_gpu()->torch.device:
     if os.environ.get('KX_FP8DENSE_LOCKED')!='1': pytest.skip('GPU tests require locked runner')
-    if os.environ.get('CUDA_VISIBLE_DEVICES')!='GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc':
+    if os.environ.get('CUDA_VISIBLE_DEVICES')!='GPU-00000001-0000-0000-0000-000000000000':
         raise RuntimeError('wrong GPU pin')
     require_lock()
     return torch.device('cuda:0')

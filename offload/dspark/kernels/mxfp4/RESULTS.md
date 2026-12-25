@@ -39,7 +39,7 @@ combination remain explicit in API.md.
 
 ## Timing boundary and conditions
 
-2026-10-23, x86host development GPU7744b44b-8a13-b06d-a67e-f958fd74b8fc, exclusively
+2026-10-23, x86host development GPU00000001-0000-0000-0000-000000000000, exclusively
 locked, one visible SM86 RTX3090, owner325W unchanged. PyTorch2.10.0+cu126,
 Triton 3.6.0, nvcc12.6.85, explicit sm86, no fast-math/FMA contraction. Seven
 CUDA-event graph samples, 20 pipeline iterations per sample, three warmups.

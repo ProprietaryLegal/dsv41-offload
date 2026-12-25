@@ -41,7 +41,7 @@ Stale:
   start.sh"] and `diff_sha256` e7ef68d6…, but production is now the clean 21bed31. Also stale: `pending_record`
   (`PREPARED_NOT_RUN`) and `rollback_refs`, which lacks `prod-k1-327-20261023`. Fixed by the patch.
 - Wording in `offload/operations/README.md:67` ("Sparkhead source record/tag: Prepared, not run") and the
-  procedure at `:114-124`: done since 2026-10-24. K1-524288 is "HOLD" there; NDM closed 524K on 2026-10-26 and
+  procedure at `:114-124`: done since 2026-10-24. K1-524288 is "HOLD" there; the owner closed 524K on 2026-10-26 and
   reopened it only for the bounded PF2-LOWKV experiment. HOLD remains the right checker state (not production).
   Docs only, no behaviour change.
 
@@ -100,7 +100,7 @@ drift again.
    `git status --porcelain` empty; tag `prod-k1-327-20261023` present; host `python3 -c 'import sys;
    assert sys.version_info >= (3, 10)'` (warmup.py uses `X | None` at runtime).
 3. Copy `offload/audit/ops1/warmup-onto-21bed31.patch` (sha256
-   `c643b2c1269995007b3adee9b9c5030f26992bd4957f0c739f5241ecad14a61e`; equal to `git diff 21bed31 159b5a1 --
+   `409d6f5de091ba8e876c0fadf4970a485a47729eb825819f089593a03126a4eb`; but for one name equal to `git diff 21bed31 159b5a1 --
    offload/launch/{warmup.py,warmup_serve.sh,OPERATIONS.md,tests/test_warmup.py}`) to sparkhead, then:
    ```bash
    cd ~/dsv41-deploy && git apply --check ~/warmup-onto-21bed31.patch && git apply ~/warmup-onto-21bed31.patch

@@ -36,7 +36,7 @@ direction is exercised with an explicitly reported auxiliary MSE; distillation l
 top20+tail objective. Agreement uses identical private inputs/seeds/targets with **no optimizer updates** on captures.
 The current agreement runner evaluates B1; larger training batches are not qualified by those receipts.
 
-Sustained synthetic measurements on GPU-240876ad at unchanged 225 W: B256/chunk8192 with reusable frozen main
+Sustained synthetic measurements on GPU-00000004 at unchanged 225 W: B256/chunk8192 with reusable frozen main
 projection, **204.02 blocks/s** over 200 measured steps, **19.66 GB reserved**; uncached B128/chunk8192,
 **177.32 blocks/s**, **18.14 GB reserved**, also 200 steps. Five warmup steps are excluded. These project 3.27 and
 3.76 compute-hours respectively for 2.4M blocks; dataset I/O and adaptation quality are unmeasured. B384's earlier
@@ -51,7 +51,7 @@ cache scales as batch*5*vocab*4 bytes; it replaces the larger chunk autograd/sli
 On an immutable X86host snapshot, reproduce the sustained measurement under the existing lease supervisor:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export D2_TRAIN_ROOT=$HOME/dsv41-offload/d2/perf/final-v2
 bash "$D2_TRAIN_ROOT/repo/offload/dspark/d2/train/run_locked.sh" reproduce-b256 \
   -m offload.dspark.d2.train.benchmark --ckpt /opt/dsv41/x86host-data/native-1017 \
@@ -98,7 +98,7 @@ The D2 interface test reads D2-DATA's `shards.py` via `D2_DATA_READER`. These in
 sources are absent; they are never silently skipped.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 OMP_NUM_THREADS=2 "$HARNESS_PYTHON" -m pytest -q offload/dspark/d2/train/tests
 "$HARNESS_PYTHON" -m mypy --strict --explicit-package-bases --follow-imports=silent \
   offload/dspark/d2/train offload/dspark/spark/tools/identity.py
@@ -114,10 +114,10 @@ snapshot via `--n1-repo`; no worker or service is started.
 
 Coordinator reassignment 2026-10-23 ~14:05Z supersedes the brief's original shared-card rules.
 `run_locked.sh NAME -m ...` runs from detached tmux, pins exactly
-`GPU-240876ad-ea42-47de-1b8d-f6153810b7e1` on **X86host**, and acquires
-`~/dsv41-offload/locks/gpu-240876ad.lock`. The card is dedicated to D2-TRAIN, with no 14-minute limit and no
+`GPU-00000004-0000-0000-0000-000000000000` on **X86host**, and acquires
+`~/dsv41-offload/locks/gpu-00000004.lock`. The card is dedicated to D2-TRAIN, with no 14-minute limit and no
 TRAIN_OK requirement. Release it when idle. Its coordinator-set cap is **225 W**; never change power or clocks.
-Never run D2 work on 7744b44b (production) or c4e7a371. Amendment-3 pilot work may also use bc62df2a under its own nonblocking lock through `run_pilot_locked.sh`. Old-card measurements are historical.
+Never run D2 work on 00000001 (production) or 00000002. Amendment-3 pilot work may also use 00000003 under its own nonblocking lock through `run_pilot_locked.sh`. Old-card measurements are historical.
 
 All jobs use the supervisor and validate the inherited exclusive lock. It requires the existing
 `dsv41-powerlog` session and records this card's clocks/power/temperature every 5 s. On TERM/INT, missing logger,

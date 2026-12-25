@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # FW1 (coordinator only, 2026-10-26): sparkhead (rank 0, DGX Spark Founders Edition) to NVIDIA's October 2026 release
-# (DGX OS 7.6.0, kernel 7.0.0-1019-nvidia, driver 580.178.04, UEFI/EC/PD/SoC firmware via fwupd). NDM: "Yes to firmware
-# update". sparkworker (ASUS GX10, partner system) is NOT updated. Runbook: documents/plans/2026-10-26-fw1-sparkhead-update.md.
+# (DGX OS 7.6.0, kernel 7.0.0-1019-nvidia, driver 580.178.04, UEFI/EC/PD/SoC firmware via fwupd). The owner approved
+# the update. sparkworker (ASUS GX10, partner system) is NOT updated. Runbook: documents/plans/2026-10-26-fw1-sparkhead-update.md.
 # Run on Controller, one step at a time, in order; every step stops at its first failed gate:
 #   fw1_sparkhead.sh pre        production serving: inventory, /etc backup, repacked rollback debs, upgrade simulation
 #   fw1_sparkhead.sh open       window.sh open (drain, HOLD, placeholders) then stop.sh (both ranks)
@@ -64,7 +64,7 @@ case "${1:-}" in
     [ -e "$D/pre.done" ] || die "run pre first"; done_guard
     bc=$(ssh -o BatchMode=yes x86host 'bash ~/dsv41-offload/prod_window.sh check' 2>&1 | tail -2) || true; echo "$bc" >> "$LOG"
     grep -q "PRODUCTION HOLD OK" <<< "$bc" || die "x86host is not in PRODUCTION HOLD OK; fix that before taking production down"
-    r 'cd ~/dsv41-deploy && offload/launch/window.sh open "FW1 sparkhead firmware + DGX OS 7.6 / kernel 7.0 update (NDM yes 2026-10-26)"' | tee -a "$LOG" || die "window.sh open refused"
+    r 'cd ~/dsv41-deploy && offload/launch/window.sh open "FW1 sparkhead firmware + DGX OS 7.6 / kernel 7.0 update (approved by the owner, 2026-10-26)"' | tee -a "$LOG" || die "window.sh open refused"
     r 'cd ~/dsv41-deploy && ./stop.sh </dev/null' >> "$LOG" 2>&1 || die "stop.sh failed"
     for n in spark sparkworker; do
       out=$(r "ssh -o BatchMode=yes $n 'docker ps --format {{.Names}} | grep -c dsv41 || true'"); [ "$out" = 0 ] || die "$n still runs a dsv41 container"
@@ -103,7 +103,7 @@ case "${1:-}" in
     q "REBOOT issued; waiting up to 45 min for a new boot (firmware capsules may reboot more than once; never power it off)"
     sleep 60; deadline=$((SECONDS + 2640))
     until b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ -n "$b" ] && [ "$b" != "$old" ] || [ $SECONDS -ge $deadline ]; do sleep 30; done
-    b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ "$b" != "$old" ] || die "sparkhead not back on a NEW boot after 45 min (same boot = the reboot never happened): ask NDM to look at it (power LED, display); do NOT power-cycle during a firmware flash"
+    b=$(r cat /proc/sys/kernel/random/boot_id 2>/dev/null) && [ "$b" != "$old" ] || die "sparkhead not back on a NEW boot after 45 min (same boot = the reboot never happened): ask the owner to look at it (power LED, display); do NOT power-cycle during a firmware flash"
     r 'tmux has-session -t dsv41-hold 2>/dev/null || tmux new-session -d -s dsv41-hold "exec -a \"vllm serve [DSV41-OFFLOAD hold]\" sleep 86400"'
     r 'test -f ~/dsv41-deploy/HOLD' || die "HOLD file missing after reboot"
     q "REBOOT DONE: sparkhead back on a new boot; hold placeholder re-created" ; touch "$D/reboot.done" ;;

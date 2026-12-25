@@ -1,6 +1,6 @@
 # PF2-LOWKV coordinator sheet: 524,288 at a smaller KV reservation (H 6 GiB vs L 3 GiB), one HOLD
 
-**For:** coordinator Deepseek / coordinator only. The lane wrote this sheet and has never run any step of it.
+**For:** the coordinator only. The lane wrote this sheet and has never run any step of it.
 
 **Background:**
 
@@ -12,7 +12,7 @@
 
 - after FW1 and FW2 (both Sparks DGX OS 7.6 / kernel 7.0.0-1019-nvidia / driver 580.178.04 since 2026-10-26 16:44Z);
 - after the post-FW1 SP1 rerun, which gives the same-platform 327K reference;
-- and, if NDM sets it, after sparkhead's 0.5 GB display carveout.
+- and, if the owner sets it, after sparkhead's 0.5 GB display carveout.
 
 **Production impact:**
 
@@ -41,7 +41,7 @@
 ## 3. Exact commands (Controller, reviewed clean checkout)
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 cd <reviewed checkout>                  # HEAD = the reviewed commit (e.g. a pinned PF2-W/checkout-<commit>); no tracked changes
 C=$(git rev-parse HEAD)
 OUT=/opt/dsv41/campaigns/DSV41-OFFLOAD/PF2-W-$(date -u +%Y%m%dT%H%M%SZ)
@@ -55,7 +55,7 @@ bash offload/launch/windows/pf2_precheck.sh "$C" $P --out "$OUT" --reference "$R
 bash offload/launch/windows/pf2_window.sh --dry-run
 
 # 3c. the window. Add --stage-bundle if 3a said "run with --stage-bundle"
-WINDOW_COORDINATOR=Deepseek/coordinator bash offload/launch/windows/pf2_window.sh --execute \
+WINDOW_COORDINATOR=window/coordinator bash offload/launch/windows/pf2_window.sh --execute \
   --out "$OUT" --expected-experiment-commit "$C" $P
 
 # 3d. analysis (CPU, Controller; after the window, production already restored)
@@ -130,7 +130,7 @@ restore runs; signals are ignored inside it.
 
 | `reading.verdict` | meaning | next |
 |---|---|---|
-| HEADROOM_IMPLICATED | every L start fast, ≥ 1 H start slow | Report to NDM. A 524K-LOW profile becomes a candidate: `PROMOTION.md` G1–G9 in its own window, on NDM's word. The dispatch diff names what changed in sparkworker's MoE kernels |
+| HEADROOM_IMPLICATED | every L start fast, ≥ 1 H start slow | Report to the owner. A 524K-LOW profile becomes a candidate: `PROMOTION.md` G1–G9 in its own window, on the owner's word. The dispatch diff names what changed in sparkworker's MoE kernels |
 | NO_CAUSE_SHOWN | every start fast | The slow state did not appear (as in CW/MATCH). L stays a candidate; no cause is shown. Do not promote on this alone |
 | NOT_HEADROOM | an L start was slow | Headroom does not prevent the slow state. Use the fast-vs-slow dispatch diff and the compaction/PSI deltas to choose the next lead; L is not a fix |
 | AMBIGUOUS | a request between 1.12× and 1.20×, or a mixed start | No reading. Report the numbers |

@@ -85,7 +85,7 @@ def collect(log: Path) -> dict[str, object]:
         same_shape.append(dict(batch=batch, comparisons=len(selected_p), ids_exact=sum(p['ids_exact'] for p in selected_p),
                                confidence_max_abs=max(p['confidence_max_abs'] for p in selected_p)))
     return dict(label='MEASURED', arm=receipt['arm'], log_sha256=hashlib.sha256(log.read_bytes()).hexdigest(),
-                mode='both TP2 ranks on bc62df2a, unchanged 225 W, flock -n, no physical pair',
+                mode='both TP2 ranks on 00000003, unchanged 225 W, flock -n, no physical pair',
                 graph_checks=receipt['graph_checks'], graph_exact=receipt['graph_exact'],
                 prefix_checks=receipt['prefix_checks'], prefix_exact=receipt['prefix_exact'],
                 window_checks=receipt['window_checks'], window_exact=receipt['window_exact'],

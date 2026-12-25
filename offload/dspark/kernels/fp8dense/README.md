@@ -1,4 +1,4 @@
-Status 2026-10-23: Numerical checks delivered; M20/M128 main_proj performance target unmet. Keep BF16 main_proj baseline; native whole-arm gates still apply. See [live roadmap](../../../../documents/plans/roadmap.md) and [measured record](../../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Numerical checks delivered; M20/M128 main_proj performance target unmet. Keep BF16 main_proj baseline; native whole-arm gates still apply. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Native FP8 dense kernels (KX-FP8DENSE)
 
@@ -31,13 +31,13 @@ Build uses the existing torch extension environment with explicit sm_86.
 Offline execution on x86host only:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export KX_FP8DENSE_ROOT=$HOME/dsv41-offload/kx-fp8dense/repo
 "$KX_FP8DENSE_ROOT/offload/dspark/kernels/fp8dense/run_locked.sh" \
   -m offload.dspark.kernels.fp8dense.screen --output /tmp/fp8-screen.json
 ```
 
-The runner pins GPU-7744b44b, acquires its exclusive flock, and bounds work
+The runner pins GPU-00000001, acquires its exclusive flock, and bounds work
 to 830 seconds plus <=5 seconds teardown. Release between sub-items.
 Recorded timing includes the linear/reduction, excludes activation QDQ,
 prepack/load and model/network/collectives; no engine speedup is implied.
@@ -63,7 +63,7 @@ Final focused suite: 19 passed. Full native domain census: 25 tensors,
 564,658,176 values, 1,679 present pairs, E8M0 115..121, all exact BF16.
 
 Selected register timings below are median across stages/rank cuts, us,
-locked GPU-7744b44b, unchanged 325 W cap, clock settling + CUDA graphs:
+locked GPU-00000001, unchanged 325 W cap, clock settling + CUDA graphs:
 
 |Shape|M5|M20|
 |---|---:|---:|

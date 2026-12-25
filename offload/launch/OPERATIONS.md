@@ -54,7 +54,7 @@ the warm-up cannot reach K1's 600 s start guard.
 
 Before every wave, both request gauges must exist and be zero, otherwise the
 helper refuses. This is an additional guard, not a producer lock or a
-preemption guarantee. Coordinator must keep D2/local-law and other producers
+preemption guarantee. Coordinator must keep D2, the drafting client and all other producers
 paused behind HOLD throughout startup and warm-up. An already submitted wave
 has a bounded token budget; no later wave starts if other work remains.
 The main caller preserves its existing WARN-on-failure behavior, so inspect

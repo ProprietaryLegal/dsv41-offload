@@ -117,7 +117,7 @@ class RealK1(s31.Fake):
         capture_sha = render.strip().splitlines()[-1].split('=')[1]
         review = self.t/'review.json'
         review.write_text(json.dumps({'schema': 'd2.decode-apply-review.v1', 'approved': True,
-            'coordinator': 'Deepseek/coordinator', 'source': s31.SRC, 'base_commit': K1_COMMIT,
+            'coordinator': 'window/coordinator', 'source': s31.SRC, 'base_commit': K1_COMMIT,
             'base_env_sha256': BASE_ENV, 'capture_env_sha256': capture_sha}))
         subprocess.run([s31.SYSPY, '-m', 'offload.dspark.d2.decode_apply', '--root', str(root), '--source', s31.SRC,
                         '--run', s31.RUN, '--apply', '--review', str(review)], cwd=cwd, check=True)

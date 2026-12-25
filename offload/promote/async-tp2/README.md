@@ -1,8 +1,8 @@
-Status 2026-10-23: Async process proxy promoted in W5 (main 3c1dc6b / prod-async-20261023); TP2 worker promotion remains pending under the evening plan. Original package instructions below retain their baseline. See [live roadmap](../../../documents/plans/roadmap.md) and [measured record](../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: Async process proxy promoted in W5 (main 3c1dc6b / prod-async-20261023); TP2 worker promotion remains pending under the evening plan. Original package instructions below retain their baseline. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # Promotion package: TP2 worker + async rounds through the process proxy (R3-PROMOTE, 2026-10-23)
 
-**Partially applied:** the async process proxy is in production since Window 5, main 3c1dc6b, tag `prod-async-20261023`. The TP2 production-worker switch is still pending in the evening plan. See [Window 5 production record](../../results/COMPARISON.md#production-switch-async-on-the-one-card-worker-13491358z).
+**Partially applied:** the async process proxy is in production since Window 5, main 3c1dc6b, tag `prod-async-20261023`. The TP2 production-worker switch is still pending in the evening plan. See Window 5 production record (not published).
 
 **Historical package baseline:** this package was originally written against main 6aa71ca before S12 review and Window 5. The original application/rehearsal steps below describe that baseline; do not reapply the async patches blindly to current main. TP2 promotion follows the current reviewed coordinator switch and retains separate attribution from K1.
 
@@ -18,21 +18,21 @@ fallback, P-3 stall detection, P-4 respawn, P-6 shutdown); evidence in R3-PROMOT
 | `dsv41.env` OFFLOAD_DSPARK_ENV | configuration D, synchronous rounds | the same + `ASYNC=1 ASYNC_PROXY=process ASYNC_SPIN_US=50 ASYNC_NAP_US=20 ASYNC_RESPAWNS=3 ASYNC_RESPAWN_RESET_S=3600` (all `VLLM_DSPARK_REMOTE_` prefixed); the sync line stays, commented, as the rollback (`dsv41.env.patch`) |
 | `start.sh` | — | one warm-up request after the serve answers, when ASYNC=1 (`start.sh.patch`, `offload/launch/warmup_serve.sh`) |
 | remote_dspark package (staged by `stage_overlay.sh` from the checkout) | 6aa71ca's | the merged R3 package |
-| x86host worker | `dsv41-dspark-worker` (one card, GPU-c4e7a371), `current -> d275f6b` | `dsv41-dspark-worker-tp2-prod` (pair c4e7a371 + 7744b44b), `current -> <merged commit>`, prebuilt p2p (`p2p-prebuilt.txt`) |
-| x86host GPU ownership | 7744b44b = development card (lanes by flock), pair windows by `pair_window.sh` | 7744b44b = production rank 1: the TP2 unit's own worker process holds both GPU locks (`worker/run/gpu_locked.sh`); `pair_window.sh` refuses; lanes only in `prod_window.sh` training / pair windows (plan `documents/plans/2026-10-23-dual3090-plan.md` §"GPU ownership after the TP2 promotion") |
+| x86host worker | `dsv41-dspark-worker` (one card, GPU-00000002), `current -> d275f6b` | `dsv41-dspark-worker-tp2-prod` (pair 00000002 + 00000001), `current -> <merged commit>`, prebuilt p2p (`p2p-prebuilt.txt`) |
+| x86host GPU ownership | 00000001 = development card (lanes by flock), pair windows by `pair_window.sh` | 00000001 = production rank 1: the TP2 unit's own worker process holds both GPU locks (`worker/run/gpu_locked.sh`); `pair_window.sh` refuses; lanes only in `prod_window.sh` training / pair windows (plan `documents/plans/2026-10-23-dual3090-plan.md` §"GPU ownership after the TP2 promotion") |
 | unchanged | model, image, KV 6 GiB/rank, Engram (B), CUDA_MODULE_LOADING lazy, hostflag.c (sha256 10490b58…, aarch64 pin 0ada6aee…), Spark libofl pin 4daef6c2…, x86host libofl pin 9f11b6e8…, venv `~/dsv41-offload/o2/venv` (same torch 2.10.0+cu126 and exllamav3 ext hashes as lane E's measured venv) | |
 
 The patches apply cleanly to main 6aa71ca (`git apply --check`, checked 2026-10-23).
 
-GPU ownership after promotion (S12 F1). GPU-7744b44b leaves the development pool. Lanes get it only in coordinator
+GPU ownership after promotion (S12 F1). GPU-00000001 leaves the development pool. Lanes get it only in coordinator
 training or pair windows (`offload/launch/prod_window.sh`). The protocol is in `documents/plans/2026-10-23-dual3090-plan.md`
 §"GPU ownership after the TP2 promotion", with the swap commands both ways and their checks.
 - The hold is the production unit's own worker process. Its ExecStart runs `worker/run/gpu_locked.sh`, which takes
-  `flock -n` on `gpu-c4e7a371.lock` and `gpu-7744b44b.lock` and then execs the worker. The hold is never a tmux
+  `flock -n` on `gpu-00000002.lock` and `gpu-00000001.lock` and then execs the worker. The hold is never a tmux
   session or a deleted lock file.
 - `pair_window.sh` refuses open, hand, hold and close while the TP2 production unit is enabled or running.
 - R3's first version of this README said `pair_window.sh close` "restarts the one-card unit". That was wrong (S12 N3):
-  it stopped at the c4e7a371-in-use check after dropping the hold. It now refuses.
+  it stopped at the 00000002-in-use check after dropping the hold. It now refuses.
 
 ## Window 5 (GB10, supervised, before promotion)
 
@@ -158,7 +158,7 @@ K()  { docker exec dsv41-serve kill -"$1" "$2" || docker exec dsv41-serve python
     - Then the post-rollback checks below ("After a rollback"), on :8001.
 12. **For the production window, not window 5** (S12 12, after F1): production step 5 runs
     `prod_window.sh check`. It must print `PRODUCTION HOLD OK`:
-    - `flock -n ~/dsv41-offload/locks/gpu-7744b44b.lock true` fails;
+    - `flock -n ~/dsv41-offload/locks/gpu-00000001.lock true` fails;
     - `pair_window.sh open X` refuses;
     - `systemctl --user is-enabled` shows `dsv41-dspark-worker` disabled and the TP2 production unit enabled.
 
@@ -217,7 +217,7 @@ sha256sum offload/launch/pair_window.sh offload/launch/prod_window.sh
 # x86host: the same two sums (a stale ~/dsv41-offload/pair_window.sh has no post-promotion guard)
 sha256sum ~/dsv41-offload/pair_window.sh ~/dsv41-offload/prod_window.sh
 ```
-Tell every lane that uses GPU-7744b44b (N2, N3, D2-DATA, D2-TRAIN, reviewers) before the window. From production step 3
+Tell every lane that uses GPU-00000001 (N2, N3, D2-DATA, D2-TRAIN, reviewers) before the window. From production step 3
 on, the card is production rank 1:
 - stop GPU work on it before step 2;
 - afterwards use it only inside a training or pair window that names the lane, with `flock -n` (plan §"GPU ownership
@@ -226,18 +226,18 @@ on, the card is production rank 1:
 ## The production window (about 10 min of serve downtime)
 
 1. sparkhead: `cd ~/dsv41-deploy-offload && offload/launch/window.sh open "promote D-async + TP2"`.
-2. x86host, pair window (`offload/launch/pair_window.sh open coordinator hold`; nothing else on GPU-7744b44b). Qualify
+2. x86host, pair window (`offload/launch/pair_window.sh open coordinator hold`; nothing else on GPU-00000001). Qualify
    the promoted p2p binary on the pair, with the prebuilt path the unit uses:
    ```
    cd ~/dsv41-offload/prod/dspark-worker/<commit>/offload/dspark
-   CUDA_VISIBLE_DEVICES=GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93,GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc \
+   CUDA_VISIBLE_DEVICES=GPU-00000002-0000-0000-0000-000000000000,GPU-00000001-0000-0000-0000-000000000000 \
    DSPARK_P2P_PREBUILT=$HOME/dsv41-offload/prod/dspark-worker/p2p \
      ~/dsv41-offload/o2/venv/bin/python -m pytest -q -s worker/tests/test_p2p.py "worker/tests/test_tp2.py::test_pair_equals_emulation"
    ```
    (the one-card worker is stopped by the pair window; this is lane E's pair suite step 1 against the pinned build).
 3. x86host: hand both cards from the pair window to the TP2 production unit.
    - **The hold.** The unit's worker holds both GPU locks itself, for its whole life. `worker/run/gpu_locked.sh` takes
-     `flock -n` on `gpu-c4e7a371.lock` and `gpu-7744b44b.lock`, then execs the worker. Because the unit is enabled,
+     `flock -n` on `gpu-00000002.lock` and `gpu-00000001.lock`, then execs the worker. Because the unit is enabled,
      this happens from boot too. No tmux session and no lock-file change is involved.
    - **Lanes cannot share the cards.** While the worker runs, a lane's flock on either card fails. If a lane holds a
      lock, the worker refuses to start: the worker log gets `gpu_locked: ... is held by another process ... refusing`,
@@ -260,7 +260,7 @@ on, the card is production rank 1:
      `systemctl --user start dsv41-dspark-worker`. `Conflicts=` ends the TP2 unit's retry loop, and the Spark drafts
      again within seconds. Then fix the cause, or roll back (below). The TP2 unit stays enabled, so a later
      `prod_window.sh close` (or a reboot) brings TP2 back.
-   - From here GPU-7744b44b is production rank 1. Never run `pair_window.sh close` after promotion: it refuses, and
+   - From here GPU-00000001 is production rank 1. Never run `pair_window.sh close` after promotion: it refuses, and
      `prod_window.sh` replaces it.
 4. sparkhead: `cd ~/dsv41-deploy && ./stop.sh && ./start.sh` (stages the R3 package and the hostflag pin; lazy
    start about 6 min; the last start.sh line is `warm-up request: N s (prompt_tokens:... completion_tokens:32)`).
@@ -273,7 +273,7 @@ on, the card is production rank 1:
      rule in Window 5). Then on x86host, `bash ~/dsv41-offload/prod_window.sh check` must print `PRODUCTION HOLD OK`. Each line:
    - `systemctl --user is-enabled`: `dsv41-dspark-worker` disabled, `dsv41-dspark-worker-tp2-prod` enabled; the TP2
      unit active, the one-card unit inactive;
-   - `flock -n ~/dsv41-offload/locks/gpu-7744b44b.lock true` FAILS, and the same for c4e7a371. The TP2 unit's main
+   - `flock -n ~/dsv41-offload/locks/gpu-00000001.lock true` FAILS, and the same for 00000002. The TP2 unit's main
      pid holds both: its own `/proc/<pid>/fdinfo` has a `lock:` line for each file's dev:inode (lslocks is not used,
      S12 R1);
    - no process waits in flock on either lock (`/proc/locks` `->` lines). A waiter would take the card in the unit's
@@ -292,9 +292,9 @@ on, the card is production rank 1:
   ln -sfn d275f6b ~/dsv41-offload/prod/dspark-worker/current
   systemctl --user enable dsv41-dspark-worker && systemctl --user restart dsv41-dspark-worker
   ```
-  **The 7744b44b hold after a rollback.** `disable --now` stops the TP2 worker, and its exit releases both GPU locks: the
+  **The 00000001 hold after a rollback.** `disable --now` stops the TP2 worker, and its exit releases both GPU locks: the
   hold ends with it, and nothing else holds them.
-  - 7744b44b is the development card again (plan §"GPU ownership protocol", the pre-promotion rules).
+  - 00000001 is the development card again (plan §"GPU ownership protocol", the pre-promotion rules).
   - `pair_window.sh` works again, because the TP2 unit is disabled; `prod_window.sh` refuses ("not promoted").
   - Tell the lanes.
   - `restart`, not `enable --now`: in a training window the one-card unit already runs the merged code, and only a
@@ -322,11 +322,11 @@ on, the card is production rank 1:
   - the status file has no `tp` key.
 - **One request with usable drafts:** the `vllm:spec_decode_*` accepted-tokens counter on `:8000/metrics` grows over
   one 256-token request.
-- **The 7744b44b hold is gone:**
-  - `flock -n ~/dsv41-offload/locks/gpu-7744b44b.lock true` now succeeds, and so does c4e7a371's: the hold ended with
+- **The 00000001 hold is gone:**
+  - `flock -n ~/dsv41-offload/locks/gpu-00000001.lock true` now succeeds, and so does 00000002's: the hold ended with
     the TP2 worker;
   - `prod_window.sh status` shows both locks free.
-  - 7744b44b is the development card again (plan §"GPU ownership protocol"), and `pair_window.sh` works again. Tell the
+  - 00000001 is the development card again (plan §"GPU ownership protocol"), and `pair_window.sh` works again. Tell the
     lanes.
 
 ## Files

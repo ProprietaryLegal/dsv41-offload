@@ -40,7 +40,7 @@ def main() -> None:
         r = json.loads(p.read_text())
         if r['rounds'] < 2000 or len(r['latency_ms']) != 40 or r['mode'] != 'solo-shard-local-collectives':
             raise ValueError(f'incomplete shard qualification: {p}')
-        if r['devices'] != 'GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc':
+        if r['devices'] != 'GPU-00000001-0000-0000-0000-000000000000':
             raise ValueError('unauthorized GPU receipt')
         if sum(x['n'] for x in r['latency_ms'].values()) != r['rounds']:
             raise ValueError('missing latency cases')

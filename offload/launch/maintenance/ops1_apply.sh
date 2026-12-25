@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OPS1 apply (coordinator only, 2026-10-26; NDM "sure apply"): put the bounded warm-up on production main and qualify it
+# OPS1 apply (coordinator only, 2026-10-26; approved by the owner): put the bounded warm-up on production main and qualify it
 # BEFORE releasing HOLD (S48 FIX 2). Candidate = branch prod/ops1-warmup at REVIEWED (21bed31 + the four warm-up files).
 # Run on Controller, one step at a time, in order; each step stops at its first failed gate and leaves HOLD in place:
 #   ops1_apply.sh pre       production serving: no HOLD, sparkhead main = 21bed31 clean + rollback tag, host python3 >= 3.10
@@ -39,7 +39,7 @@ case "${1:-}" in
     q "PRE DONE: sparkhead at $BASE clean, rollback tag present, python3 >= 3.10, candidate = 4 warm-up files"; touch "$D/pre.done" ;;
   open)
     need pre
-    r 'cd ~/dsv41-deploy && offload/launch/window.sh open "OPS1 warm-up apply (NDM sure apply 2026-10-26)"' | tee -a "$LOG" || die "window.sh open refused"
+    r 'cd ~/dsv41-deploy && offload/launch/window.sh open "OPS1 warm-up apply (approved by the owner, 2026-10-26)"' | tee -a "$LOG" || die "window.sh open refused"
     q "OPEN DONE: HOLD written"; touch "$D/open.done" ;;
   apply)
     need open

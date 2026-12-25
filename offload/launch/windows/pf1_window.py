@@ -1,6 +1,6 @@
 """PF1-WINDOW coordinator runner: HOLD, stage, matched OFF arms, gate, traced ON arms, ALWAYS W8 restore.
 
-Dry plan by default (no command, network or file). Only Deepseek / coordinator runs --execute, after review and
+Dry plan by default (no command, network or file). Only the coordinator runs --execute, after review and
 staging. Records numbers and hashes only: no prompt or generated text is saved. See
 offload/prefill_maxlen/PF1-WINDOW.md (coordinator sheet), PF1-WINDOW-DESIGN.md and PF1-WINDOW-RECONCILE.md.
 """
@@ -44,7 +44,7 @@ FIX_CONFIG = 'offload/launch/configs/PF1-fix.env'
 PROD_COMMIT, PROD_TAG = '21bed31', 'prod-k1-327-20261023'
 IMAGE = 'sha256:435a5236ce3a7db9d45f5a2c483817d60ea629c4ea0a0b3af33da2ef8122334b'
 WORKER = 'fb68c5291792ab90c0f468bd94010917967799f3'
-WORKER_GPUS = 'GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93,GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc'
+WORKER_GPUS = 'GPU-00000002-0000-0000-0000-000000000000,GPU-00000001-0000-0000-0000-000000000000'
 KV = {327680: 2502600, 524288: 2820756}
 DIST = '/usr/local/lib/python3.12/dist-packages/'
 HOSTS = ('sparkhead', 'sparkworker-wired')
@@ -1114,7 +1114,7 @@ class Live:
 # ---------------------------------------------------------------- entry point
 
 def plan(phase: str, on_contexts: tuple[int, ...], cause_t0: bool = False) -> str:
-    lines = ['DRY RUN: no command, network or file. Coordinator Deepseek/coordinator only (--execute).',
+    lines = ['DRY RUN: no command, network or file. Coordinator window/coordinator only (--execute).',
              'Preflight (read-only, production serving): restore.sh pin; D2 pause; corpus; production 21bed31/tag/clean, no HOLD;',
              '  experiment ~/dsv41-deploy-offload = reviewed commit, clean (or --stage-bundle); staged pins; :8000 health/K1 327680;',
              '  x86host TP2 worker fb68c52 probe; Spark telemetry probe (nvidia-smi fields, MemAvailable >= 5 GiB); 1 s telemetry both Sparks.',
@@ -1280,7 +1280,7 @@ def main(argv: list[str] | None = None) -> int:
         print(plan(args.phase, on_contexts, args.cause_t0))
         return 0
     try:
-        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'WINDOW_COORDINATOR=Deepseek/coordinator required')
+        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'WINDOW_COORDINATOR=window/coordinator required')
         ck.require(args.out is not None and args.out.resolve().parent == CAMPAIGN and not args.out.exists(),
                    'fresh --out directly inside the campaign directory required')
         ck.require(re.fullmatch('[0-9a-f]{40}', args.expected_experiment_commit) is not None, 'full reviewed commit required')

@@ -1,7 +1,7 @@
 # D2 second-pass close-out handover
 
 Prepared and rehearsed on Controller CPU only. No host access, production operation,
-GPU operation or real capture read was performed by D2-CLOSE. Deepseek /
+GPU operation or real capture read was performed by D2-CLOSE. The
 coordinator owns review, code staging, every live command and production recovery.
 This implements transition 2 of [DECODE-CAPTURE-APPLY.md](DECODE-CAPTURE-APPLY.md).
 
@@ -47,7 +47,7 @@ SSH, HTTP, filesystem mutation, tmux or service operation. It does not qualify
 production. Rehearse all eight subcommands this way first if desired.
 
 ```bash
-export D2_COORDINATOR=Deepseek/coordinator
+export D2_COORDINATOR=window/coordinator
 C=/opt/dsv41/campaigns/DSV41-OFFLOAD
 S=$C/W12/decode_close.sh
 N=NEW_SAFE_NONCE
@@ -82,7 +82,7 @@ bash "$S" --nonce "$N" close
 
    ```bash
    cd ~/dsv41-offload/d2-close
-   D2_COORDINATOR=Deepseek/coordinator python3 -m offload.dspark.d2.decode_copy \
+   D2_COORDINATOR=window/coordinator python3 -m offload.dspark.d2.decode_copy \
      --source-root /home/rank0user/dsv41-offload-run/d2-decode-d2pass2-r1 \
      --nonce NEW_SAFE_NONCE --run d2pass2-r1 \
      --generator-root /opt/dsv41/data/d2/gen-decode-07fc7d6-d2pass2-r1

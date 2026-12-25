@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Passive x86host-only sampling. No requests, signals, affinity writes or CUDA contexts.
 set -euo pipefail
-source "$HOME/.config/ndm/paths.sh"
+source "$HOME/.config/dsv41/paths.sh"
 out=${1:?usage: observe_x86host.sh OUTPUT_DIR [SECONDS]}
 seconds=${2:-45}
 [[ "$seconds" =~ ^[1-9][0-9]*$ ]] && (( seconds <= 60 )) || exit 2

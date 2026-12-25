@@ -1,6 +1,6 @@
 """N1: memory (serving + load peak) and draft-step time of an arm, per card.
 
-  solo  one rank of the arm alone on GPU-7744b44b (TPDrafter solo_rank: the rank's own tensors and kernels, the
+  solo  one rank of the arm alone on GPU-00000001 (TPDrafter solo_rank: the rank's own tensors and kernels, the
         collectives replaced by local stand-ins of the same shapes): that card's real serving footprint and load peak,
         and the rank's compute time. Run rank 0 and rank 1 (their shards differ only in the vocabulary / head / group
         columns they own).

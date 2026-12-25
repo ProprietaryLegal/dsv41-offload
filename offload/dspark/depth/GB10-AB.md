@@ -1,4 +1,4 @@
-Status 2026-10-23: SP2 CPU-qualified experiment plan only; no new depth optimum measured. Coordinator must capture paired fixed-depth TP2/async costs before policy changes. See [live roadmap](../../../documents/plans/roadmap.md) and [measured record](../../results/COMPARISON.md); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Status 2026-10-23: SP2 CPU-qualified experiment plan only; no new depth optimum measured. Coordinator must capture paired fixed-depth TP2/async costs before policy changes. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # SP2 GB10 A/B and recalibration plan (coordinator only; not executed by SP2)
 

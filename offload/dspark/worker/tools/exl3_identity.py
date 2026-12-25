@@ -9,7 +9,7 @@ Checks, on the exact checkpoint tensors (identity-verified by checkpoint.Checkpo
   4. routed experts: exllamav3's exl3_moe_coop (the kernel the Spark uses when exl3_smoe is off) vs a CPU fp64
      SwiGLU-with-limit reference on the same experts and routing weights.
 Writes a JSON report (argv[2], default offload/results/o2/d1_exl3_identity.json).
-Usage: CUDA_VISIBLE_DEVICES=GPU-c4e7a371-... python -m worker.tools.exl3_identity /opt/dsv41/x86host-data/dspark out.json
+Usage: CUDA_VISIBLE_DEVICES=GPU-00000002-... python -m worker.tools.exl3_identity /opt/dsv41/x86host-data/dspark out.json
 """
 
 from __future__ import annotations

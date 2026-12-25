@@ -49,7 +49,7 @@ new generator source SHA/hashes must be recorded separately from capture SOURCE
 07fc7d6. **This lane did not edit or execute W12.**
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 : "${HARNESS_PYTHON:?}"
 cd /opt/dsv41/repos/dsv41-deploy/offload/dspark
 HOURS="$($HARNESS_PYTHON -c 'import json; print(float(json.load(open("/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/APPROVED.json"))["spark_hours"]))')"

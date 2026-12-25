@@ -26,7 +26,7 @@ def test_gate_and_uuid_are_both_required(tmp_path, monkeypatch):
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "1")
     with pytest.raises(RuntimeError, match="CUDA_VISIBLE_DEVICES"):
         require_gpu_window(marker)
-    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "GPU-c4e7a371-d8a8-ebf0-918c-da3e38c87a93")
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "GPU-00000002-0000-0000-0000-000000000000")
     with pytest.raises(RuntimeError, match="CUDA_VISIBLE_DEVICES"):
         require_gpu_window(marker)
 

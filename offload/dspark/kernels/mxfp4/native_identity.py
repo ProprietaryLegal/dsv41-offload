@@ -15,7 +15,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--output',required=True,type=Path)
     args = parser.parse_args()
-    if (os.environ.get('CUDA_VISIBLE_DEVICES') != 'GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc'
+    if (os.environ.get('CUDA_VISIBLE_DEVICES') != 'GPU-00000001-0000-0000-0000-000000000000'
             or os.environ.get('KX_MXFP4_LOCKED') != '1'):
         raise RuntimeError('requires run_locked.sh')
     dev = torch.device('cuda:0')

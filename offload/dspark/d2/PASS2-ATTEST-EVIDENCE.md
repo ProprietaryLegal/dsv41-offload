@@ -7,7 +7,7 @@ No production attestation is issued here. MEASURED means the cited bytes establi
 | Field | Value / candidate | Status | Sources | Reason / limit |
 |---|---|---|---|---|
 | `schema` | `"d2.pass2-attestation.v1"` | MEASURED | review-d2pass2-r1.json | Required output schema (ASSEMBLE.md), not a deployment fact. |
-| `coordinator` | `"Deepseek/coordinator"` | MEASURED | review-d2pass2-r1.json | W12 approved coordinator; fresh resolution approval still required. |
+| `coordinator` | `"window/coordinator"` | MEASURED | review-d2pass2-r1.json | W12 approved coordinator; fresh resolution approval still required. |
 | `run` | `"d2pass2-r1"` | MEASURED | review-d2pass2-r1.json | W12 run. |
 | `target.model_root` | `"/srv/dsv41/legal-v2a"` | IMPLIED | git:dsv41.env, S2.report.md, D2-REPLAY-PREP.live-container.json | Historical candidate only. Coordinator must select actual production manifest semantics and bind both current ranks/image/overlays. Baseline manifest and KV overlay MANIFEST are not the legal weights/quantization manifests. |
 | `decode_capture_target.model_root` | `"/srv/dsv41/legal-v2a"` | IMPLIED | git:dsv41.env, S2.report.md, D2-REPLAY-PREP.live-container.json | Must equal resolved production target; W12 establishes derivative only. |
@@ -36,7 +36,7 @@ No production attestation is issued here. MEASURED means the cited bytes establi
 | `generator.revision` | `"1b8fc1c"` | MEASURED | w12.log, generate.py, generation_top20.py | Pinned source/settings, not proof every runtime segment used them. |
 | `generator.priority` | `20` | MEASURED | w12.log, generate.py, generation_top20.py | Pinned source/settings, not proof every runtime segment used them. |
 | `generator.top20` | `"generation"` | MEASURED | w12.log, generate.py, generation_top20.py | Pinned source/settings, not proof every runtime segment used them. |
-| `generator.source_sha256.generate.py` | `"56c2fd7152e8dd8a8ccbce2a2bf79ad1382a9f68d03f343fba25116c76ddfd7a"` | MEASURED | w12.log, generate.py | Full pinned file digest matching W12 GEN records. |
+| `generator.source_sha256.generate.py` | `"e9ab4aa236df0ce475b1c5fd25a8c4710c0ecc77d26b2d98cf78414033e4fd12"` | MEASURED | w12.log, generate.py | Full pinned file digest matching W12 GEN records. |
 | `generator.source_sha256.generation_top20.py` | `"984910e53c2229a881e4b6954963fce16670d93032bd0de32dd61c10ba33672d"` | MEASURED | w12.log, generation_top20.py | Full pinned file digest matching W12 GEN records. |
 | `generator.source_sha256.prompts.py` | `"117a90dd70f41b03f5abaa0fe9f5e637abad54ddb48adb117b32bf1a75554966"` | MEASURED | w12.log, prompts.py | Full pinned file digest matching W12 GEN records. |
 | `identity.tokenizer.path` | `null` | MISSING | D2-REPLAY-PREP.live-files.txt, generate.py, prompts.py, encoder-source, tokenizer-wrapper, tokenize-serving, online-renderer | Local encoder bytes are measured; served correspondence is unresolved. prompts.LocalRenderer calls encode_messages with thinking_mode, drop_thinking=True and reasoning_effort, then tokenizer.encode(add_special_tokens=False). The pinned served wrapper calls the same encoder after message normalization. Candidate encoder/template may use the same file. tokenizer_config alone is insufficient; need absolute local tokenizer and current served-file bindings. |
@@ -78,7 +78,7 @@ No production attestation is issued here. MEASURED means the cited bytes establi
 | rendered-d2pass2-r1.diff | `/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/rendered-d2pass2-r1.diff` | `e24f19fbd0c253d67f30d665c32badc8947ca067af63570458ad1ac3304b8c91` |
 | review-d2pass2-r1.json | `/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/review-d2pass2-r1.json` | `0e299348fd67da31a7b4ef240e82a1cd4e62b77c8a7027bbbd7a3c9848d3a2e0` |
 | start.log | `/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/start.log` | `ff55ad2262df50d40a65e8c22a03166db96f29f96707edec981ebc4a9fb6f9bf` |
-| generate.py | `/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/gen-checkout-1b8fc1c/offload/dspark/d2/generate.py` | `56c2fd7152e8dd8a8ccbce2a2bf79ad1382a9f68d03f343fba25116c76ddfd7a` |
+| generate.py | `/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/gen-checkout-1b8fc1c/offload/dspark/d2/generate.py` | `e9ab4aa236df0ce475b1c5fd25a8c4710c0ecc77d26b2d98cf78414033e4fd12` |
 | generation_top20.py | `/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/gen-checkout-1b8fc1c/offload/dspark/d2/generation_top20.py` | `984910e53c2229a881e4b6954963fce16670d93032bd0de32dd61c10ba33672d` |
 | prompts.py | `/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/gen-checkout-1b8fc1c/offload/dspark/d2/prompts.py` | `117a90dd70f41b03f5abaa0fe9f5e637abad54ddb48adb117b32bf1a75554966` |
 | W10-R6-console | `/opt/dsv41/campaigns/DSV41-OFFLOAD/W10/private/smoke-r6-20261024T203207Z.console.log` | `78b38214b128464d727f2b652af60d26429116e5aa547960930c06e04988975d` |
@@ -114,7 +114,7 @@ The machine map below is consumed by pass2_attest.py. Proposed values marked IMP
       "note": "Required output schema (ASSEMBLE.md), not a deployment fact."
     },
     "coordinator": {
-      "value": "Deepseek/coordinator",
+      "value": "window/coordinator",
       "status": "MEASURED",
       "sources": [
         "review-d2pass2-r1.json"
@@ -421,7 +421,7 @@ The machine map below is consumed by pass2_attest.py. Proposed values marked IMP
       "note": "Pinned source/settings, not proof every runtime segment used them."
     },
     "generator.source_sha256.generate.py": {
-      "value": "56c2fd7152e8dd8a8ccbce2a2bf79ad1382a9f68d03f343fba25116c76ddfd7a",
+      "value": "e9ab4aa236df0ce475b1c5fd25a8c4710c0ecc77d26b2d98cf78414033e4fd12",
       "status": "MEASURED",
       "sources": [
         "w12.log",
@@ -578,7 +578,7 @@ The machine map below is consumed by pass2_attest.py. Proposed values marked IMP
         {
           "label": "generate.py",
           "path": "/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/gen-checkout-1b8fc1c/offload/dspark/d2/generate.py",
-          "sha256": "56c2fd7152e8dd8a8ccbce2a2bf79ad1382a9f68d03f343fba25116c76ddfd7a",
+          "sha256": "e9ab4aa236df0ce475b1c5fd25a8c4710c0ecc77d26b2d98cf78414033e4fd12",
           "bytes": 44983
         },
         {
@@ -724,7 +724,7 @@ The machine map below is consumed by pass2_attest.py. Proposed values marked IMP
     },
     "generate.py": {
       "path": "/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/gen-checkout-1b8fc1c/offload/dspark/d2/generate.py",
-      "sha256": "56c2fd7152e8dd8a8ccbce2a2bf79ad1382a9f68d03f343fba25116c76ddfd7a"
+      "sha256": "e9ab4aa236df0ce475b1c5fd25a8c4710c0ecc77d26b2d98cf78414033e4fd12"
     },
     "generation_top20.py": {
       "path": "/opt/dsv41/campaigns/DSV41-OFFLOAD/W12/private/gen-checkout-1b8fc1c/offload/dspark/d2/generation_top20.py",

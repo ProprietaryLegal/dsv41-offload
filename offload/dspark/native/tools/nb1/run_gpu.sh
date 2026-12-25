@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # NB1 GPU job, run ON X86HOST inside a detached `tmux -L nb1` session:
 #   run_gpu.sh LOG PROBE.py [probe args...]
-# Solo GPU-bc62df2a by UUID under its own flock -n, unchanged 225 W cap, nice 19, pinned to CPUs 12-15,28-31
+# Solo GPU-00000003 by UUID under its own flock -n, unchanged 225 W cap, nice 19, pinned to CPUs 12-15,28-31
 # (production's Engram server and drafter worker are unpinned; this keeps NB1 on 8 logical CPUs), a 48 GiB memory
 # scope, scratch-only writes (TMPDIR and Triton cache under the NB1 scratch). Only the log is written outside it.
 set -euo pipefail
 log=${1:?log path}; probe=${2:?probe script}; shift 2
 scratch=/opt/dsv41/x86host-data/nb1
-uuid=GPU-bc62df2a-59cf-9828-7d43-558d1355bab7
+uuid=GPU-00000003-0000-0000-0000-000000000000
 mkdir -p "$scratch/tmp" "$scratch/triton" "$(dirname "$log")"
 exec > "$log" 2>&1
-exec 9> "$HOME/dsv41-offload/locks/gpu-bc62df2a.lock"
+exec 9> "$HOME/dsv41-offload/locks/gpu-00000003.lock"
 flock -n 9 || { echo 'assigned GPU lock busy'; exit 73; }
 export CUDA_VISIBLE_DEVICES=$uuid
 export KX_FP8DENSE_LOCK_FD=9 KX_FP8DENSE_LOCKED=1 KX_FUSEDMOE_LOCKED=1

@@ -18,13 +18,13 @@ from offload.dspark.d2.train import lease
 def test_only_named_gpu_and_actual_exclusive_inherited_lock(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", GPU)
-    lock = tmp_path/"dsv41-offload/locks/gpu-240876ad.lock"
+    lock = tmp_path/"dsv41-offload/locks/gpu-00000004.lock"
     lock.parent.mkdir(parents=True)
     with lock.open("w") as f:
         fcntl.flock(f.fileno(), fcntl.LOCK_EX)
         monkeypatch.setenv("D2_LOCK_FD", str(f.fileno()))
         assert_gpu_lease()
-        for forbidden in ("GPU-c4e7a371", "GPU-7744b44b-8a13-b06d-a67e-f958fd74b8fc"):
+        for forbidden in ("GPU-00000002", "GPU-00000001-0000-0000-0000-000000000000"):
             monkeypatch.setenv("CUDA_VISIBLE_DEVICES", forbidden)
             with pytest.raises(RuntimeError, match="CUDA_VISIBLE_DEVICES"):
                 assert_gpu_lease()

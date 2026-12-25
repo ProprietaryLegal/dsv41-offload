@@ -13,7 +13,7 @@ CONTROL = ROOT/'D-kv6-async-depth-control.env'
 
 
 def load(path: Path) -> dict[str,str]:
-    script = 'set -eu; source ~/.config/ndm/paths.sh; . "$1"; printf "%s\\0" "$EXP_DOCKER_ENV" "$SPEC_OVERRIDE" "$KV_BYTES_OVERRIDE" "$MAX_LEN_OVERRIDE" "$LABEL" "$OVERLAYS" "$EXTRA_DOCKER_ARGS"'
+    script = 'set -eu; source ~/.config/dsv41/paths.sh; . "$1"; printf "%s\\0" "$EXP_DOCKER_ENV" "$SPEC_OVERRIDE" "$KV_BYTES_OVERRIDE" "$MAX_LEN_OVERRIDE" "$LABEL" "$OVERLAYS" "$EXTRA_DOCKER_ARGS"'
     data = subprocess.check_output(['bash','-c',script,'config-test',str(path)],text=True).split('\0')
     return dict(zip(['env','spec','kv','maxlen','label','overlays','mounts'],data))
 

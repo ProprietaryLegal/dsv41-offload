@@ -8,7 +8,7 @@ response fake for the actual request driver. No fake is exposed as a live CLI
 adapter or accepted as native evidence.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TRITON_INTERPRET=1
 UP2_SCRATCH=/opt/dsv41/campaigns/DSV41-OFFLOAD/scratch/UP2-SCREEN-R2
 mkdir -p "$UP2_SCRATCH"
