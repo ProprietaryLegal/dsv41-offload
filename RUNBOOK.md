@@ -1,8 +1,9 @@
 # DeepSeek-V4.1-Flash-1017 — production operations on the Sparks and x86host
 
-Status 2026-10-23: last recorded production is **main 3c1dc6b / prod-async-20261023**: legal-v2a target on both Sparks, remote Engram, one-card x86host capacity drafter and the supervised **async process proxy with nap**. Source: Window 5 production switch (not published). DOC1 did not contact the hosts; verify the saved production receipt before acting. This worktree carries experiment/development configuration and is not the production checkout.
-
-**Tonight:** TP2 K2 x86host worker promotion retains async; K1 packing at 524,288 is a separate restart after final S18 and S22 checks. Until those receipts exist, use the recorded one-card/327,680 state. The documentation index (not published) maps components and decisions; the one live roadmap (not published) orders the gates. Preserve legal-v2a throughout routine runtime rollback; changing back to stock model weights is a separate choice.
+**Historical runbook.** The instructions below start from the one-card deployment of October 23, 2026.
+Later that day both RTX 3090s entered service with the async proxy, followed by packed KV at 327,680 tokens.
+The 524,288 configuration stayed experimental. See the [October 27 build record](reports/build/BUILD.md).
+PLI Labs retired this deployment on November 5, 2026.
 
 OpenAI-compatible API: **http://HEAD_IP:8000/v1** (LAN). Also reachable at http://localhost:8000/v1 on sparkhead
 and through Tailscale at TAILNET_IP:8000. Model name: `DeepSeek-V4.1-Flash-1017-EXL3-Spark-TP2`. No API key is configured: keep port 8000 on a private network.
@@ -39,7 +40,7 @@ These commands are instructions for the coordinator on the named host; this docu
 |---|---|
 | sparkhead: verify production revision | `cd ~/dsv41-deploy && git log -1 --oneline` and inspect saved `dsv41.env`; :8000 `/v1/models` must serve `/srv/dsv41/legal-v2a` |
 | x86host: Engram status / start | `systemctl --user status dsv41-engram.service` / `systemctl --user start dsv41-engram.service`; allow verified table load before starting dependent tests |
-| x86host: currently recorded one-card worker | `systemctl --user status dsv41-dspark-worker.service`; start with `systemctl --user start dsv41-dspark-worker.service` when this is the selected production profile |
+| x86host: original one-card worker | `systemctl --user status dsv41-dspark-worker.service`; start with `systemctl --user start dsv41-dspark-worker.service` when this is the selected production profile |
 | x86host: after TP2 promotion | `systemctl --user status dsv41-dspark-worker-tp2-prod.service`; the TP2 unit must be enabled+active and the one-card unit disabled+inactive outside a window |
 | x86host: stop the selected worker, only in an owned window | `systemctl --user stop <selected-unit>`; Sparks run target-only until a worker reconnects. Use the window helpers for routine swaps rather than manually releasing locks |
 | sparkhead: async startup | `docker logs dsv41-serve` must show async self-test/mlock success, proxy process running, and connection through that proxy; no async-off/start-failed line |
@@ -149,7 +150,7 @@ read through them. That is why the node-neutral path `/srv/dsv41/model` exists.
 
 ## Image provenance and original baseline (reproducibility)
 
-The table retains image-v5 and original launcher provenance. Current production adds remote Engram/capacity drafting and the W5 async package as recorded above; consult the exact production revision/env and component manifests rather than treating the original serve-example settings as current.
+The table retains image-v5 and original launcher provenance. The October 23 profile added remote Engram/capacity drafting and the W5 async package as recorded above; consult the exact production revision/env and component manifests rather than treating the original serve-example settings as current.
 
 | item | value |
 |---|---|

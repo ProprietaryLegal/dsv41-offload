@@ -46,7 +46,7 @@ SP1-WINDOW trace budget (after the coordinator's profiling window; CPU only, nev
 
 ```bash
 CUDA_VISIBLE_DEVICES= "$HARNESS_PYTHON" -m offload.gb10_budget.trace_budget \
-  --window /opt/dsv41/campaigns/DSV41-OFFLOAD/SP1-W-<tag>
+  --window /opt/dsv41/campaigns/DSV41-OFFLOAD/SP1-W-"${WINDOW_TAG:?Set WINDOW_TAG}"
 ```
 
 It verifies every trace against `traces-manifest.json` (size, sha256), reads both ranks' torch traces as a stream,

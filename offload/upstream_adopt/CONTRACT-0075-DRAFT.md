@@ -86,7 +86,7 @@ real TP-group/native parity remains a GB10 gate.
 
 ## Proposed §13 entry
 
-v1.9 (pending): optional real-suffix engine metadata; positive reserved successor
+v1.9 (proposal at the time of this draft): optional real-suffix engine metadata; positive reserved successor
 minimum; prefix-replay recovery; full real-window gate before drafts under 0075;
 optional two-rank provenance qualification. Wire version remains 1. CPU evidence
 validates state/statement boundaries with synthetic data, not hardware parity.

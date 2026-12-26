@@ -32,7 +32,7 @@ Design and evidence:
 
 ```bash
 source ~/.config/dsv41/paths.sh
-cd <reviewed checkout>                  # HEAD = the reviewed commit; no tracked changes
+cd "${REVIEWED_CHECKOUT:?Set REVIEWED_CHECKOUT}"                  # HEAD = the reviewed commit; no tracked changes
 C=$(git rev-parse HEAD)
 OUT=/opt/dsv41/campaigns/DSV41-OFFLOAD/SP1-W-$(date -u +%Y%m%dT%H%M%SZ)
 

@@ -1,4 +1,4 @@
-# W1 donor and operation audit — source verified, GPU execution pending
+# W1 donor and operation audit — source inspection only
 
 This is source inspection and an isolated experimental adapter, **not** a measured
 kernel improvement. `W1_GPU_OK` was absent throughout this pass. No CUDA context,

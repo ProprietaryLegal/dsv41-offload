@@ -1,9 +1,8 @@
-Status 2026-10-23: Conditional design only, used if real replay equivalence fails; calibrated amendments 1–2 apply. Real G1 data and matched-pilot gates remain pending. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+The replay check failed. The team implemented option A on October 24 and later stopped adaptation after both pilots failed.
 
 # D2 decode-capture fallback: design and option A implementation
 
-Lane D2-DATA, 2026-10-23. Written at the coordinator's request ("write that fallback's design now; no code needed
-unless cheap"). It applies only if the prefill-vs-decode equivalence gate (`d2/equiv.py report`) returns verdict
+Original design, October 23, 2026. It applies only if the prefill-vs-decode equivalence gate (`d2/equiv.py report`) returns verdict
 `fail`. Then training waits for taps captured during generation, as below.
 
 Implementation 2026-10-24: option A is implemented in the replay overlay and

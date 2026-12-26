@@ -1,4 +1,4 @@
-Status 2026-10-23: Native packed expert component delivered; original performance targets met in 4/6 cases only. N4 whole-arm pair/engine qualification remains pending. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+The packed expert kernels met the original performance targets in four of six cases. The full native drafter was tested on the pair and never entered service.
 
 # KX-FUSEDMOE
 

@@ -1,4 +1,4 @@
-Status 2026-10-23: S8R2 fixes merged; W6/W6b under coordinator, S18 final pending. Current candidate is 524,288 / expected pool 2,820,756; historical 1M tests below are dropped by the evening amendment. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+Packed KV entered service at 327,680 tokens on October 23, 2026. The team dropped the 1M test that day and closed the 524,288 experiment on October 26 after intermittent slow prefills.
 
 # K1: KV page packing and head-node memory for the DSV41 serve (overlay on image v5)
 

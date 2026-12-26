@@ -1,4 +1,4 @@
-Status 2026-10-23: Original worker implementation notes; one-card K2 production, TP2 measured W4/W5 and scheduled for promotion; native arms remain opt-in pending N4 physical qualification. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+The two-card K2 worker entered service on October 23, 2026. The native worker remained experimental.
 
 # DSpark drafter of the running build: what the worker must compute (traced 2026-10-22)
 

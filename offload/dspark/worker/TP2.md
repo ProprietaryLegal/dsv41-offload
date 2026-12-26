@@ -172,18 +172,11 @@ the same bits on either card.)
 * Accuracy beats small speed wins here: the drafter is ~3-8 % of a round, so a 1-point drop in acceptance costs more
   than 0.1 ms of drafter time saves (why `Exl3Pair` stays off).
 
-## Open items
+## Follow-up on the two-card tests
 
-* Insert host overhead on the pair (above, ~0.1 ms per round).
-* S10 P-3 mixed-model build/capture qualification: a process-wide implicit capture stream on the wrong device was
-  reproduced and fixed by passing model.py's owning stream explicitly. Fixed full/swapped/recreated pair lifecycles
-  pass. Native peer state also removes dependence on Torch's runtime expandable allocator. The original illegal-address
-  kernel remains unlocalized: corrected baseline/fixed cross-device allocator controls and a fresh full pair/emulation
-  comparison are still pending an authorized RX pair window. Do not mark P-3 closed from capture sensitivity alone.
-* Only the coordinator can measure the Spark-side effect (in-engine test).
-* --max-model-len (main's 88a31ed, ported in E18; the TP2 unit runs 1048576 like the production unit): the RoPE
-  table is replicated, 269 MB per rank at 1,048,576 (84 MB at 327,680), so both cards hold ~0.18 GB more than the pair
-  numbers above (measured at 327,680). test_tp2's agreement test at positions near 900,000 has not run on a GPU yet.
+The first mixed-model check isolated a capture stream on the wrong device. That check alone could not identify the failing kernel. Later tests on the pair reproduced an illegal memory access with peer buffers in Torch’s expandable segments. The worker now allocates those buffers with `cudaMalloc` and passes the owning stream at each capture site.
+
+The October 23 deployment used the pair with the async proxy. The worker’s 1,048,576-position RoPE table used 269 MB per rank (84 MB at 327,680). The memory figures above were measured at 327,680. The worker’s table size does not establish a tested engine context length.
 
 ## Memory per card in detail (rank shards, MiB)
 

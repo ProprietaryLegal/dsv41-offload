@@ -1,10 +1,9 @@
-Status 2026-10-23: Async process proxy promoted in W5 (main 3c1dc6b / prod-async-20261023); TP2 worker promotion remains pending under the evening plan. Original package instructions below retain their baseline. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+The async process proxy and the two-card worker both entered service on October 23, 2026.
 
 # Promotion package: TP2 worker + async rounds through the process proxy (R3-PROMOTE, 2026-10-23)
 
-**Partially applied:** the async process proxy is in production since Window 5, main 3c1dc6b, tag `prod-async-20261023`. The TP2 production-worker switch is still pending in the evening plan. See Window 5 production record (not published).
-
-**Historical package baseline:** this package was originally written against main 6aa71ca before S12 review and Window 5. The original application/rehearsal steps below describe that baseline; do not reapply the async patches blindly to current main. TP2 promotion follows the current reviewed coordinator switch and retains separate attribution from K1.
+The procedure below records the original baseline (`6aa71ca`). The async proxy went live first
+(`3c1dc6b`, tag `prod-async-20261023`). The two-card worker kept that proxy.
 
 What window 4 measured (COMPARISON.md "Window 4"): TP2 worker + process proxy + nap, CUDA_MODULE_LOADING lazy:
 −3.9 to −6.3 % per decode round (corrected 2026-10-23; COMPARISON.md Window 4) against the production configuration (one-card worker, synchronous rounds), TTFT at
@@ -13,7 +12,7 @@ fallback, P-3 stall detection, P-4 respawn, P-6 shutdown); evidence in R3-PROMOT
 
 ## What changes
 
-| where | original production baseline (main 6aa71ca, tag prod-d-20261023) | package target (async applied W5; TP2 pending) |
+| where | original production baseline (main 6aa71ca, tag prod-d-20261023) | package target (async and TP2) |
 |---|---|---|
 | `dsv41.env` OFFLOAD_DSPARK_ENV | configuration D, synchronous rounds | the same + `ASYNC=1 ASYNC_PROXY=process ASYNC_SPIN_US=50 ASYNC_NAP_US=20 ASYNC_RESPAWNS=3 ASYNC_RESPAWN_RESET_S=3600` (all `VLLM_DSPARK_REMOTE_` prefixed); the sync line stays, commented, as the rollback (`dsv41.env.patch`) |
 | `start.sh` | — | one warm-up request after the serve answers, when ASYNC=1 (`start.sh.patch`, `offload/launch/warmup_serve.sh`) |
@@ -176,7 +175,7 @@ git merge <reviewed offload-x86host commit>           # carries offload/r3-promo
 git checkout --theirs offload/dspark/spark/stage_overlay.sh
 grep -cF 'HOSTFLAG_SO_SHA=0ada6aee896842b2196734ec128749edfff52b0b54685fcca27501484f8906c4' offload/dspark/spark/stage_overlay.sh  # 1
 grep -cF 'OFL_SO_SRC:-$HOME/dsv41-offload-prod/pinned/libofl.so' offload/dspark/spark/stage_overlay.sh                           # 1
-# -F (fixed strings): in Claude Code shells on Controller `grep` may be ugrep, which reads a mid-pattern $ as an anchor
+# -F (fixed strings): on some systems `grep` may be ugrep, which reads a mid-pattern $ as an anchor
 git add offload/dspark/spark/stage_overlay.sh && git commit --no-edit
 git apply offload/promote/async-tp2/dsv41.env.patch offload/promote/async-tp2/start.sh.patch
 bash offload/dspark/spark/test_stage_overlay.sh        # stage_overlay.sh hostflag tests: 7/7 passed

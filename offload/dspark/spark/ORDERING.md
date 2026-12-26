@@ -2,9 +2,9 @@
 
 Scope: rank 0's async round (`VLLM_DSPARK_REMOTE_ASYNC=1`, thread or process proxy) and its consumers on both TP ranks,
 traced in this package and in the engine sources (`/opt/dsv41/data/src-image`, vLLM 0.31.1.dev0 dsv41gb10).
-The brief of 2026-10-23, §3: "CUDA stream-memory waits are not automatically visible to CUDA's scheduler; express required GPU
-producer/consumer relationships with supported events and validate lifetimes. Keep the supported host-staged RDMA
-path. Neither a CPU atomic nor an indiscriminately added FLUSH flag proves the complete ordering contract."
+A stream-memory wait alone does not expose every dependency to the CUDA scheduler.
+The host-staged RDMA path needs explicit events between producers and consumers and checks on buffer lifetimes.
+A CPU atomic or a flush alone cannot establish that ordering.
 
 ## 1. One round on the engine stream S (rank 0)
 

@@ -98,8 +98,7 @@ Per start, in order:
 | in-container sampler | per process (API server, EngineCore, Worker_TP*): Rss, Pss, Pss_Anon, Pss_File, Pss_Shmem, Swap from `smaps_rollup`; VmRSS, RssAnon, RssFile, VmHWM from `status`; read time in ms |
 
 - **Torch allocated vs reserved: not recorded.** The existing memprobe (`dsv41_memprobe.py`) reports only when
-  `VLLM_DSV41_MEMPROBE` is set. Setting it changes the arm's environment, so the brief's condition ("without changing the
-  arm") excludes it.
+  `VLLM_DSV41_MEMPROBE` is set. Enabling it would change the test environment, so it was left off.
 - **Flag: `smaps_rollup` walks every mapping under the process's mmap lock.**
   - At 1 Hz this is a small perturbation, and it is the same in H and L.
   - Its read time is recorded per sample. If the engine-core/worker read exceeds 50 ms, the analysis flags it.

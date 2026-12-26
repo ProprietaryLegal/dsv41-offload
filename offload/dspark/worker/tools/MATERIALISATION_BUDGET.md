@@ -74,8 +74,7 @@ order relative to our existing kernels even with identical stored weights.
 Screen the 52.5/255 MiB subsets first only if the new profile confirms fixed
 small-GEMM overhead matters. Compare complete transforms + matmul + downstream
 casts, not only GEMM throughput. Retain solely measured full-step winners with
-draft/confidence parity and a default-off switch. Every B1–4 saving and every
-materialisation parity result is **pending** because the GPU window is closed.
+draft/confidence parity and a default-off switch. This budget reported no B1–4 savings or materialisation parity results on GPU.
 
 ## W1b measured update — second card, <20 GiB ceiling
 

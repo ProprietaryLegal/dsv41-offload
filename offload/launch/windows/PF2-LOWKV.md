@@ -42,11 +42,11 @@
 
 ```bash
 source ~/.config/dsv41/paths.sh
-cd <reviewed checkout>                  # HEAD = the reviewed commit (e.g. a pinned PF2-W/checkout-<commit>); no tracked changes
+cd "${REVIEWED_CHECKOUT:?Set REVIEWED_CHECKOUT}"                  # HEAD = the reviewed commit (e.g. a pinned PF2-W/checkout-<commit>); no tracked changes
 C=$(git rev-parse HEAD)
 OUT=/opt/dsv41/campaigns/DSV41-OFFLOAD/PF2-W-$(date -u +%Y%m%dT%H%M%SZ)
-REF=/opt/dsv41/campaigns/DSV41-OFFLOAD/<post-FW1 SP1 rerun dir>
-P="--sparkhead-kernel <K> --sparkhead-driver <D> --sparkworker-kernel <K> --sparkworker-driver <D>"    # section 2
+REF="${SP1_RERUN_DIR:?Set SP1_RERUN_DIR to the post-FW1 SP1 results directory}"
+P="--sparkhead-kernel ${HEAD_KERNEL:?} --sparkhead-driver ${HEAD_DRIVER:?} --sparkworker-kernel ${WORKER_KERNEL:?} --sparkworker-driver ${WORKER_DRIVER:?}"    # section 2
 
 # 3a. read-only precheck, production serving (~1-2 min ESTIMATED); fix every FAIL before going on
 bash offload/launch/windows/pf2_precheck.sh "$C" $P --out "$OUT" --reference "$REF"

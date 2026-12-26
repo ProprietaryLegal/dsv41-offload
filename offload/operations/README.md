@@ -62,22 +62,16 @@ no new model requests or performance benchmarks were run by OPS1.
 |---|---|---|
 | Async process isolation / recovery | Promoted; preserve | W5 in COMPARISON (not published); R3/S12 reports in campaign directory. No replay of solved fixes |
 | TP2 production worker | Promoted 20:21Z; separately attributable to K1 | Campaign `LANES.md` 20:21 entry; W6-prod records; live unit active/current fb68c52 |
-| K1 at 327680 | Promoted 21:19Z; source record not yet committed on sparkhead | Campaign K1-production start/post logs and S18/S22; live cap 327680, pool 2502600, bytes/rank 6442450944, seqs 4, batch 4096 |
-| K1 at 524288 | HOLD | S18 final: cold prefill +35%; valid correctness does not waive speed gate. PF1-R2/coordinator own explanation and new qualification |
+| K1 at 327680 | Promoted at 21:19 UTC on October 23 | Campaign K1-production start/post logs and S18/S22; live cap 327680, pool 2502600, bytes/rank 6442450944, seqs 4, batch 4096 |
+| K1 at 524288 | Closed October 26 | Cold prefill took about 35% longer on some starts. The deployment kept 327680. |
 | Sparkhead source record/tag | Prepared, **not run** | HEAD ad2a4a0; only dsv41.env/start.sh dirty. Procedure below creates prod-k1-327-20261023 without restart |
 | Native source-faithful arm | Not production qualified by N5; outcome qualification separately authorized | N4/N5; expert continuation rows 3/7. kx2 and packed identities recorded separately; stale DRAFT_MS must be calibrated |
-| Adapted drafter | Not built/qualified | D2 pilot and serving receipts required; null identity is intentional |
-| Old startup warm-up | Confirmed deficient; patch CPU-qualified, not applied | [Warm-up report](../launch/OPERATIONS.md), branch offload/ops1 item f4bc392; actual old EOS/reasoning/worker rounds unavailable |
+| Adapted drafter | Never deployed | Neither training pilot met the acceptance rule |
+| Old startup warm-up | Replaced October 26 with a 32-token warm-up | [Warm-up report](../launch/OPERATIONS.md), branch offload/ops1 item f4bc392; actual old EOS/reasoning/worker rounds unavailable |
 | Concurrency 6/8 / clocks | Plans only | [Controlled plans](CONCURRENCY-CLOCKS.md); no setting changed |
 | D2 fairness | Separate owner D2-FIX1 | Expert continuation row 5; legal priority unchanged. No scheduling change in OPS1 |
 
-Live observation from OPS1 at 22:39Z: sparkhead container
-`1ff67bf41da156b143abcbbc8071389d7d92652c5d593b74b792a72e143fbbdb`, started
-20:46:08Z, running, image ID recorded in the registry. X86host TP2 worker pid
-1339801, `current -> fb68c52`, one-card unit inactive, status time 22:39:08Z,
-42,524 worker steps / 126,987 drafted requests / zero TP communication errors.
-These are cumulative counters, not warm-up-only results or new performance
-measurements. No lock inspection was authorized/performed by OPS1.
+At the October 23 check, the TP2 worker was active and the one-card unit was inactive. The cumulative counters could not isolate warm-up traffic.
 
 The container logs' long target-only interval was the **known native pair
 window**, not a newly diagnosed failure: campaign `LANES.md` records opening

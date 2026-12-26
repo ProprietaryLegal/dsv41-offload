@@ -84,8 +84,9 @@ the serve, runs `manage.py restore` (the **pre-K1** `dsv41.env`/`start.sh`) and 
 **A. Registry (offload-x86host, Controller clone; no service contact):**
 ```bash
 cd /opt/dsv41/repos/dsv41-deploy            # offload-x86host checkout
-sha256sum <AUD1 worktree>/offload/audit/ops1/registry-21bed31.patch   # 70d4241a638fd54559c15062f067b3d5159780e72de20ef5d26da1f1fd44571b
-git apply --check <AUD1 worktree>/offload/audit/ops1/registry-21bed31.patch && git apply <same>
+PATCH="${AUD1_WORKTREE:?Set AUD1_WORKTREE to the audit checkout}/offload/audit/ops1/registry-21bed31.patch"
+sha256sum "$PATCH"   # 70d4241a638fd54559c15062f067b3d5159780e72de20ef5d26da1f1fd44571b
+git apply --check "$PATCH" && git apply "$PATCH"
 PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES= python3 -m unittest discover -s offload/operations -p test_live_profile.py   # 10 OK
 git add offload/operations/profiles.v1.json offload/operations/test_live_profile.py
 git commit -m "ops1 registry: K1-327680 recorded at 21bed31 (prod-k1-327-20261023), clean tree"

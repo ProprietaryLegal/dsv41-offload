@@ -33,7 +33,7 @@ workstation that runs the measurement harness. Addresses are placeholders (`HEAD
 | Tensor-parallel fabric | ConnectX-7 200 Gb/s RoCE between the Sparks (`10.202.26.x`, second PCIe function `10.202.27.x`), NCCL over both functions; RDMA ring poller pinned to one core |
 | Remote drafter | `VLLM_DSPARK_REMOTE=o1rdma://10.202.28.1:18620`, policy `capacity` (worker down → correct target-only rounds), timeout 50 ms, async process proxy |
 | Remote Engram | both tables in `x86host` RAM (~189 GiB resident) over RDMA (`10.202.28.x`, `10.202.29.x`, 40 Gb/s), timeout 100 ms, exact local fallback |
-| GPU clock | repository default 2,150 MHz; production runs 2,300 MHz from a host setting since 2026-10-27 (fold into the repository pending), with a thermal watch that dials back to 2,150 |
+| GPU clock | repository default 2,150 MHz; the hosts applied 2,300 MHz from October 27, 2026, with a thermal watch that could lower it to 2,150 |
 | Display reservation (rank 0) | 512 MiB (firmware setting, from 2 GB): +1,532 MiB usable memory |
 
 ### Overlays mounted into the image
@@ -60,7 +60,7 @@ workstation that runs the measurement harness. Addresses are placeholders (`HEAD
 | 32K, 2 users (1,500-token answers) | 5 | 35.5 | 58.1 | 1.07 | 35.1 s |
 
 Other measured facts:
-- Speculation on vs off (remote DSpark drafter, 2026-10-22): 56.0 vs 41.9 tok/s short, 64.6 vs 41.0 at 32K.
+- Speculation on vs off (on-Spark DSpark drafter, 2026-10-22): 56.0 vs 41.9 tok/s short, 64.6 vs 41.0 at 32K.
 - Prefill at 150K: about 2,170 tok/s (time to first token 68.7–69.7 s, cold).
 - Drafter wait per single-user round: 2.7–3.0 ms, the whole remote round trip (worker 2.53–2.61 ms, wire 0.04–0.14 ms,
   proxy 0.10–0.15 ms). One graph per drafter step saves 0.11–0.12 ms; no change reaches a measurable 0.62 ms.

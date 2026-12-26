@@ -1,4 +1,4 @@
-Status 2026-10-23: N3 integration retained; original failed-pilot conclusions are superseded by N4 d1dfe13 and S20 MERGE. Native physical pair and GB10 A/B remain pending; post-TP2 ownership uses prod_window.sh. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+The N4 integration superseded the early pilot. Later tests on the GPU pair and both Sparks ended without a switch to the native drafter.
 
 # N3 native TP2 serving and coordinator handoff
 

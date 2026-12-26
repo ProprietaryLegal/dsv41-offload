@@ -1,6 +1,6 @@
 # AUD1 item 2: resident prefix reuse in production, before RP1
 
-**Short answer (from source and earlier measurements; production itself not yet probed):**
+**Findings from the code and earlier measurements, before the production probe**
 - Automatic prefix caching is **on** in production. A hit covers the shared prefix rounded down to a **384-token**
   boundary (K1 layout). The engine then recomputes the hit's last 128 tokens to rebuild sliding-window KV, plus
   everything after the hit.
@@ -117,7 +117,7 @@ request holds ~150K tokens of the 2.5M pool until evicted):
 ```bash
 # from a host with the corpus (Controller: default path; sparkhead: --data ~/dsv41-deploy/data/opinions_cl.jsonl)
 offload/audit/prefix_reuse_probe.sh --execute --base-url http://HEAD_IP:8000 \
-    --out /opt/dsv41/campaigns/DSV41-OFFLOAD/AUD1-prefix-probe-$(date -u +%Y%m%dT%H%M%SZ).json   (absolute: the wrapper cds first)
+    --out /opt/dsv41/campaigns/DSV41-OFFLOAD/AUD1-prefix-probe-$(date -u +%Y%m%dT%H%M%SZ).json   # Use an absolute path because the wrapper changes directory.
 ```
 
 ### What the result means
@@ -145,7 +145,7 @@ offload/audit/prefix_reuse_probe.sh --execute --base-url http://HEAD_IP:8000 \
 Resident reuse lasts only while the blocks stay in the GPU pool. RP1 adds what the pool cannot:
 - **Persistence across restarts and windows.** Every production restart, promotion or experiment window empties
   the pool. RP1 Stage A's file tier is designed to survive controlled restarts (`RP1-PREFIX-STORE.report.md`, GB10
-  gates P0-P2 not yet run).
+  gates P0-P2 were never run for this version).
 - **Capacity beyond the 2.5M-token pool under concurrency.** Four 327K contexts can evict a cached document (S18
   R1b). As built, Stage A's 256 MiB CPU tier caps a reload at 29,568 tokens per request, and a full 150K reload needs
   about 1.3 GiB per rank (RP1 report). Stage B's x86host RAM tier is a CPU prototype only.

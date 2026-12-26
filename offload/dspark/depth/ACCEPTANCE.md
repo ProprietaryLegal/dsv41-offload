@@ -103,10 +103,10 @@ threshold or relaxing verification is not the same operation.
 correction; UPSTREAM CLAIM: modest five-to-eight-percent wall-clock improvement on its own evaluations. With current
 point-mass proposals, prefix probability is already saturated by ordinary rejection, so merely switching to block
 verification adds no accepted-prefix probability. Image source `rejection_sampler_utils.py` supports draft logits,
-but remote `_validate` refuses non-greedy sampling and top-k distributions. No probability tensor is currently sent.
+but remote `_validate` refuses non-greedy sampling and top-k distributions. The October 23 implementation sent no probability tensor. A later sampled path entered service on October 29.
 
 Closest hardware-specific check:
-[HeNryous's probabilistic/block results](https://github.com/HeNryous/deepseek-v41-1017-dgx-spark#readme), pinned locally
+[HeNryous's probabilistic/block results](https://github.com/HeNryous/deepseek-v41-1017-dgx-spark/blob/afe4d5e41ec6fa4db17c5cc88758af439a106913/README.md), pinned locally
 at afe4d5e41ec6fa4db17c5cc88758af439a106913, README “Not adopted.” UPSTREAM CLAIM: probabilistic drafts give .8% more
 tokens/round but cost about one millisecond and reduce T=1 throughput 2.8%; adding block verification gives 3.95%
 more tokens/round, prose unchanged, net throughput about flat. These are separate from our local measurements.
@@ -120,7 +120,7 @@ reduce traffic while retaining EXACT target sampling if residual correction uses
 not pretend omitted proposal mass is present. Confidence scores cannot replace proposal probabilities. A new sparse
 sampler/protocol is preferable to shipping dense tensors only if measured useful throughput supports the complexity.
 
-## D2: measured headroom, realistic expectations, no qualified improvement yet
+## D2 acceptance estimates and pilot results
 
 MEASURED local source: P4 `code/dsv41-exact-acceptance-ceiling/code/dspark/d1/results/exact_ceiling.json` (aggregate-only
 copy under `/opt/dsv41/data/publish/p4/`). On 529 rounds from four requests, oracle target-greedy expectation
@@ -153,11 +153,4 @@ but its UPSTREAM CLAIM of .1–.65 acceptance-rate increase is not automatically
 acceptance rises roughly 70% to 81%, with larger later-position changes. Its architecture differs from the trained
 parallel DSpark block, so transfer the training motivation, not its effect size.
 
-The binding D2 plan and amendments govern training/data access. As read here, D2-PILOT.report.md says real
-G1-approved shards are absent and its synthetic rehearsal FAIL remains preserved; no learned acceptance gain is
-qualified. D2 needs G1 data validity, real matched reference/fast pilot outcome, held-out G2 (legal gain at least
-+.15 accepted/round with request-clustered interval above zero; general no worse than −.03 and per-position KL
-improvement), native/EXL3 packaging identity/fidelity checks retaining at least 75% of gain, then G3 matched GB10 A/B
-with useful rate gain at least five percent and no B3/B4 regression. Follow current amendments rather than the
-older estimated training wall times. Recalibrate the confidence/depth policy for the packaged candidate and its own
-identity AFTER acceptance changes; S20 M3 specifically forbids treating inherited K2 prices as native-arm measurements.
+The October 23 rehearsal lacked the approved training data. The two later pilots both missed their acceptance criteria. The team ended the experiment on October 27 without deploying an adapted drafter. The K2 cost estimates do not measure the native worker.
