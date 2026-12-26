@@ -6,7 +6,7 @@ are marked **RUNNER CHECKS**.
 
 ## Plain language
 
-- The window **can run tonight**, once the coordinator has reviewed and staged this branch. The old recipe cannot run
+- PF1 ran five windows. Three showed the slowdown and two did not. The old recipe cannot run
   as written.
 - The old recipe would have written into the production checkout `~/dsv41-deploy` in five places.
 - Worse, it would not have tested today's production code. Its config mounts the experiment checkout's copy of the
@@ -133,7 +133,7 @@ Testing them would also need the S22 FLAG-D stats check.
 
 ## 7. Conclusion
 
-The window can run safely tonight once three things are true:
+The plan required three checks before the window could start.
 
 1. The coordinator has reviewed and staged this branch.
 2. Production :8000 is idle, and D2 generation is paused or absent.

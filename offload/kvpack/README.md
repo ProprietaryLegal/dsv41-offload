@@ -91,4 +91,4 @@ protects them.
 Saved R5 prompt counts (not published) distinguish nominal needle/prefix labels from actual
 chat tokens. R5-c500 already has three literal 500,000-token prompts (matching `/tokenize` and usage), each
 501,500 total with 1,500 reasoning and zero visible-answer tokens. Literal occupancy is covered; completed-answer
-usefulness is unproven. The partial-prefix full prompt lengths were not saved. 524,288 remains HOLD.
+usefulness is unproven. The partial-prefix full prompt lengths were not saved. The team closed the 524,288 experiment on October 26.

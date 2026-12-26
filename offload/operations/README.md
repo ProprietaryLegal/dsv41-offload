@@ -47,10 +47,7 @@ not atomic; a concurrent switch can yield a deliberate refusal. Rerun after
 the coordinator's window closes. Failed/stale reads are never replaced by the
 previous saved result.
 
-Current registration intentionally expects the still-uncommitted K1 diff.
-After the prepared commit/tag below, the checker must report drift until the
-coordinator updates that profile's allowed HEAD, dirty state and diff digest,
-reviewing the new observation. Future arbitrary commits do not inherit trust.
+The K1-327680 registry accepts clean checkouts of `21bed31` and `596ba1c`. The October 23 checkout with uncommitted changes now reports drift. Future arbitrary commits do not inherit trust.
 Native/adapted candidates have no automatic match rule until qualification.
 
 ## Closed operating ledger / evidence boundary
@@ -64,7 +61,7 @@ no new model requests or performance benchmarks were run by OPS1.
 | TP2 production worker | Promoted 20:21Z; separately attributable to K1 | Campaign `LANES.md` 20:21 entry; W6-prod records; live unit active/current fb68c52 |
 | K1 at 327680 | Promoted at 21:19 UTC on October 23 | Campaign K1-production start/post logs and S18/S22; live cap 327680, pool 2502600, bytes/rank 6442450944, seqs 4, batch 4096 |
 | K1 at 524288 | Closed October 26 | Cold prefill took about 35% longer on some starts. The deployment kept 327680. |
-| Sparkhead source record/tag | Prepared, **not run** | HEAD ad2a4a0; only dsv41.env/start.sh dirty. Procedure below creates prod-k1-327-20261023 without restart |
+| Sparkhead source record/tag | Recorded October 24 | Commit `21bed31` and tag `prod-k1-327-20261023` record the changes to dsv41.env and start.sh. |
 | Native source-faithful arm | Not production qualified by N5; outcome qualification separately authorized | N4/N5; expert continuation rows 3/7. kx2 and packed identities recorded separately; stale DRAFT_MS must be calibrated |
 | Adapted drafter | Never deployed | Neither training pilot met the acceptance rule |
 | Old startup warm-up | Replaced October 26 with a 32-token warm-up | [Warm-up report](../launch/OPERATIONS.md), branch offload/ops1 item f4bc392; actual old EOS/reasoning/worker rounds unavailable |
@@ -76,11 +73,11 @@ At the October 23 check, the TP2 worker was active and the one-card unit was ina
 The container logs' long target-only interval was the **known native pair
 window**, not a newly diagnosed failure: campaign `LANES.md` records opening
 at 21:19:25Z, closing with PRODUCTION HOLD OK at 21:43Z. At 21:42:55Z the proxy
-reconnected (epoch 2). Thus 29,624 cumulative failed rounds in the proxy logs
+reconnected (epoch 2). The cumulative count of failed rounds in the proxy logs
 must not be reported as a new steady-state failure rate. Attributable worker
 rounds for the old one-token warm-up still cannot be reconstructed.
 
-## Prepared K1 source record (do not run from this lane)
+## K1 source record completed October 24 (original procedure below)
 
 Coordinator only, on sparkhead in `~/dsv41-deploy`. This records the already
 applied files; **no start/stop or benchmark** is needed. Do not mix the warm-up
@@ -216,7 +213,7 @@ load stock target weights to claim rollback.
 
 ### native/adapted
 
-No native/adapted production rollback receipt exists yet. Each future candidate
+Neither the native nor the adapted drafter entered production. Under the original rollback plan, each candidate
 must snapshot the qualified **K1-327680** target env/mounts, worker unit/current,
 arm, drafter/Markov/source/adapter identities and existing GPU lock ownership
 before switching. Its rollback uses the coordinator's `prod_window.sh` close
@@ -225,5 +222,4 @@ and healthy process proxy. Until an actual candidate transaction exists,
 there is deliberately no speculative command that overwrites worker links.
 
 The registered worker max-model-len1048576 is a historical protocol upper bound,
-not permission for >524288 target requests or new 1M experiments. The active
-target cap is 327680 and K1-524288 remains HOLD.
+not permission for >524288 target requests or new 1M experiments. The deployment kept the 327680 cap. The team closed K1-524288 on October 26.

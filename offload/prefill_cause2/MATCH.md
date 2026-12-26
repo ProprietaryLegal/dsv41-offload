@@ -1,6 +1,6 @@
 # PF1-CAUSE2 item 3: the matched window (`pf1_window.py --phase match`)
 
-Status: CPU-rehearsed on Controller with fakes; **not run**. Coordinator execution only.
+The MATCH window ran. It did not reproduce the 524,288-token slowdown. The team closed the investigation on October 26 without establishing the cause.
 This reading is pre-registered: written 2026-10-26 before any match window. MEASURED / ESTIMATED as in DIFF.md.
 
 ## Plain language

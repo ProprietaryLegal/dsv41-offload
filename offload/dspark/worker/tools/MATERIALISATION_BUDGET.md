@@ -74,12 +74,12 @@ order relative to our existing kernels even with identical stored weights.
 Screen the 52.5/255 MiB subsets first only if the new profile confirms fixed
 small-GEMM overhead matters. Compare complete transforms + matmul + downstream
 casts, not only GEMM throughput. Retain solely measured full-step winners with
-draft/confidence parity and a default-off switch. This budget reported no B1–4 savings or materialisation parity results on GPU.
+draft/confidence parity and a default-off switch. The original W1 budget was an estimate. W1b measured all four batch sizes on GPU and rejected every subset tested.
 
 ## W1b measured update — second card, <20 GiB ceiling
 
 W1b replaces the original 9-GiB lane ceiling with 20 GiB on GPU-00000001.
-The live production worker remains on 00000002, so its ~8.1 GiB is not subtracted
+During W1b the production worker ran on 00000002, so its ~8.1 GiB is not subtracted
 from this card. W1b uses one model at a time and retains the original packed
 weights. Host RAM was301 GiB available / swap0 immediately before the screens.
 

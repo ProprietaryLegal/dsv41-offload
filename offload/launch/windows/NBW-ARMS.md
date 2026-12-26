@@ -43,4 +43,4 @@ prompt hashes and budgets, zero failed drafting rounds, and six identical greedy
 checks at every I start. Otherwise NOT A CANDIDATE. This brief's strict greedy
 STOP takes precedence over W8's historical near-tie allowance.
 
-No serving measurements exist for NBW yet. N4/N5 fidelity qualifications remain.
+NBW ran three windows after W8. They showed no clear speed gain. The native drafter missed the N4/N5 attention tolerance.

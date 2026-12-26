@@ -1,4 +1,4 @@
-# NBW coordinator sheet — prepared, not run
+# NBW coordinator sheet (original procedure before the three NBW windows)
 
 Only the coordinator runs these commands after review. NBW made no
 Spark connection or serving request. Round 2 used X86host file-only searches

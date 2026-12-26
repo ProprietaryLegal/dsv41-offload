@@ -1,6 +1,6 @@
 # K1 production promotion package
 
-CPU-tested on Controller; **not deployed**. S18's FINAL report (2026-10-23,
+K1 entered service at 327,680 tokens on October 23, 2026. The team closed the 524,288 experiment on October 26. The table and procedures below record the original promotion review. S18's FINAL report (2026-10-23,
 checker `070cc0a`) clears K1 at **327,680** and holds **524,288**. Only the
 coordinator applies this package during a drained maintenance window, after
 TP2 + async production is complete and healthy.
@@ -176,13 +176,12 @@ window alone does not pause API clients.
    context remains 327680. Any later context change requires its own measured
    server change and coordinated metadata update.
 
-## 524,288 remains HOLD
+## 524,288 stayed on hold until the experiment closed
 
 S18 did **not** approve R5. Cold prefill rose **35.45% at 150K** (93.36 versus
 68.92 seconds) and **35.79% at 32K** (19.76 versus 14.55 seconds); corruption
 waves slowed 22–32%. This breaks the owner's approximately 5% speed-loss rule even
-though decode and long-context correctness passed. The cause is unproven. Keep
-this form for later investigation and a new explicit final R5 PROMOTE receipt.
+though decode and long-context correctness passed. The cause is unproven. The experiment ended without promotion.
 
 `dsv41.env.524288.patch` retains the former 524288 form, with explicit profile
 metadata. The gate will refuse S18's current HOLD. Do not relabel HOLD as PROMOTE
@@ -191,7 +190,7 @@ with `manage.py check/apply --profile 524288`, a receipt with `max_model_len`
 524288, `kv_tokens` 2820756, both windows PROMOTE and the new final report hash.
 Select `dsv41.env.524288.patch` for the main-based patch check.
 
-For that future window, require KV **2,820,756 / max_model_len 524,288** and
+Under the original follow-up plan, require KV **2,820,756 / max_model_len 524,288** and
 replace the 250K needle with 450K and 500K probes. The x86host worker must already
 support at least 524288. S22 found R5 GPU evidence used the one-card worker;
 TP2 long-position evidence was missing. With the production TP2 worker live,

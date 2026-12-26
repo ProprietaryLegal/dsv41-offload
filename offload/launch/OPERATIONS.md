@@ -1,4 +1,4 @@
-# Startup warm-up (OPS1, reviewed patch; not deployed)
+# Startup warm-up (OPS1, deployed October 26, 2026)
 
 The old helper requested 32 tokens but did not require them. MEASURED:
 `/opt/dsv41/campaigns/DSV41-OFFLOAD/K1-production/start.log` records

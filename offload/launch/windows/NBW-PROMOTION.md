@@ -1,6 +1,6 @@
 # NBW conditional promotion package — NOT APPLIED
 
-No NBW serving window has run. Native is not a measured CANDIDATE yet. This is
+The NBW runs did not establish a speed gain. The native drafter never entered production. This is
 an attended-apply design, usable only after a complete, restored NBW window
 returns CANDIDATE and the owner separately approves promotion. A speed result does
 not remove N4/N5's outstanding fidelity qualifications. A rejected or incomplete

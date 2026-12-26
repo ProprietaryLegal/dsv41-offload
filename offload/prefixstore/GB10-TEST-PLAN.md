@@ -1,4 +1,4 @@
-Status 2026-10-23: Stage A P0–P2 awaiting coordinator window; 5 GiB per-Spark floor mandatory. P3 conditional; P4 1M dropped by a later decision of the owner. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
+The team never ran Stage A P0–P2 on GB10. The October 23 plan, which required at least 5 GiB of available memory per Spark, was dropped. P3 conditional; P4 1M dropped by a later decision of the owner. See live roadmap (not published) and measured record (not published); campaign review decisions are in `LANES.md` / lane reports outside the repo.
 
 # RP1 Stage A GB10 acceptance plan (coordinator only)
 

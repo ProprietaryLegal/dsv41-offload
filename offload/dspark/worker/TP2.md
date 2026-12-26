@@ -125,7 +125,7 @@ step. NVLink traffic of one bench run: 9.3 GB each way.
 **Context insert** (both ranks, incl. the taps' upload): 395 us for 1-6 rows (one card 276 us), 478 us for 20 rows,
 1,026 us for 128 rows (one card 843). Slower than one card although it is the same replicated work: rank 0's graph
 waits while the host issues rank 1's small copies and replay (no collective in the insert, so the order is free);
-packing each rank's inputs into one upload and replaying rank 0 first should take ~0.1 ms off (not done yet).
+packing each rank's inputs into one upload and replaying rank 0 first could have saved ~0.1 ms by the original estimate. The archived worker copies the three inputs separately.
 
 **A whole STEP through the server** (`tools/server_selftest.py ... 2`, `e7_selftest_pair.json`; ofl server on
 10.202.28.1:18627 and client on x86host, i.e. the NIC's loopback; contract checks: identity / config refusal, 41/41 rounds
