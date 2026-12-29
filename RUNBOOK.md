@@ -3,7 +3,9 @@
 **Historical runbook.** The instructions below start from the one-card deployment of October 23, 2026.
 Later that day both RTX 3090s entered service with the async proxy, followed by packed KV at 327,680 tokens.
 The 524,288 configuration stayed experimental. See the [October 27 build record](reports/build/BUILD.md).
-PLI Labs retired this deployment on November 5, 2026.
+PLI Labs retired this deployment on November 5, 2026. For DeepSeek-V4.1-Flash-1214 on two Sparks, see [DGX Megaspeed Honeypot](https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
+
+The steps below refer to the original deployment. The [production branch](https://github.com/ProprietaryLegal/dsv41-offload/tree/production) has the October 27 settings. Its K1 guard needs the original promotion record and backups. The `main` branch contains the research checkout. See the [benchmark inputs](README.md#what-is-not-here-data-boundary) before running the tools.
 
 OpenAI-compatible API: **http://HEAD_IP:8000/v1** (LAN). Also reachable at http://localhost:8000/v1 on sparkhead
 and through Tailscale at TAILNET_IP:8000. Model name: `DeepSeek-V4.1-Flash-1017-EXL3-Spark-TP2`. No API key is configured: keep port 8000 on a private network.

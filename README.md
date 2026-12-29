@@ -1,13 +1,15 @@
 # DSV41 offload — full source: DeepSeek-V4.1-Flash on two DGX Spark (GB10) nodes with an x86 RTX 3090 offload host
 
-> **Retired.** PLI Labs retired the DGX sPLIce deployment on November 5, 2026. For two DGX Sparks, see [DGX 2X AmPLIfy](https://github.com/ProprietaryLegal/DGX-2X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
+> **Retired.** PLI Labs retired DGX sPLIce for DeepSeek-V4.1-Flash-1017 on November 5, 2026. For DeepSeek-V4.1-Flash-1214 on two DGX Sparks, see [DGX Megaspeed Honeypot](https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2) ([weights](https://huggingface.co/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2)).
 
 This is the October 27, 2026 integration snapshot of DGX sPLIce (source revision `27d3ca2b78b1`).
 Two DGX Sparks ran the model. An x86 host served the Engram tables from RAM and ran the DSpark drafter
 on two RTX 3090s linked by NVLink. The archive includes the launch scripts, packed KV pages and measurement tools.
 The weights are separate. The experiment notes describe the state of each test when it was written.
 
-**Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/dsv41-offload) · [collection](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-2x-dgx-spark-x86-offload-6adab604a517b426ded3916e) · **Weights:** [DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark](https://huggingface.co/ProprietaryLegal/DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark) · **DGX sPLIce:** [DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) · **Progress log:** [deepseek-v41-flash-2x-dgx-spark-progress](https://github.com/ProprietaryLegal/deepseek-v41-flash-2x-dgx-spark-progress) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
+**Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/dsv41-offload) · [collection](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-two-dgx-sparks) · **Weights:** [DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark](https://huggingface.co/ProprietaryLegal/DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-LegalWeighted-DGX-Spark) · **DGX sPLIce:** [DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) · **Progress log:** [deepseek-v41-flash-2x-dgx-spark-progress](https://github.com/ProprietaryLegal/deepseek-v41-flash-2x-dgx-spark-progress) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
+
+The [October 27 deployment](reports/build/BUILD.md) used the [`production`](https://github.com/ProprietaryLegal/dsv41-offload/tree/production) branch. It requires the image, model and a local K1 promotion record. The later [DGX sPLIce release](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) added sampled drafting.
 
 <!-- pli:blurb:start -->
 
@@ -37,7 +39,7 @@ Exact versions, serving settings, overlays and the full measured table are in
 
 ## Layout
 
-The files here mirror GitHub’s `main` branch. The production snapshot and experiment branches are on GitHub.
+The files here mirror GitHub’s `main` branch. The production snapshot and experiment branches are on GitHub. The `production` settings enabled K1 and the remote drafter. The `main` settings did not. The [runbook](RUNBOOK.md) starts with the earlier one-card setup.
 
 | Path | What |
 |---|---|
@@ -60,7 +62,7 @@ The original commit on each branch identifies its source revision.
 | Branch | What it holds |
 |---|---|
 | `main` | The integration snapshot (all merged work, including the DP-2 acceptance split). |
-| `production` | The October 27 deployment (source tag `prod-k1-327-ops1-20261026`). |
+| `production` | The October 27 deployment (source tag `prod-k1-327-ops1-20261026`). Its K1 guard requires a local promotion record and rollback files under `logs/k1-promotion/`. |
 | `lane/win2` | The shared measurement rule WIN2 with its third revision (R3). |
 | `lane/census` | The expert census: CEN0 tables (experts and bytes touched per verify round) and the CEN1/CEN3/CEN4 window runners. |
 | `lane/lsuite` | The legal evaluation suite: runner, scorers and pre-registered pass rule (task data not included). |
@@ -84,6 +86,7 @@ The original commit on each branch identifies its source revision.
 No model weights or shards; no prompt sets, captured requests or generated model text; no benchmark or window output files;
 no client data of any kind. Specifically:
 
+- **Benchmark corpus.** Supply public CourtListener opinions as `opinions_cl.jsonl` and public RECAP filings as `filings_recap.jsonl`. Each line is a JSON object with `text` and optional `title`, `court` and `date`. The [original driver](bench.py) reads them from `data/`. For [bench2.py](offload/bench/bench2.py), use `--data-dir` to point to the directory. The two hashes in [data/SHA256SUMS](data/SHA256SUMS) identify the original extracts. The paths are examples. The package omits both extracts. Only the original files will match those hashes.
 - **Prompt sets live outside the code.** `bench.py` and `offload/bench/bench2.py` read their workloads and record
   vocabulary from the JSON file named by `DSV41_BENCH_SPEC_FILE`; `offload/engram/tests/logit_ab.py` reads its prompts
   from `DSV41_LOGIT_AB_PROMPTS_FILE`; `offload/dspark/worker/tools/parity_ref.py` reads its text from
@@ -107,6 +110,8 @@ no client data of any kind. Specifically:
   The measurements predate the changes to names, paths, identifiers and prompt loaders.
 
 ## Tests and build
+
+The repository’s `tools/check_docs.py` checks Markdown links and headings. Its other checks need the original lane index (`documents/README.md`) and Window 4 tables (`offload/results/COMPARISON.md`). Those files stayed outside the public archive. The [two-card comparison](https://github.com/ProprietaryLegal/dsv41-dspark-drafter-tp2-nvlink#controlled-gb10-comparison-2026-10-23) gives the corrected range.
 
 The [October 28 CPU tests](reports/tests/TESTS.md) covered the original snapshots in a network-isolated sandbox.
 On `main`, 2,559 tests passed, 714 distinct tests failed or raised errors and 300 were skipped.

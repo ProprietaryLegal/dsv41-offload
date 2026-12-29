@@ -17,9 +17,14 @@ so the worker uses a CUDA 12.x torch build; the exllamav3 kernels are the same s
 
 ## Rebuild
 
+Run from the checkout root. The commands below use the included `requirements.lock` and the original one-card layout.
+
 ```bash
+export REPO="$PWD"
+mkdir -p ~/dsv41-offload/o2/src
+cp offload/dspark/worker/requirements.lock ~/dsv41-offload/o2/
 cd ~/dsv41-offload/o2
-~/.local/bin/uv venv --python 3.12 venv
+~/.local/bin/uv venv --seed --python 3.12 venv
 VIRTUAL_ENV=$PWD/venv ~/.local/bin/uv pip install --index-url https://download.pytorch.org/whl/cu126 "torch==2.10.0+cu126"
 VIRTUAL_ENV=$PWD/venv ~/.local/bin/uv pip install -r <(grep -v -e '^torch==' -e '^exllamav3' -e '^nvidia-' -e '^triton==' requirements.lock)
 git clone https://github.com/turboderp-org/exllamav3.git src/exllamav3 && git -C src/exllamav3 checkout 151539c77abc7ab7425d30da7a4e8e3c5c154e7b
@@ -27,7 +32,7 @@ cd src/exllamav3 && PATH=/usr/local/cuda-12.6/bin:$PATH CUDA_HOME=/usr/local/cud
   ../../venv/bin/python -m pip install --no-build-isolation --no-deps .      # ~4 min, 190 objects
 # second module exllamav3_ext_facc: the same commit with fp32 MMA accumulation in exl3_gemm (main_proj; see below)
 cd ~/dsv41-offload/o2 && git -C src/exllamav3 worktree add --detach ../exllamav3-facc 151539c77abc7ab7425d30da7a4e8e3c5c154e7b
-git -C src/exllamav3-facc apply $REPO/offload/dspark/worker/exl3/exllamav3_facc.patch
+git -C src/exllamav3-facc apply "$REPO/offload/dspark/worker/exl3/exllamav3_facc.patch"
 cd src/exllamav3-facc && PATH=/usr/local/cuda-12.6/bin:$PATH CUDA_HOME=/usr/local/cuda-12.6 TORCH_CUDA_ARCH_LIST=8.6 MAX_JOBS=20 \
   ../../venv/bin/python -m pip wheel --no-build-isolation --no-deps -w ../../wheels-facc .               # ~6 min
 # install ONLY the module (the wheel's exllamav3 package would replace the stock one): unzip

@@ -1,5 +1,7 @@
 # Production profiles and operating ledger (OPS1, 2026-10-23)
 
+This ledger records the October 23–26 setup. The [October 27 build record](../../reports/build/BUILD.md) gives the pinned version and limits. The later [DGX sPLIce archive](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) covers sampled drafting.
+
 The **recorded production profile is K1-327680 with TP2 + async**. This updates
 the older roadmap/comparison snapshot that still describes one-card async.
 It does not supersede the coordinator's campaign register or authorize a change.

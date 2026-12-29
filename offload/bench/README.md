@@ -4,10 +4,11 @@ Status 2026-10-23: Benchmark tooling in use; only coordinator executes generatio
 
 `bench2.py` is a copy and extension of the deployment's `bench.py`; the original is unchanged. Legal workload strings, fictional-record builder, and public CourtListener/RECAP builder are preserved. No new runtime dependencies: Python standard library only. Run from any directory.
 
+For generation, set `DSV41_BENCH_SPEC_FILE` to your own workload JSON as described in [bench2.py](bench2.py). Supply CourtListener opinions and RECAP filings in the two JSONL files below. Each row needs a `text` field. The connectivity check reads the model list, metrics and SSH telemetry.
+
 Only the coordinator runs generation benchmarks. This lane sent **zero** generation requests. Connectivity-only validation (no `/tokenize` or completions):
 
 ```bash
-source ~/.config/dsv41/paths.sh
 python3 offload/bench/bench2.py --dry-run --out offload/bench/logs/connectivity.jsonl
 ```
 
@@ -16,7 +17,6 @@ The real corpus files are ignored by git and absent from the lane worktree. Poin
 Coordinator examples, after reserving an idle window and arranging HOLD with other workloads:
 
 ```bash
-source ~/.config/dsv41/paths.sh
 python3 offload/bench/bench2.py --label A --ctx 0 32000 150000 --workload legal synth --data-dir /path/to/existing/data --concurrency 1 2 3 --mixed --mixed-short-ctx 8000 --max-tokens 1500 --reps 3 --thinking --reasoning-effort high --priority 10 --cache-mode cold --out offload/results/A-cold.jsonl
 python3 offload/bench/bench2.py --label A --ctx 32000 --workload synth --data-dir /path/to/existing/data --concurrency 1 2 3 --max-tokens 1500 --reps 4 --cache-mode warm --out offload/results/A-warm.jsonl
 python3 offload/bench/report.py offload/results/A-cold.jsonl offload/results/A-warm.jsonl --out offload/results/comparison.md
@@ -47,7 +47,6 @@ X86host GPU queries resolve only UUID prefixes `00000002` and `00000001`. `--pro
 ## Local checks
 
 ```bash
-source ~/.config/dsv41/paths.sh
 python3 -m unittest discover -s offload/bench -p 'test_*.py'
 python3 -m mypy --strict offload/bench/
 python3 -m ruff check offload/bench/
